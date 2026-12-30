@@ -56,7 +56,7 @@ def one(job):
         n = done = 0
         for seed in range(4):
             sv = c.post(f"/api/play/{gid}").json(); sid = sv.pop("sid"); ms = moves(g, seed)
-            js = pg.evaluate("async([g,ms])=>{const s=await localApi('/api/play/'+g,{}),sid=s.sid;delete s.sid;const o=[JSON.parse(JSON.stringify(s))];for(const m of ms)o.push(JSON.parse(JSON.stringify(await localApi('/api/act',{sid,...m}))));return o}", [gid, ms])
+            js = pg.evaluate("async([g,ms])=>{const s=await localApi('/api/play/'+g,{}),sid=s.sid;delete s.sid;delete s.pics;const o=[JSON.parse(JSON.stringify(s))];for(const m of ms)o.push(JSON.parse(JSON.stringify(await localApi('/api/act',{sid,...m}))));return o}", [gid, ms])
             py = [sv] + [c.post("/api/act", json={"sid": sid, **m}).json() for m in ms]
             for x in js + py: x.get("score", {}).pop("seconds", None)
             for i, (x, y) in enumerate(zip(js, py)):
@@ -69,7 +69,8 @@ def one(job):
             for r in g["plan"]["rooms"]:
                 tab = pg.locator(f'[data-r="{r["id"]}"]')
                 if r["id"] in opened or tab.is_disabled(): continue
-                tab.click(); pg.wait_for_timeout(500); things = {t["id"]: t for t in g["rooms"][r["id"]]["things"]}; seen = set()
+                tab.click(); things = {t["id"]: t for t in g["rooms"][r["id"]]["things"]}; seen = set()
+                pg.wait_for_function("r => G.room == r && document.querySelector('.th')", arg=r["id"]); pg.wait_for_timeout(400)
                 for _ in range(20):
                     ids = [x.get_attribute("data-t") for x in pg.locator(".th").all()]; left = [i for i in ids if i not in seen and not things[i]["lock"]] or [i for i in ids if i not in seen]
                     if not left: break

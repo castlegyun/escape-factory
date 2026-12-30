@@ -47,7 +47,7 @@ const localApi = (() => {
     if (u == '/api/games') return load('data/games.json');
     const [, what, id] = u.match(/^\/api\/(\w+)\/?([\w-]*)/);
     if (what == 'record') return load(`data/${id}-record.json`);
-    if (what == 'play') { const g = await load(`data/${id}.json`), sid = String(Math.random()).slice(2), p = plays[sid] = new Play(g); return { sid, story: g.plan.story, view: p.view(), slots: slots(g) } }
+    if (what == 'play') { const g = await load(`data/${id}.json`), sid = String(Math.random()).slice(2), p = plays[sid] = new Play(g); return { sid, story: g.plan.story, view: p.view(), slots: slots(g), pics: g.pics } }
     if (what != 'act') throw Error('이 페이지에서는 할 수 없는 일입니다.');
     const p = plays[b.sid], room = b.room || '', thing = b.thing || '', v = b.value || [], was = [p.opened.size, p.have.length]; p.acts++;
     const text = b.do == 'look' ? p.look(room, thing) : b.do == 'answer' ? p.answer(room, thing, v) : b.do == 'hint' ? p.hint(room, thing) : p.escape(v[0] || '');

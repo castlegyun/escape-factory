@@ -20,12 +20,13 @@ shelf = []
 for gid in GAMES:
     src = ROOT / "output/games" / gid
     g, r = (json.loads((src / f"{n}.json").read_text(encoding="utf-8")) for n in ("game", "record"))
-    (out / "data" / f"{gid}.json").write_text(json.dumps(g, ensure_ascii=False), encoding="utf-8")
     (out / "data" / f"{gid}-record.json").write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
     for f in src.glob("*/*.png"):
         if not f.name.endswith("-raw.png"):
             (out / "art" / gid / f.parent.name).mkdir(parents=True, exist_ok=True)
             shutil.copy(f, out / "art" / gid / f.parent.name / f.name)
+    g["pics"] = sorted(f.relative_to(out / "art" / gid).as_posix() for f in (out / "art" / gid).glob("*/*.png"))      # 시작할 때 모두 받아 두어 방을 옮길 때 기다리지 않는다
+    (out / "data" / f"{gid}.json").write_text(json.dumps(g, ensure_ascii=False), encoding="utf-8")
     shelf.append({"id": gid, "title": g["plan"]["title"], "prompt": r["prompt"], "rooms": [{"id": x["id"], "name": x["name"]} for x in g["plan"]["rooms"]], "record": True})
 (out / "data/games.json").write_text(json.dumps(shelf, ensure_ascii=False), encoding="utf-8")
 

@@ -115,12 +115,12 @@ async function replay(g,fast=8){const r=await api('/api/record/'+g);watch(r.prom
 let G,hx=192,walk,typing;
 function scale(){const d=devicePixelRatio||1,w=Math.min(innerWidth,1920)/384,h=(innerHeight-250)/196;let s=Math.max(Math.min(w,h),Math.min(w,2));s=Math.max(1/d,Math.floor(s*d)/d);if(s>1.9)s=Math.floor(s);document.documentElement.style.setProperty('--S',s);return s}
 addEventListener('resize',()=>{if(!$('#game').hidden)scene()});
-async function play(g){G={gid:g,...await api('/api/play/'+g,{}),old:new Set};G.room=G.view.rooms.find(r=>r.open).id;show('game');history.replaceState(0,'','/?play='+g);ambient(1);hx=60;scene();
+async function play(g){G={gid:g,...await api('/api/play/'+g,{}),old:new Set};G.room=G.view.rooms.find(r=>r.open).id;show('game');history.replaceState(0,'','/?play='+g);ambient(1);hx=60;for(const u of G.pics||[])load(`/art/${g}/${u}`);scene();
  $('#modal').innerHTML=`<div class="veil"><div class="card one"><h2>${esc(G.view.title)}</h2><p class="txt">${esc(G.story)}</p><p style="color:var(--dim)">물건을 누르면 살펴봅니다. 방을 풀 때마다 수첩에 조각이 하나씩 적힙니다.</p><div class="acts"><button class="b go">눈을 뜬다</button></div></div></div>`;$('#modal button').onclick=()=>{$('#modal').innerHTML='';talk(rm().name,rm().intro)};$('#modal button').focus()}
 const rm=(id=G.room)=>G.view.rooms.find(r=>r.id==id);
 function top_(){const v=G.view;$('#top').innerHTML=v.rooms.map(r=>`<button class="room ${r.id==G.room?'on':r.open&&!G.been?.has(r.id)?'new':''}" data-r="${r.id}" ${r.open?'':`disabled title="필요한 것: ${esc(r.needs.join(', '))}"`}>${r.open?'':'🔒 '}${esc(r.name)}</button>`).join('')+(v.can_escape?'<button class="b go" id="exit">마지막 문</button>':'')+`<span class="sp"></span><button class="b" id="nb">수첩 ${v.notes.length}</button><button class="b" id="mu">소리 ${mute?'켜기':'끄기'}</button><button class="b" id="out">나가기</button>`;
  $$('[data-r]').forEach(b=>b.onclick=()=>enter(b.dataset.r));$('#nb').onclick=()=>notes();$('#out').onclick=()=>pair?blind(pair):home();$('#mu').onclick=()=>{mute=!mute;localStorage.efMute=mute?1:0;ambient(!mute);top_()};if($('#exit'))$('#exit').onclick=last}
-function enter(r){if(r==G.room)return;$('#fade').style.opacity=1;snd.step();setTimeout(()=>{G.room=r;hx=40;scene();talk(rm().name,rm().intro)},280)}
+function enter(r){if(r==G.room)return;$('#fade').style.opacity=1;snd.step();setTimeout(()=>{G.room=r;hx=40;$('#stage').innerHTML='';scene();talk(rm().name,rm().intro)},280)}
 const imgs={};const load=u=>imgs[u]??=new Promise(k=>{const i=new Image;i.onload=()=>k(i);i.onerror=()=>k(null);i.src=u});
 async function scene(){const S=scale();(G.been??=new Set).add(G.room);top_();const r=rm(),base=`/art/${G.gid}/${G.room}/`,my=G.tick=(G.tick||0)+1;const pics=await Promise.all(r.things.map(t=>load(base+t.id+(t.opened?'_open':'')+'.png').then(p=>p||load(base+t.id+'.png'))));if(my!=G.tick)return;
  const st=$('#stage');st.innerHTML=`<img id="bg" class="px" alt="" src="${base}room.png" onerror="this.remove()">`;
