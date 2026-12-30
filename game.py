@@ -258,7 +258,7 @@ def _read(play, rid, cid):
     return (rid, cid) in play.seen
 
 
-LONG = {"look": 55, "inside": 65, "question": 40, "intro": 70, "reveals": 65, "story": 110, "ending": 120}      # 화면 글의 글자 수 한도
+LONG = {"look": 85, "inside": 70, "question": 40, "intro": 75, "reveals": 65, "story": 130, "ending": 120}      # 화면 글의 글자 수 한도
 
 
 def too_long(*pairs) -> list[str]:
@@ -356,6 +356,8 @@ def check_room(plan: GamePlan, rid: str, room: Room, level="hard") -> list[str]:
                 e.append(f"{t.name}: 없는 물체를 단서로 적었다({c})")
         if L.kind in ("number", "word") and len(a) == 1:      # 정답이 그대로 적혀 있으면 퍼즐이 아니다
             for o in room.things:
+                if o.hidden_in == t.id:     # 이 자물쇠를 열어야 나타나는 물체는 정답을 말해도 된다
+                    continue
                 shown = [o.look, drawn(o.face), *(o.lock.hints if o.lock else []), o.lock.question if o.lock else "", o.inside if o.id != t.id else ""]
                 if any(norm(a[0]) in norm(s) for s in shown) and len(norm(a[0])) > 1:
                     e.append(f"{t.name}: 정답이 '{o.name}'의 글에 그대로 적혀 있다")

@@ -134,4 +134,4 @@ def test_long_text_is_reported():
     g = make(lambda d: None)
     r = next(iter(g.rooms.values()))
     r.things[0].look = "가" * (LONG["look"] + 1)
-    assert any("55자 안으로" in x for x in long_room(r))
+    assert any("자 안으로" in x for x in long_room(r))

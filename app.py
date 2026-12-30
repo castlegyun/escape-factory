@@ -6,11 +6,12 @@ import threading
 import time
 import uuid
 from pathlib import Path
+from typing import Annotated
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
 
 from game import Game, Play
 from llm import DailyLimit
@@ -32,7 +33,7 @@ def folder(gid: str) -> Path:
 
 
 class Ask(BaseModel):
-    prompt: str = Field(min_length=2, max_length=200)
+    prompt: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=200)]      # 공백만 넣으면 만들지 않는다
 
 
 @app.post("/api/make")

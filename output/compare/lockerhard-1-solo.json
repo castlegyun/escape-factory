@@ -1,0 +1,338 @@
+{
+ "prompt": "동네 목욕탕의 잠긴 사물함 하나",
+ "level": "hard",
+ "maker": "gpt-5.6-terra",
+ "player": "gpt-5.6-luna",
+ "budget": 40,
+ "seconds": 59.3,
+ "total": {
+  "calls": 13,
+  "tokens_in": 41827,
+  "tokens_out": 3550
+ },
+ "game": {
+  "plan": {
+   "pitches": [
+    "목욕탕 단골들은 사라진 목욕탕 주인 복순 할머니가 보물 사물함을 남겼다고 믿는다. 하지만 사물함은 손녀인 내가 할머니가 끝내 떠나지 못하게 붙든 사람을 고르게 하려 만든 마지막 선물이고, 나는 미안함과 고마움이 함께 든다.",
+    "잠긴 사물함은 밤마다 울리는 귀신 목소리의 근원으로 소문났다. 진실은 복순 할머니가 치매가 온 남편 춘배 할아버지를 위해 매일 같은 목욕 순서를 녹음해 둔 것이며, 나는 무서움 대신 먹먹해진다.",
+    "나는 목욕탕 주인 복순 할머니가 몰래 세금을 피한 돈을 숨겼다고 믿는다. 진실은 동네 사람들의 잃어버린 물건을 모아 둔 사물함이고, 나는 욕심냈던 내가 우습고 따뜻해진다."
+   ],
+   "chosen": "첫 번째 이야기로 정한다. 낡은 목욕탕을 끝까지 지킨 복순 할머니를 좋아하게 만들고, 보물 찾기처럼 시작한 일이 손녀에게 남긴 작별 인사였다는 뒤집힘을 전하고 싶다.",
+   "title": "복순 목욕탕 17번",
+   "story": "문 닫은 복순 목욕탕에 들어왔다가 출입문이 잠겼다. 카운터에는 내 할머니인 복순 할머니가 남긴 17번 사물함 열쇠가 있다고 한다. 그런데 사물함도 잠겼다. “할머니, 열쇠 찾으러 왔는데 또 문제야?”",
+   "goal": "사물함을 열어 출입문 열쇠를 얻고, 할머니가 마지막으로 누구에게 목욕탕을 맡기려 했는지 맞힌다.",
+   "items": [
+    {
+     "id": "exit_key",
+     "name": "출입문 열쇠"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "locker_room",
+     "name": "복순 목욕탕 17번 사물함",
+     "brief": "① 김이 빠진 탈의실의 낡은 17번 사물함은 할머니가 숨긴 돈통처럼 보인다.\n② 복순 할머니의 고무 오리 사진, 손녀의 젖은 장화 그림, 그리고 세 사람의 수건 표식을 견주면 할머니가 마지막으로 챙긴 사람을 안다.\n③ 사물함을 열면 돈 대신 출입문 열쇠와, 손녀가 목욕탕을 이어 달라는 할머니의 손편지가 다시 보인다. 자물쇠는 marks다.",
+     "needs": [],
+     "gives": "exit_key",
+     "locks": 1,
+     "reveals": "복순 할머니는 목욕탕을 팔라는 춘배 할아버지에게도, 떠나자는 딸에게도 고무 오리를 챙겨 온 손녀를 기다리겠다고 했다.",
+     "scene": "Faded tiled walls, a damp gray floor, a frosted high window, and pale yellow ceiling light."
+    }
+   ],
+   "exit_needs": [
+    "exit_key"
+   ],
+   "final": null,
+   "ending": "사물함 안에는 출입문 열쇠와 할머니 편지가 있었다. ‘목욕탕은 네가 웃으면 다시 따뜻해진다.’ 문을 열며 고무 오리를 챙겼다. “할머니, 이건 내가 맡을게.”"
+  },
+  "rooms": {
+   "locker_room": {
+    "intro": "탈의실에 17번 사물함만 덩그러니 잠겨 있다. 할머니가 이걸 열면 나갈 열쇠가 나온댔지. “돈이 나오면… 아니, 일단 나가자.”",
+    "things": [
+     {
+      "id": "grandparents_photo",
+      "name": "복순 할머니와 춘배 할아버지 사진",
+      "art": "A small sepia photograph in a chipped wooden frame, two smiling elderly figures, curled corners, a water stain.",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 별",
+        "빨강 물방울"
+       ]
+      },
+      "look": "“할머니와 춘배 할아버지네.” 사진 아래엔 ‘춘배는 파랑 별, 복순은 빨강 물방울’이라 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "child_drawing",
+      "name": "내가 그린 목욕탕 그림",
+      "art": "A crumpled child drawing on pale paper, wax crayon steam, blue tile shapes, a taped corner.",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 달",
+        "초록 잎"
+       ]
+      },
+      "look": "“내 그림이 왜 여기 있지?” 엄마 미라는 노랑 달, 나는 초록 잎 수건을 들고 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "farewell_letter",
+      "name": "접힌 편지",
+      "art": "A folded cream paper letter with a faded pink ribbon, soft creases, a tiny water blot.",
+      "spot": "wall",
+      "face": null,
+      "look": "‘춘배가 팔자고 했다. 미라가 떠나자고 했다. 너는 오리를 안고 왔다.’ “할머니, 이걸 왜 붙여 뒀어?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "locker",
+      "name": "17번 사물함",
+      "art": "A tall dented green metal locker, a round brass dial, peeling paint, a bent lower corner.",
+      "spot": "floor",
+      "face": null,
+      "look": "“할머니가 제일 아끼던 사물함이야.” 다이얼 세 개가 꼼짝도 안 한다.",
+      "lock": {
+       "kind": "marks",
+       "question": "“할머니가 마지막으로 들은 말 순서대로 무늬 세 개를 맞추자.”",
+       "options": [
+        "노랑 달",
+        "빨강 물방울",
+        "초록 잎",
+        "파랑 별"
+       ],
+       "clues": [
+        "grandparents_photo",
+        "child_drawing",
+        "farewell_letter"
+       ],
+       "how": "사진에서 춘배 할아버지의 수건은 파랑 별임을 안다. 그림에서 엄마 미라는 노랑 달, 나는 초록 잎 수건임을 안다. 편지는 춘배 할아버지, 엄마 미라, 나의 말과 방문 순서를 알려 준다. 따라서 그 순서의 무늬는 파랑 별, 노랑 달, 초록 잎이다.",
+       "answer": [
+        "파랑 별",
+        "노랑 달",
+        "초록 잎"
+       ],
+       "hints": [
+        "벽의 사진과 내 그림부터 다시 보자.",
+        "사진과 그림에 적힌 사람별 수건 무늬를 확인하자.",
+        "편지에 나온 세 사람의 순서대로 그 사람들의 무늬를 돌리자."
+       ],
+       "wrong": "“철컥.” 다이얼이 한 칸 돌아갔다가 다시 잠겼다."
+      },
+      "inside": "열렸다! 출입문 열쇠와 할머니 편지가 있다. ‘목욕탕은 네가 웃으면 다시 따뜻해진다.’",
+      "hidden_in": null,
+      "item": "exit_key"
+     },
+     {
+      "id": "plastic_duck",
+      "name": "고무 오리",
+      "art": "A small yellow rubber duck on a low tile ledge, orange beak, one scuffed side, a tiny water drop.",
+      "spot": "floor",
+      "face": null,
+      "look": "“내가 안고 왔다는 그 오리네.” 아직도 삑 소리가 난다. 너 참 오래 버텼다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "massage_chair",
+      "name": "안마 의자",
+      "art": "A bulky brown vinyl massage chair, cracked armrest, padded footrest, loose black power cord.",
+      "spot": "floor",
+      "face": null,
+      "look": "“춘배 할아버지는 여기서 코를 골았지.” 안마보다 코골이가 더 컸다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  }
+ },
+ "result": {
+  "escapable": true,
+  "steps": 8,
+  "errors": {}
+ },
+ "log": [
+  {
+   "at": 16.1,
+   "do": "뼈대",
+   "got": "통과했다.",
+   "content": {
+    "pitches": [
+     "목욕탕 단골들은 사라진 목욕탕 주인 복순 할머니가 보물 사물함을 남겼다고 믿는다. 하지만 사물함은 손녀인 내가 할머니가 끝내 떠나지 못하게 붙든 사람을 고르게 하려 만든 마지막 선물이고, 나는 미안함과 고마움이 함께 든다.",
+     "잠긴 사물함은 밤마다 울리는 귀신 목소리의 근원으로 소문났다. 진실은 복순 할머니가 치매가 온 남편 춘배 할아버지를 위해 매일 같은 목욕 순서를 녹음해 둔 것이며, 나는 무서움 대신 먹먹해진다.",
+     "나는 목욕탕 주인 복순 할머니가 몰래 세금을 피한 돈을 숨겼다고 믿는다. 진실은 동네 사람들의 잃어버린 물건을 모아 둔 사물함이고, 나는 욕심냈던 내가 우습고 따뜻해진다."
+    ],
+    "chosen": "첫 번째 이야기로 정한다. 낡은 목욕탕을 끝까지 지킨 복순 할머니를 좋아하게 만들고, 보물 찾기처럼 시작한 일이 손녀에게 남긴 작별 인사였다는 뒤집힘을 전하고 싶다.",
+    "title": "복순 목욕탕 17번",
+    "story": "문 닫은 복순 목욕탕에 들어왔다가 출입문이 잠겼다. 카운터에는 내 할머니인 복순 할머니가 남긴 17번 사물함 열쇠가 있다고 한다. 그런데 사물함도 잠겼다. “할머니, 열쇠 찾으러 왔는데 또 문제야?”",
+    "goal": "사물함을 열어 출입문 열쇠를 얻고, 할머니가 마지막으로 누구에게 목욕탕을 맡기려 했는지 맞힌다.",
+    "items": [
+     {
+      "id": "exit_key",
+      "name": "출입문 열쇠"
+     }
+    ],
+    "rooms": [
+     {
+      "id": "locker_room",
+      "name": "복순 목욕탕 17번 사물함",
+      "brief": "① 김이 빠진 탈의실의 낡은 17번 사물함은 할머니가 숨긴 돈통처럼 보인다.\n② 복순 할머니의 고무 오리 사진, 손녀의 젖은 장화 그림, 그리고 세 사람의 수건 표식을 견주면 할머니가 마지막으로 챙긴 사람을 안다.\n③ 사물함을 열면 돈 대신 출입문 열쇠와, 손녀가 목욕탕을 이어 달라는 할머니의 손편지가 다시 보인다. 자물쇠는 marks다.",
+      "needs": [],
+      "gives": "exit_key",
+      "locks": 1,
+      "reveals": "복순 할머니는 목욕탕을 팔라는 춘배 할아버지에게도, 떠나자는 딸에게도 고무 오리를 챙겨 온 손녀를 기다리겠다고 했다.",
+      "scene": "Faded tiled walls, a damp gray floor, a frosted high window, and pale yellow ceiling light."
+     }
+    ],
+    "exit_needs": [
+     "exit_key"
+    ],
+    "final": null,
+    "ending": "사물함 안에는 출입문 열쇠와 할머니 편지가 있었다. ‘목욕탕은 네가 웃으면 다시 따뜻해진다.’ 문을 열며 고무 오리를 챙겼다. “할머니, 이건 내가 맡을게.”"
+   }
+  },
+  {
+   "at": 46.5,
+   "do": "방 locker_room",
+   "got": "통과했다.",
+   "content": {
+    "intro": "탈의실에 17번 사물함만 덩그러니 잠겨 있다. 할머니가 이걸 열면 나갈 열쇠가 나온댔지. “돈이 나오면… 아니, 일단 나가자.”",
+    "things": [
+     {
+      "id": "grandparents_photo",
+      "name": "복순 할머니와 춘배 할아버지 사진",
+      "art": "A small sepia photograph in a chipped wooden frame, two smiling elderly figures, curled corners, a water stain.",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 별",
+        "빨강 물방울"
+       ]
+      },
+      "look": "“할머니와 춘배 할아버지네.” 사진 아래엔 ‘춘배는 파랑 별, 복순은 빨강 물방울’이라 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "child_drawing",
+      "name": "내가 그린 목욕탕 그림",
+      "art": "A crumpled child drawing on pale paper, wax crayon steam, blue tile shapes, a taped corner.",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 달",
+        "초록 잎"
+       ]
+      },
+      "look": "“내 그림이 왜 여기 있지?” 엄마 미라는 노랑 달, 나는 초록 잎 수건을 들고 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "farewell_letter",
+      "name": "접힌 편지",
+      "art": "A folded cream paper letter with a faded pink ribbon, soft creases, a tiny water blot.",
+      "spot": "wall",
+      "face": null,
+      "look": "‘춘배가 팔자고 했다. 미라가 떠나자고 했다. 너는 오리를 안고 왔다.’ “할머니, 이걸 왜 붙여 뒀어?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "locker",
+      "name": "17번 사물함",
+      "art": "A tall dented green metal locker, a round brass dial, peeling paint, a bent lower corner.",
+      "spot": "floor",
+      "face": null,
+      "look": "“할머니가 제일 아끼던 사물함이야.” 다이얼 세 개가 꼼짝도 안 한다.",
+      "lock": {
+       "kind": "marks",
+       "question": "“할머니가 마지막으로 들은 말 순서대로 무늬 세 개를 맞추자.”",
+       "options": [
+        "노랑 달",
+        "빨강 물방울",
+        "초록 잎",
+        "파랑 별"
+       ],
+       "clues": [
+        "grandparents_photo",
+        "child_drawing",
+        "farewell_letter"
+       ],
+       "how": "사진에서 춘배 할아버지의 수건은 파랑 별임을 안다. 그림에서 엄마 미라는 노랑 달, 나는 초록 잎 수건임을 안다. 편지는 춘배 할아버지, 엄마 미라, 나의 말과 방문 순서를 알려 준다. 따라서 그 순서의 무늬는 파랑 별, 노랑 달, 초록 잎이다.",
+       "answer": [
+        "파랑 별",
+        "노랑 달",
+        "초록 잎"
+       ],
+       "hints": [
+        "벽의 사진과 내 그림부터 다시 보자.",
+        "사진과 그림에 적힌 사람별 수건 무늬를 확인하자.",
+        "편지에 나온 세 사람의 순서대로 그 사람들의 무늬를 돌리자."
+       ],
+       "wrong": "“철컥.” 다이얼이 한 칸 돌아갔다가 다시 잠겼다."
+      },
+      "inside": "열렸다! 출입문 열쇠와 할머니 편지가 있다. ‘목욕탕은 네가 웃으면 다시 따뜻해진다.’",
+      "hidden_in": null,
+      "item": "exit_key"
+     },
+     {
+      "id": "plastic_duck",
+      "name": "고무 오리",
+      "art": "A small yellow rubber duck on a low tile ledge, orange beak, one scuffed side, a tiny water drop.",
+      "spot": "floor",
+      "face": null,
+      "look": "“내가 안고 왔다는 그 오리네.” 아직도 삑 소리가 난다. 너 참 오래 버텼다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "massage_chair",
+      "name": "안마 의자",
+      "art": "A bulky brown vinyl massage chair, cracked armrest, padded footrest, loose black power cord.",
+      "spot": "floor",
+      "face": null,
+      "look": "“춘배 할아버지는 여기서 코를 골았지.” 안마보다 코골이가 더 컸다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 57.2,
+   "do": "시험 locker_room",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: grandparents_photo → “할머니와 춘배 할아버지네.” 사진 아래엔 ‘춘배는 파랑 별, 복순은 빨강 물방울’이라 적혀 있다.\n[그림] 무늬가 왼쪽부터 파랑 별, 빨강 물방울\n살펴봄: farewell_letter → ‘춘배가 팔자고 했다. 미라가 떠나자고 했다. 너는 오리를 안고 왔다.’ “할머니, 이걸 왜 붙여 뒀어?”\n살펴봄: child_drawing → “내 그림이 왜 여기 있지?” 엄마 미라는 노랑 달, 나는 초록 잎 수건을 들고 있다.\n[그림] 무늬가 왼쪽부터 노랑 달, 초록 잎\n살펴봄: locker → “할머니가 제일 아끼던 사물함이야.” 다이얼 세 개가 꼼짝도 안 한다.\n[잠김] “할머니가 마지막으로 들은 말 순서대로 무늬 세 개를 맞추자.”\n보기: 노랑 달 / 빨강 물방울 / 초록 잎 / 파랑 별\n(다이얼 3개)\n살펴봄: massage_chair → “춘배 할아버지는 여기서 코를 골았지.” 안마보다 코골이가 더 컸다.\n살펴봄: plastic_duck → “내가 안고 왔다는 그 오리네.” 아직도 삑 소리가 난다. 너 참 오래 버텼다.\n답을 넣음: locker ← 파랑 별, 노랑 달, 초록 잎 → 열렸습니다!\n열렸다! 출입문 열쇠와 할머니 편지가 있다. ‘목욕탕은 네가 웃으면 다시 따뜻해진다.’\n[얻음] 출입문 열쇠\n마지막 말: [클리어]\n\n[플레이어 2] 풀었음\n살펴봄: grandparents_photo → “할머니와 춘배 할아버지네.” 사진 아래엔 ‘춘배는 파랑 별, 복순은 빨강 물방울’이라 적혀 있다.\n[그림] 무늬가 왼쪽부터 파랑 별, 빨강 물방울\n살펴봄: farewell_letter → ‘춘배가 팔자고 했다. 미라가 떠나자고 했다. 너는 오리를 안고 왔다.’ “할머니, 이걸 왜 붙여 뒀어?”\n살펴봄: child_drawing → “내 그림이 왜 여기 있지?” 엄마 미라는 노랑 달, 나는 초록 잎 수건을 들고 있다.\n[그림] 무늬가 왼쪽부터 노랑 달, 초록 잎\n살펴봄: locker → “할머니가 제일 아끼던 사물함이야.” 다이얼 세 개가 꼼짝도 안 한다.\n[잠김] “할머니가 마지막으로 들은 말 순서대로 무늬 세 개를 맞추자.”\n보기: 노랑 달 / 빨강 물방울 / 초록 잎 / 파랑 별\n(다이얼 3개)\n살펴봄: massage_chair → “춘배 할아버지는 여기서 코를 골았지.” 안마보다 코골이가 더 컸다.\n살펴봄: plastic_duck → “내가 안고 왔다는 그 오리네.” 아직도 삑 소리가 난다. 너 참 오래 버텼다.\n답을 넣음: locker ← 파랑 별, 노랑 달, 초록 잎 → 열렸습니다!\n열렸다! 출입문 열쇠와 할머니 편지가 있다. ‘목욕탕은 네가 웃으면 다시 따뜻해진다.’\n[얻음] 출입문 열쇠\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: grandparents_photo → “할머니와 춘배 할아버지네.” 사진 아래엔 ‘춘배는 파랑 별, 복순은 빨강 물방울’이라 적혀 있다.\n[그림] 무늬가 왼쪽부터 파랑 별, 빨강 물방울\n살펴봄: farewell_letter → ‘춘배가 팔자고 했다. 미라가 떠나자고 했다. 너는 오리를 안고 왔다.’ “할머니, 이걸 왜 붙여 뒀어?”\n살펴봄: child_drawing → “내 그림이 왜 여기 있지?” 엄마 미라는 노랑 달, 나는 초록 잎 수건을 들고 있다.\n[그림] 무늬가 왼쪽부터 노랑 달, 초록 잎\n살펴봄: locker → “할머니가 제일 아끼던 사물함이야.” 다이얼 세 개가 꼼짝도 안 한다.\n[잠김] “할머니가 마지막으로 들은 말 순서대로 무늬 세 개를 맞추자.”\n보기: 노랑 달 / 빨강 물방울 / 초록 잎 / 파랑 별\n(다이얼 3개)\n살펴봄: massage_chair → “춘배 할아버지는 여기서 코를 골았지.” 안마보다 코골이가 더 컸다.\n살펴봄: plastic_duck → “내가 안고 왔다는 그 오리네.” 아직도 삑 소리가 난다. 너 참 오래 버텼다.\n답을 넣음: locker ← 파랑 별, 노랑 달, 초록 잎 → 열렸습니다!\n열렸다! 출입문 열쇠와 할머니 편지가 있다. ‘목욕탕은 네가 웃으면 다시 따뜻해진다.’\n[얻음] 출입문 열쇠\n마지막 말: ",
+   "solved": 3
+  }
+ ]
+}

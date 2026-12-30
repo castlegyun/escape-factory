@@ -1,0 +1,1169 @@
+{
+ "prompt": "폐교에 갇혔다. 방송실, 과학실, 교장실을 거쳐 새벽 전에 나가야 한다",
+ "level": "easy",
+ "maker": "gpt-5.6-terra",
+ "player": "gpt-5.6-luna",
+ "budget": 80,
+ "seconds": 155.7,
+ "total": {
+  "calls": 49,
+  "tokens_in": 165697,
+  "tokens_out": 12160
+ },
+ "game": {
+  "plan": {
+   "pitches": [
+    "폐교의 귀신 장난이라고 믿는다 → 잠긴 방들은 전 교장 보라 선생님이 떠나는 학생 민재에게 남긴 마지막 수업이었다 → 나를 겁주려던 흔적이 사실 나를 믿어 준 어른의 마음이라 뭉클하다.",
+    "누군가 폐교에서 실험을 했다고 믿는다 → 과학실의 이상한 장치는 학생들이 교장실의 비밀을 숨기려 꾸민 가짜 전시였다 → 무서웠던 내가 아이들보다 더 잘 속았다는 게 어이없다.",
+    "도둑이 학교 보물을 찾는다고 믿는다 → 보물은 학교를 허물기 전 친구들이 각자 가져가려던 평범한 추억 상자였다 → 값비싼 것보다 서로의 물건을 챙긴 마음에 웃다가 찡하다."
+   ],
+   "chosen": "첫 번째를 고른다. 무서운 폐교라는 익숙한 시작을, 한 사람을 믿게 해 주려던 마지막 수업으로 뒤집으면 방의 물건들이 따뜻하게 다시 보인다.",
+   "title": "새벽 종이 울리기 전에",
+   "story": "졸업생 민재인 나는 폐교에 추억 상자를 찾으러 왔다. 바람에 현관문이 잠겨 버렸다. “귀신이면 문부터 열어 줘!” 전 교장 보라 선생님이 남겼다는 세 방의 물건을 찾아 새벽 전에 나가야 한다.",
+   "goal": "방송실과 과학실의 물건을 찾아 교장실을 열고 현관문 열쇠를 얻는다.",
+   "items": [
+    {
+     "id": "bell_token",
+     "name": "종 모양 토큰"
+    },
+    {
+     "id": "star_token",
+     "name": "별 모양 토큰"
+    },
+    {
+     "id": "front_door_key",
+     "name": "현관문 열쇠"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "broadcast_room",
+     "name": "방송실",
+     "brief": "① 먼지 낀 방송실은 귀신이 마지막 방송을 틀어 둔 곳처럼 보인다.\n② 보라 선생님이 민재에게 붙인 별명과, 졸업식에 부르려던 노래 제목을 견주면 상자에 넣을 낱말을 안다.\n③ 열면 종 모양 토큰과 민재가 떨지 말라고 연습시킨 사진이 나와, 무서운 방송이 응원이었다고 다시 보인다.\n방송실 주인 보라 선생님은 민재가 졸업식 인사를 하게 하려고 노래를 골랐다. word 자물쇠로 민재가 끝내 부를 별명을 묻는다.",
+     "needs": [],
+     "gives": "bell_token",
+     "locks": 1,
+     "reveals": "보라 선생님은 말이 빠른 민재에게 졸업식 방송을 맡기고, 떨지 말라며 연습시켰다.",
+     "scene": "Pale green walls, a dark wooden floor, one narrow window, and cold moonlight."
+    },
+    {
+     "id": "science_room",
+     "name": "과학실",
+     "brief": "① 깨진 듯한 과학실은 누가 밤에 이상한 실험을 한 곳처럼 보인다.\n② 유리병의 주인별 무늬와, 아이들이 천둥을 피해 숨은 순서를 견주면 다이얼 순서를 안다.\n③ 열면 별 모양 토큰과 보라 선생님이 아이들을 웃긴 종이 화산 사진이 나와, 소란이 놀이였다고 다시 보인다.\n과학실 주인 보라 선생님은 비 오는 날 민재와 친구들을 데리고 화산 놀이를 했다. marks 자물쇠로 아이들이 숨은 순서를 묻는다.",
+     "needs": [],
+     "gives": "star_token",
+     "locks": 1,
+     "reveals": "천둥 친 날 보라 선생님은 민재와 친구들을 과학실에 숨기고 종이 화산으로 웃게 했다.",
+     "scene": "Faded blue tiled walls, a gray stone floor, two high windows, and thin moonlight."
+    },
+    {
+     "id": "principal_office",
+     "name": "교장실",
+     "brief": "① 잠긴 교장실은 보라 선생님이 무서운 벌을 남긴 곳처럼 보인다.\n② 방송실 토큰과 과학실 토큰의 모양, 그리고 책상 위 사진의 약속을 견주면 마지막 상자를 열 사실을 안다.\n③ 열면 현관문 열쇠와 민재를 믿는다는 편지가 나와, 세 방의 장난이 마지막 수업이었다고 다시 보인다.\n교장실 주인 보라 선생님은 폐교 날 민재가 자기 목소리를 찾기를 바랐다. order 자물쇠로 선생님이 민재에게 시킨 세 가지 일을 묻는다.",
+     "needs": [
+      "bell_token",
+      "star_token"
+     ],
+     "gives": "front_door_key",
+     "locks": 1,
+     "reveals": "보라 선생님은 폐교 날 민재가 자기 목소리를 믿길 바라며 세 방에 작은 수업을 남겼다.",
+     "scene": "Brown paneled walls, a polished dark floor, tall curtained windows, and a dim desk lamp glow."
+    }
+   ],
+   "exit_needs": [
+    "bell_token",
+    "star_token",
+    "front_door_key"
+   ],
+   "final": {
+    "question": "“보라 선생님이 세 방을 잠근 까닭은?”",
+    "options": [
+     "민재를 겁주어 내보내려고",
+     "민재의 추억 상자를 숨기려고",
+     "민재가 자기 목소리를 믿게 하려고"
+    ],
+    "why": "방송실 조각에서 보라는 민재에게 졸업식 방송을 맡기고 떨지 않게 연습시켰다. 과학실 조각에서는 겁난 아이들을 놀이로 웃게 했다. 교장실 조각은 민재가 자기 목소리를 믿길 바랐다고 직접 말한다. 따라서 겁주기나 단순히 상자를 숨긴 일이 아니라 세 번째 답만 남는다.",
+    "answer": "민재가 자기 목소리를 믿게 하려고",
+    "wrong_ending": "문이 조용하다. “아냐, 선생님은 그런 분이 아니었지.” 다시 생각해 봐야겠다."
+   },
+   "ending": "마지막 문이 열리자 현관문 열쇠가 손에 잡힌다. 보라 선생님은 내가 겁낼 때마다 먼저 웃게 해 주던 분이었다. 밖에서 새벽 종이 울린다. “이번엔 내가 먼저 말할게요.”"
+  },
+  "rooms": {
+   "broadcast_room": {
+    "intro": "먼지 낀 방송실 문이 삐걱 열렸다. 방송 장비는 꺼져 있는데도 괜히 목이 마른다. “내 목소리도 이 방만큼 먼지 났겠지.”",
+    "things": [
+     {
+      "id": "graduation_photo",
+      "name": "졸업식 사진",
+      "art": "a silver photo frame, faded group photograph, chipped corner, small blue ribbon",
+      "spot": "wall",
+      "face": null,
+      "look": "“졸업식 사진이다. 보라 선생님은 날 밤하늘의 빛나는 다섯 꼭짓점이라 부르셨다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "song_sheet",
+      "name": "노래 악보",
+      "art": "cream paper sheets, black music notes, curled edges, red paper clip",
+      "spot": "wall",
+      "face": null,
+      "look": "“졸업식 노래네. 밤길을 비춰 주는 친구를 부르는 노래다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "broadcast_box",
+      "name": "파란 방송 상자",
+      "art": "blue metal box, round brass dial, scratched lid, tiny speaker grille",
+      "spot": "floor",
+      "face": null,
+      "look": "“파란 상자에 낱말 자물쇠가 달렸다. 선생님, 아직도 시험을 내세요?”",
+      "lock": {
+       "kind": "word",
+       "question": "“내 별명을 낱말로 넣어 봐.”",
+       "options": [],
+       "clues": [
+        "graduation_photo",
+        "song_sheet"
+       ],
+       "how": "졸업식 사진에서 보라 선생님이 민재를 밤하늘에서 빛나는 다섯 꼭짓점으로 불렀음을 알 수 있다. 노래 악보도 밤길을 비추는 친구를 노래한다고 확인해 준다. 둘 다 가리키는 별명을 ‘별’로 넣는다.",
+       "answer": [
+        "별"
+       ],
+       "hints": [
+        "졸업식 사진과 노래 악보를 다시 보자.",
+        "둘 다 밤에 빛을 주는 대상을 말한다.",
+        "밤하늘의 다섯 꼭짓점 물건 이름을 넣자."
+       ],
+       "wrong": "“삐익! 내 목이 더 쉬겠네.” 상자가 짧게 울린다."
+      },
+      "inside": "“열렸다! 종 모양 토큰이다. 사진 뒤에는 선생님이 내 등을 두드리는 모습도 있다.”",
+      "hidden_in": null,
+      "item": "bell_token"
+     },
+     {
+      "id": "headphones",
+      "name": "큰 헤드폰",
+      "art": "black padded headphones, cracked headband, coiled gray cable, worn ear pads",
+      "spot": "floor",
+      "face": null,
+      "look": "“이걸 쓰고 혼자 DJ 흉내를 냈지. 청취자는 나뿐이었다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "microphone",
+      "name": "은색 마이크",
+      "art": "silver microphone, black mesh head, short stand, bent cable",
+      "spot": "floor",
+      "face": null,
+      "look": "“마이크야. 오늘은 네가 먼저 말해 줬으면 좋겠다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "paper_cup",
+      "name": "종이컵",
+      "art": "white paper cup, yellow rim, small coffee stain, folded edge",
+      "spot": "floor",
+      "face": null,
+      "look": "“선생님은 방송 전마다 따뜻한 물을 주셨다. 내 목보다 손이 먼저 떨렸지만.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "science_room": {
+    "intro": "과학실 문을 여니 유리병들이 달빛에 번쩍인다. 바닥의 하얀 가루가 발에 묻는다. “유령 가루면 환불도 안 되겠네.”",
+    "things": [
+     {
+      "id": "name_jars",
+      "name": "이름표 유리병",
+      "art": "three clear glass jars, cork stoppers, white name tags, wooden shelf",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 별",
+        "초록 잎",
+        "빨강 달"
+       ]
+      },
+      "look": "“왼쪽 파랑 별은 유나 병이다. 가운데 초록 잎은 도윤 병이고, 오른쪽 빨강 달은 내 민재 병이다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "thunder_note",
+      "name": "구겨진 쪽지",
+      "art": "crumpled cream note, blue ink smudges, torn lower corner, held by a clip",
+      "spot": "wall",
+      "face": null,
+      "look": "“쪽지다. ‘첫 천둥엔 유나, 다음엔 민재, 마지막엔 도윤이 숨었다.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "experiment_cabinet",
+      "name": "유리 실험장",
+      "art": "tall glass cabinet, brass three-dial lock, dark wooden frame, cloudy glass door",
+      "spot": "floor",
+      "face": null,
+      "look": "“실험장에 무늬 다이얼이 셋이다. 종이 화산보다 이게 더 무섭다.”",
+      "lock": {
+       "kind": "marks",
+       "question": "“숨은 차례대로 무늬 셋을 맞춰 봐.”",
+       "options": [
+        "빨강 달",
+        "빨강 별",
+        "초록 잎",
+        "파랑 달",
+        "파랑 별"
+       ],
+       "clues": [
+        "name_jars",
+        "thunder_note"
+       ],
+       "how": "이름표 유리병은 유나가 파랑 별, 도윤이 초록 잎, 민재가 빨강 달인 것을 알려 준다. 구겨진 쪽지는 숨은 순서가 유나, 민재, 도윤이라고 말한다. 그러므로 그 이름에 붙은 무늬를 순서대로 파랑 별, 빨강 달, 초록 잎으로 맞춘다.",
+       "answer": [
+        "파랑 별",
+        "빨강 달",
+        "초록 잎"
+       ],
+       "hints": [
+        "이름표 유리병과 구겨진 쪽지를 보자.",
+        "누가 어느 무늬 병인지와 누가 먼저 숨었는지를 잇자.",
+        "유나, 민재, 도윤의 무늬를 그 차례대로 놓자."
+       ],
+       "wrong": "“철컥.” 다이얼이 제자리로 돌아간다."
+      },
+      "inside": "“열렸다! 별 모양 토큰이다. 안에는 종이 화산 앞에서 웃는 우리 사진도 있다.”",
+      "hidden_in": null,
+      "item": "star_token"
+     },
+     {
+      "id": "skeleton_model",
+      "name": "작은 뼈 모형",
+      "art": "ivory plastic skeleton, round black base, loose jaw, tiny red bow tie",
+      "spot": "floor",
+      "face": null,
+      "look": "“뼈 모형도 나를 본다. 넌 시험을 안 봐서 좋겠다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "goggles",
+      "name": "노란 보안경",
+      "art": "yellow safety goggles, clear scratched lenses, blue elastic strap, folded cloth",
+      "spot": "floor",
+      "face": null,
+      "look": "“보안경이다. 화산이 터질 때 다들 이걸 쓰고 영웅인 척했다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "paper_volcano",
+      "name": "종이 화산",
+      "art": "brown paper volcano, white cotton smoke, red painted rim, square cardboard base",
+      "spot": "floor",
+      "face": null,
+      "look": "“종이 화산이다. 선생님은 거품이 넘치면 박수를 치셨다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "principal_office": {
+    "intro": "종 토큰과 별 토큰을 문 옆 홈에 대자 교장실이 열렸다. 책상 위 상자가 나를 기다리고 있다. “선생님, 이제 진짜 마지막 문제죠?”",
+    "things": [
+     {
+      "id": "practice_photo",
+      "name": "연습 사진",
+      "art": "wooden photo frame, faded classroom photo, blue thumbtack, bent corner",
+      "spot": "wall",
+      "face": null,
+      "look": "“사진 밑에 적혔다. ‘민재는 말하기, 유나는 듣기, 도윤은 박수 치기.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lesson_card",
+      "name": "작은 수업 카드",
+      "art": "cream card, blue border, round brass pin, folded lower edge",
+      "spot": "wall",
+      "face": null,
+      "look": "“카드다. ‘연습은 유나, 민재, 도윤 차례로 했다.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "principal_box",
+      "name": "나무 약속 상자",
+      "art": "dark walnut box, three brass slots, carved lid, small keyhole",
+      "spot": "floor",
+      "face": null,
+      "look": "“나무 상자에 세 칸이 있다. 내가 연습한 일을 차례로 고르는 모양이다.”",
+      "lock": {
+       "kind": "order",
+       "question": "“연습한 일을 차례대로 놓아 봐.”",
+       "options": [
+        "박수 치기",
+        "내 말 하기",
+        "노래 듣기"
+       ],
+       "clues": [
+        "practice_photo",
+        "lesson_card"
+       ],
+       "how": "작은 수업 카드는 연습 순서가 유나, 민재, 도윤이라고 알려 준다. 연습 사진은 유나는 듣기, 민재는 말하기, 도윤은 박수 치기라고 알려 준다. 따라서 유나의 노래 듣기, 민재의 내 말 하기, 도윤의 박수 치기 순으로 놓는다.",
+       "answer": [
+        "노래 듣기",
+        "내 말 하기",
+        "박수 치기"
+       ],
+       "hints": [
+        "연습 사진과 작은 수업 카드를 보자.",
+        "카드의 사람 순서와 사진의 사람이 한 일을 잇자.",
+        "유나, 민재, 도윤이 한 일을 차례대로 놓자."
+       ],
+       "wrong": "“딸깍.” 나무 칸들이 다시 흩어진다."
+      },
+      "inside": "“열렸다! 현관문 열쇠다. 편지에는 ‘민재야, 네 말은 들을 만해’라고 적혔다.”",
+      "hidden_in": null,
+      "item": "front_door_key"
+     },
+     {
+      "id": "globe",
+      "name": "낡은 지구본",
+      "art": "blue green globe, brass meridian ring, dark wood stand, peeling surface",
+      "spot": "floor",
+      "face": null,
+      "look": "“지구본이다. 학교 밖도 이렇게 넓었는데, 난 왜 늘 여기만 무서워했지?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "teapot",
+      "name": "꽃무늬 찻주전자",
+      "art": "white ceramic teapot, blue flower pattern, curved handle, small chipped spout",
+      "spot": "floor",
+      "face": null,
+      "look": "“선생님 찻주전자다. 쓴 차도 웃으며 마시면 덜 썼다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "umbrella",
+      "name": "빨간 우산",
+      "art": "folded red umbrella, black curved handle, silver tip, tied fabric strap",
+      "spot": "floor",
+      "face": null,
+      "look": "“빨간 우산이다. 선생님은 비만 오면 꼭 누군가에게 빌려주셨다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  }
+ },
+ "result": {
+  "escapable": true,
+  "steps": 22,
+  "errors": {}
+ },
+ "log": [
+  {
+   "at": 27.7,
+   "do": "뼈대",
+   "got": "통과했다.",
+   "content": {
+    "pitches": [
+     "폐교의 귀신 장난이라고 믿는다 → 잠긴 방들은 전 교장 보라 선생님이 떠나는 학생 민재에게 남긴 마지막 수업이었다 → 나를 겁주려던 흔적이 사실 나를 믿어 준 어른의 마음이라 뭉클하다.",
+     "누군가 폐교에서 실험을 했다고 믿는다 → 과학실의 이상한 장치는 학생들이 교장실의 비밀을 숨기려 꾸민 가짜 전시였다 → 무서웠던 내가 아이들보다 더 잘 속았다는 게 어이없다.",
+     "도둑이 학교 보물을 찾는다고 믿는다 → 보물은 학교를 허물기 전 친구들이 각자 가져가려던 평범한 추억 상자였다 → 값비싼 것보다 서로의 물건을 챙긴 마음에 웃다가 찡하다."
+    ],
+    "chosen": "첫 번째를 고른다. 무서운 폐교라는 익숙한 시작을, 한 사람을 믿게 해 주려던 마지막 수업으로 뒤집으면 방의 물건들이 따뜻하게 다시 보인다.",
+    "title": "새벽 종이 울리기 전에",
+    "story": "졸업생 민재인 나는 폐교에 추억 상자를 찾으러 왔다. 바람에 현관문이 잠겨 버렸다. “귀신이면 문부터 열어 줘!” 전 교장 보라 선생님이 남겼다는 세 방의 물건을 찾아 새벽 전에 나가야 한다.",
+    "goal": "방송실과 과학실의 물건을 찾아 교장실을 열고 현관문 열쇠를 얻는다.",
+    "items": [
+     {
+      "id": "bell_token",
+      "name": "종 모양 토큰"
+     },
+     {
+      "id": "star_token",
+      "name": "별 모양 토큰"
+     },
+     {
+      "id": "front_door_key",
+      "name": "현관문 열쇠"
+     }
+    ],
+    "rooms": [
+     {
+      "id": "broadcast_room",
+      "name": "방송실",
+      "brief": "① 먼지 낀 방송실은 귀신이 마지막 방송을 틀어 둔 곳처럼 보인다.\n② 보라 선생님이 민재에게 붙인 별명과, 졸업식에 부르려던 노래 제목을 견주면 상자에 넣을 낱말을 안다.\n③ 열면 종 모양 토큰과 민재가 떨지 말라고 연습시킨 사진이 나와, 무서운 방송이 응원이었다고 다시 보인다.\n방송실 주인 보라 선생님은 민재가 졸업식 인사를 하게 하려고 노래를 골랐다. word 자물쇠로 민재가 끝내 부를 별명을 묻는다.",
+      "needs": [],
+      "gives": "bell_token",
+      "locks": 1,
+      "reveals": "보라 선생님은 말이 빠른 민재에게 졸업식 방송을 맡기고, 떨지 말라며 연습시켰다.",
+      "scene": "Pale green walls, a dark wooden floor, one narrow window, and cold moonlight."
+     },
+     {
+      "id": "science_room",
+      "name": "과학실",
+      "brief": "① 깨진 듯한 과학실은 누가 밤에 이상한 실험을 한 곳처럼 보인다.\n② 유리병의 주인별 무늬와, 아이들이 천둥을 피해 숨은 순서를 견주면 다이얼 순서를 안다.\n③ 열면 별 모양 토큰과 보라 선생님이 아이들을 웃긴 종이 화산 사진이 나와, 소란이 놀이였다고 다시 보인다.\n과학실 주인 보라 선생님은 비 오는 날 민재와 친구들을 데리고 화산 놀이를 했다. marks 자물쇠로 아이들이 숨은 순서를 묻는다.",
+      "needs": [],
+      "gives": "star_token",
+      "locks": 1,
+      "reveals": "천둥 친 날 보라 선생님은 민재와 친구들을 과학실에 숨기고 종이 화산으로 웃게 했다.",
+      "scene": "Faded blue tiled walls, a gray stone floor, two high windows, and thin moonlight."
+     },
+     {
+      "id": "principal_office",
+      "name": "교장실",
+      "brief": "① 잠긴 교장실은 보라 선생님이 무서운 벌을 남긴 곳처럼 보인다.\n② 방송실 토큰과 과학실 토큰의 모양, 그리고 책상 위 사진의 약속을 견주면 마지막 상자를 열 사실을 안다.\n③ 열면 현관문 열쇠와 민재를 믿는다는 편지가 나와, 세 방의 장난이 마지막 수업이었다고 다시 보인다.\n교장실 주인 보라 선생님은 폐교 날 민재가 자기 목소리를 찾기를 바랐다. order 자물쇠로 선생님이 민재에게 시킨 세 가지 일을 묻는다.",
+      "needs": [
+       "bell_token",
+       "star_token"
+      ],
+      "gives": "front_door_key",
+      "locks": 1,
+      "reveals": "보라 선생님은 폐교 날 민재가 자기 목소리를 믿길 바라며 세 방에 작은 수업을 남겼다.",
+      "scene": "Brown paneled walls, a polished dark floor, tall curtained windows, and a dim desk lamp glow."
+     }
+    ],
+    "exit_needs": [
+     "bell_token",
+     "star_token",
+     "front_door_key"
+    ],
+    "final": {
+     "question": "“보라 선생님이 세 방을 잠근 까닭은?”",
+     "options": [
+      "민재를 겁주어 내보내려고",
+      "민재의 추억 상자를 숨기려고",
+      "민재가 자기 목소리를 믿게 하려고"
+     ],
+     "why": "방송실 조각에서 보라는 민재에게 졸업식 방송을 맡기고 떨지 않게 연습시켰다. 과학실 조각에서는 겁난 아이들을 놀이로 웃게 했다. 교장실 조각은 민재가 자기 목소리를 믿길 바랐다고 직접 말한다. 따라서 겁주기나 단순히 상자를 숨긴 일이 아니라 세 번째 답만 남는다.",
+     "answer": "민재가 자기 목소리를 믿게 하려고",
+     "wrong_ending": "문이 조용하다. “아냐, 선생님은 그런 분이 아니었지.” 다시 생각해 봐야겠다."
+    },
+    "ending": "마지막 문이 열리자 현관문 열쇠가 손에 잡힌다. 보라 선생님은 내가 겁낼 때마다 먼저 웃게 해 주던 분이었다. 밖에서 새벽 종이 울린다. “이번엔 내가 먼저 말할게요.”"
+   }
+  },
+  {
+   "at": 43.1,
+   "do": "방 broadcast_room",
+   "got": "걸렸다.\n- 파란 방송 상자: 정답이 '노래 악보'의 글에 그대로 적혀 있다",
+   "content": {
+    "intro": "먼지 낀 방송실 문이 삐걱 열렸다. 방송 장비는 꺼져 있는데도 괜히 목이 마른다. “내 목소리도 이 방만큼 먼지 났겠지.”",
+    "things": [
+     {
+      "id": "graduation_photo",
+      "name": "졸업식 사진",
+      "art": "a silver photo frame, faded group photograph, chipped corner, small blue ribbon",
+      "spot": "wall",
+      "face": null,
+      "look": "“졸업식 사진이다. 보라 선생님이 내 별명은 노래 제목 속 새라고 하셨지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "song_sheet",
+      "name": "노래 악보",
+      "art": "cream paper sheets, black music notes, curled edges, red paper clip",
+      "spot": "wall",
+      "face": null,
+      "look": "“졸업식에 부를 노래네. 제목은 ‘종달새의 아침’이다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "broadcast_box",
+      "name": "파란 방송 상자",
+      "art": "blue metal box, round brass dial, scratched lid, tiny speaker grille",
+      "spot": "floor",
+      "face": null,
+      "look": "“파란 상자에 낱말 자물쇠가 달렸다. 선생님, 아직도 시험을 내세요?”",
+      "lock": {
+       "kind": "word",
+       "question": "“내 별명을 낱말로 넣어 봐.”",
+       "options": [],
+       "clues": [
+        "graduation_photo",
+        "song_sheet"
+       ],
+       "how": "졸업식 사진에서 보라 선생님이 민재의 별명을 졸업식 노래 제목 속 새라고 했음을 알 수 있다. 노래 악보 제목은 ‘종달새의 아침’이다. 제목 속 새는 종달새이므로 그 낱말을 넣는다.",
+       "answer": [
+        "종달새"
+       ],
+       "hints": [
+        "졸업식 사진과 노래 악보를 다시 보자.",
+        "사진의 ‘노래 제목 속 새’와 악보 제목을 이어 보자.",
+        "노래 제목에 나온 새 이름을 그대로 넣자."
+       ],
+       "wrong": "“삐익! 내 목이 더 쉬겠네.” 상자가 짧게 울린다."
+      },
+      "inside": "“열렸다! 종 모양 토큰이다. 사진 뒤에는 선생님이 내 등을 두드리는 모습도 있다.”",
+      "hidden_in": null,
+      "item": "bell_token"
+     },
+     {
+      "id": "headphones",
+      "name": "큰 헤드폰",
+      "art": "black padded headphones, cracked headband, coiled gray cable, worn ear pads",
+      "spot": "floor",
+      "face": null,
+      "look": "“이걸 쓰고 혼자 DJ 흉내를 냈지. 청취자는 나뿐이었다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "microphone",
+      "name": "은색 마이크",
+      "art": "silver microphone, black mesh head, short stand, bent cable",
+      "spot": "floor",
+      "face": null,
+      "look": "“마이크야. 오늘은 네가 먼저 말해 줬으면 좋겠다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "paper_cup",
+      "name": "종이컵",
+      "art": "white paper cup, yellow rim, small coffee stain, folded edge",
+      "spot": "floor",
+      "face": null,
+      "look": "“선생님은 방송 전마다 따뜻한 물을 주셨다. 내 목보다 손이 먼저 떨렸지만.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 59.2,
+   "do": "방 broadcast_room",
+   "got": "통과했다.",
+   "content": {
+    "intro": "먼지 낀 방송실 문이 삐걱 열렸다. 방송 장비는 꺼져 있는데도 괜히 목이 마른다. “내 목소리도 이 방만큼 먼지 났겠지.”",
+    "things": [
+     {
+      "id": "graduation_photo",
+      "name": "졸업식 사진",
+      "art": "a silver photo frame, faded group photograph, chipped corner, small blue ribbon",
+      "spot": "wall",
+      "face": null,
+      "look": "“졸업식 사진이다. 보라 선생님은 날 밤하늘의 빛나는 다섯 꼭짓점이라 부르셨다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "song_sheet",
+      "name": "노래 악보",
+      "art": "cream paper sheets, black music notes, curled edges, red paper clip",
+      "spot": "wall",
+      "face": null,
+      "look": "“졸업식 노래네. 밤길을 비춰 주는 친구를 부르는 노래다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "broadcast_box",
+      "name": "파란 방송 상자",
+      "art": "blue metal box, round brass dial, scratched lid, tiny speaker grille",
+      "spot": "floor",
+      "face": null,
+      "look": "“파란 상자에 낱말 자물쇠가 달렸다. 선생님, 아직도 시험을 내세요?”",
+      "lock": {
+       "kind": "word",
+       "question": "“내 별명을 낱말로 넣어 봐.”",
+       "options": [],
+       "clues": [
+        "graduation_photo",
+        "song_sheet"
+       ],
+       "how": "졸업식 사진에서 보라 선생님이 민재를 밤하늘에서 빛나는 다섯 꼭짓점으로 불렀음을 알 수 있다. 노래 악보도 밤길을 비추는 친구를 노래한다고 확인해 준다. 둘 다 가리키는 별명을 ‘별’로 넣는다.",
+       "answer": [
+        "별"
+       ],
+       "hints": [
+        "졸업식 사진과 노래 악보를 다시 보자.",
+        "둘 다 밤에 빛을 주는 대상을 말한다.",
+        "밤하늘의 다섯 꼭짓점 물건 이름을 넣자."
+       ],
+       "wrong": "“삐익! 내 목이 더 쉬겠네.” 상자가 짧게 울린다."
+      },
+      "inside": "“열렸다! 종 모양 토큰이다. 사진 뒤에는 선생님이 내 등을 두드리는 모습도 있다.”",
+      "hidden_in": null,
+      "item": "bell_token"
+     },
+     {
+      "id": "headphones",
+      "name": "큰 헤드폰",
+      "art": "black padded headphones, cracked headband, coiled gray cable, worn ear pads",
+      "spot": "floor",
+      "face": null,
+      "look": "“이걸 쓰고 혼자 DJ 흉내를 냈지. 청취자는 나뿐이었다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "microphone",
+      "name": "은색 마이크",
+      "art": "silver microphone, black mesh head, short stand, bent cable",
+      "spot": "floor",
+      "face": null,
+      "look": "“마이크야. 오늘은 네가 먼저 말해 줬으면 좋겠다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "paper_cup",
+      "name": "종이컵",
+      "art": "white paper cup, yellow rim, small coffee stain, folded edge",
+      "spot": "floor",
+      "face": null,
+      "look": "“선생님은 방송 전마다 따뜻한 물을 주셨다. 내 목보다 손이 먼저 떨렸지만.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 75.5,
+   "do": "방 science_room",
+   "got": "걸렸다.\n- 유리 실험장: 정답 무늬가 순서까지 그대로 그려져 있다. 순서나 무늬를 추리하게 나눠라",
+   "content": {
+    "intro": "과학실 문을 여니 유리병들이 달빛에 번쩍인다. 바닥의 하얀 가루가 발에 묻는다. “유령 가루면 환불도 안 되겠네.”",
+    "things": [
+     {
+      "id": "name_jars",
+      "name": "이름표 유리병",
+      "art": "three clear glass jars, cork stoppers, white name tags, wooden shelf",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 달",
+        "파랑 별",
+        "초록 잎"
+       ]
+      },
+      "look": "“왼쪽부터 유나, 나 민재, 도윤의 병이다. 각 병에는 다른 무늬가 붙어 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "thunder_note",
+      "name": "구겨진 쪽지",
+      "art": "crumpled cream note, blue ink smudges, torn lower corner, held by a clip",
+      "spot": "wall",
+      "face": null,
+      "look": "“쪽지다. ‘첫 천둥엔 유나, 다음엔 민재, 마지막엔 도윤이 숨었다.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "experiment_cabinet",
+      "name": "유리 실험장",
+      "art": "tall glass cabinet, brass three-dial lock, dark wooden frame, cloudy glass door",
+      "spot": "floor",
+      "face": null,
+      "look": "“실험장에 무늬 다이얼이 셋이다. 종이 화산보다 이게 더 무섭다.”",
+      "lock": {
+       "kind": "marks",
+       "question": "“숨은 차례대로 무늬 셋을 맞춰 봐.”",
+       "options": [
+        "빨강 달",
+        "빨강 별",
+        "초록 잎",
+        "파랑 달",
+        "파랑 별"
+       ],
+       "clues": [
+        "name_jars",
+        "thunder_note"
+       ],
+       "how": "이름표 유리병은 왼쪽부터 유나, 민재, 도윤의 병이며, 그림의 무늬도 그 순서대로 빨강 달, 파랑 별, 초록 잎이다. 구겨진 쪽지는 숨은 순서가 유나, 민재, 도윤이라고 말한다. 그러므로 그 이름에 붙은 무늬를 순서대로 빨강 달, 파랑 별, 초록 잎으로 맞춘다.",
+       "answer": [
+        "빨강 달",
+        "파랑 별",
+        "초록 잎"
+       ],
+       "hints": [
+        "이름표 유리병과 구겨진 쪽지를 보자.",
+        "누가 어느 병인지와 누가 먼저 숨었는지를 잇자.",
+        "숨은 아이 이름 순서대로 그 병의 무늬를 고르자."
+       ],
+       "wrong": "“철컥.” 다이얼이 제자리로 돌아간다."
+      },
+      "inside": "“열렸다! 별 모양 토큰이다. 안에는 종이 화산 앞에서 웃는 우리 사진도 있다.”",
+      "hidden_in": null,
+      "item": "star_token"
+     },
+     {
+      "id": "skeleton_model",
+      "name": "작은 뼈 모형",
+      "art": "ivory plastic skeleton, round black base, loose jaw, tiny red bow tie",
+      "spot": "floor",
+      "face": null,
+      "look": "“뼈 모형도 나를 본다. 넌 시험을 안 봐서 좋겠다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "goggles",
+      "name": "노란 보안경",
+      "art": "yellow safety goggles, clear scratched lenses, blue elastic strap, folded cloth",
+      "spot": "floor",
+      "face": null,
+      "look": "“보안경이다. 화산이 터질 때 다들 이걸 쓰고 영웅인 척했다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "paper_volcano",
+      "name": "종이 화산",
+      "art": "brown paper volcano, white cotton smoke, red painted rim, square cardboard base",
+      "spot": "floor",
+      "face": null,
+      "look": "“종이 화산이다. 선생님은 거품이 넘치면 박수를 치셨다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 86.1,
+   "do": "방 science_room",
+   "got": "통과했다.",
+   "content": {
+    "intro": "과학실 문을 여니 유리병들이 달빛에 번쩍인다. 바닥의 하얀 가루가 발에 묻는다. “유령 가루면 환불도 안 되겠네.”",
+    "things": [
+     {
+      "id": "name_jars",
+      "name": "이름표 유리병",
+      "art": "three clear glass jars, cork stoppers, white name tags, wooden shelf",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 별",
+        "초록 잎",
+        "빨강 달"
+       ]
+      },
+      "look": "“왼쪽부터 유나, 도윤, 나 민재의 병이다. 각 병에는 다른 무늬가 붙어 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "thunder_note",
+      "name": "구겨진 쪽지",
+      "art": "crumpled cream note, blue ink smudges, torn lower corner, held by a clip",
+      "spot": "wall",
+      "face": null,
+      "look": "“쪽지다. ‘첫 천둥엔 유나, 다음엔 민재, 마지막엔 도윤이 숨었다.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "experiment_cabinet",
+      "name": "유리 실험장",
+      "art": "tall glass cabinet, brass three-dial lock, dark wooden frame, cloudy glass door",
+      "spot": "floor",
+      "face": null,
+      "look": "“실험장에 무늬 다이얼이 셋이다. 종이 화산보다 이게 더 무섭다.”",
+      "lock": {
+       "kind": "marks",
+       "question": "“숨은 차례대로 무늬 셋을 맞춰 봐.”",
+       "options": [
+        "빨강 달",
+        "빨강 별",
+        "초록 잎",
+        "파랑 달",
+        "파랑 별"
+       ],
+       "clues": [
+        "name_jars",
+        "thunder_note"
+       ],
+       "how": "이름표 유리병은 왼쪽부터 유나, 도윤, 민재의 병이다. 그림에서 그 병들의 무늬는 왼쪽부터 파랑 별, 초록 잎, 빨강 달이다. 구겨진 쪽지는 숨은 순서가 유나, 민재, 도윤이라고 말한다. 그러므로 그 이름에 붙은 무늬를 순서대로 파랑 별, 빨강 달, 초록 잎으로 맞춘다.",
+       "answer": [
+        "파랑 별",
+        "빨강 달",
+        "초록 잎"
+       ],
+       "hints": [
+        "이름표 유리병과 구겨진 쪽지를 보자.",
+        "누가 어느 병인지와 누가 먼저 숨었는지를 잇자.",
+        "숨은 아이 이름 순서대로 그 병의 무늬를 고르자."
+       ],
+       "wrong": "“철컥.” 다이얼이 제자리로 돌아간다."
+      },
+      "inside": "“열렸다! 별 모양 토큰이다. 안에는 종이 화산 앞에서 웃는 우리 사진도 있다.”",
+      "hidden_in": null,
+      "item": "star_token"
+     },
+     {
+      "id": "skeleton_model",
+      "name": "작은 뼈 모형",
+      "art": "ivory plastic skeleton, round black base, loose jaw, tiny red bow tie",
+      "spot": "floor",
+      "face": null,
+      "look": "“뼈 모형도 나를 본다. 넌 시험을 안 봐서 좋겠다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "goggles",
+      "name": "노란 보안경",
+      "art": "yellow safety goggles, clear scratched lenses, blue elastic strap, folded cloth",
+      "spot": "floor",
+      "face": null,
+      "look": "“보안경이다. 화산이 터질 때 다들 이걸 쓰고 영웅인 척했다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "paper_volcano",
+      "name": "종이 화산",
+      "art": "brown paper volcano, white cotton smoke, red painted rim, square cardboard base",
+      "spot": "floor",
+      "face": null,
+      "look": "“종이 화산이다. 선생님은 거품이 넘치면 박수를 치셨다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 104.8,
+   "do": "방 principal_office",
+   "got": "통과했다.",
+   "content": {
+    "intro": "종 토큰과 별 토큰을 문 옆 홈에 대자 교장실이 열렸다. 책상 위 상자가 나를 기다리고 있다. “선생님, 이제 진짜 마지막 문제죠?”",
+    "things": [
+     {
+      "id": "practice_photo",
+      "name": "연습 사진",
+      "art": "wooden photo frame, faded classroom photo, blue thumbtack, bent corner",
+      "spot": "wall",
+      "face": null,
+      "look": "“사진 밑에 적혔다. ‘민재는 말하기, 유나는 듣기, 도윤은 박수 치기.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lesson_card",
+      "name": "작은 수업 카드",
+      "art": "cream card, blue border, round brass pin, folded lower edge",
+      "spot": "wall",
+      "face": null,
+      "look": "“카드다. ‘연습은 유나, 민재, 도윤 차례로 했다.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "principal_box",
+      "name": "나무 약속 상자",
+      "art": "dark walnut box, three brass slots, carved lid, small keyhole",
+      "spot": "floor",
+      "face": null,
+      "look": "“나무 상자에 세 칸이 있다. 내가 연습한 일을 차례로 고르는 모양이다.”",
+      "lock": {
+       "kind": "order",
+       "question": "“연습한 일을 차례대로 놓아 봐.”",
+       "options": [
+        "박수 치기",
+        "내 말 하기",
+        "노래 듣기"
+       ],
+       "clues": [
+        "practice_photo",
+        "lesson_card"
+       ],
+       "how": "작은 수업 카드는 연습 순서가 유나, 민재, 도윤이라고 알려 준다. 연습 사진은 유나는 듣기, 민재는 말하기, 도윤은 박수 치기라고 알려 준다. 따라서 유나의 노래 듣기, 민재의 내 말 하기, 도윤의 박수 치기 순으로 놓는다.",
+       "answer": [
+        "노래 듣기",
+        "내 말 하기",
+        "박수 치기"
+       ],
+       "hints": [
+        "연습 사진과 작은 수업 카드를 보자.",
+        "카드의 사람 순서와 사진의 사람이 한 일을 잇자.",
+        "유나, 민재, 도윤이 한 일을 차례대로 놓자."
+       ],
+       "wrong": "“딸깍.” 나무 칸들이 다시 흩어진다."
+      },
+      "inside": "“열렸다! 현관문 열쇠다. 편지에는 ‘민재야, 네 말은 들을 만해’라고 적혔다.”",
+      "hidden_in": null,
+      "item": "front_door_key"
+     },
+     {
+      "id": "globe",
+      "name": "낡은 지구본",
+      "art": "blue green globe, brass meridian ring, dark wood stand, peeling surface",
+      "spot": "floor",
+      "face": null,
+      "look": "“지구본이다. 학교 밖도 이렇게 넓었는데, 난 왜 늘 여기만 무서워했지?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "teapot",
+      "name": "꽃무늬 찻주전자",
+      "art": "white ceramic teapot, blue flower pattern, curved handle, small chipped spout",
+      "spot": "floor",
+      "face": null,
+      "look": "“선생님 찻주전자다. 쓴 차도 웃으며 마시면 덜 썼다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "umbrella",
+      "name": "빨간 우산",
+      "art": "folded red umbrella, black curved handle, silver tip, tied fabric strap",
+      "spot": "floor",
+      "face": null,
+      "look": "“빨간 우산이다. 선생님은 비만 오면 꼭 누군가에게 빌려주셨다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 114.6,
+   "do": "시험 broadcast_room",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: graduation_photo → “졸업식 사진이다. 보라 선생님은 날 밤하늘의 빛나는 다섯 꼭짓점이라 부르셨다.”\n살펴봄: broadcast_box → “파란 상자에 낱말 자물쇠가 달렸다. 선생님, 아직도 시험을 내세요?”\n[잠김] “내 별명을 낱말로 넣어 봐.”\n(글자 1개)\n살펴봄: song_sheet → “졸업식 노래네. 밤길을 비춰 주는 친구를 부르는 노래다.”\n살펴봄: headphones → “이걸 쓰고 혼자 DJ 흉내를 냈지. 청취자는 나뿐이었다.”\n살펴봄: paper_cup → “선생님은 방송 전마다 따뜻한 물을 주셨다. 내 목보다 손이 먼저 떨렸지만.”\n살펴봄: microphone → “마이크야. 오늘은 네가 먼저 말해 줬으면 좋겠다.”\n답을 넣음: broadcast_box ← 별 → 열렸습니다!\n“열렸다! 종 모양 토큰이다. 사진 뒤에는 선생님이 내 등을 두드리는 모습도 있다.”\n[얻음] 종 모양 토큰\n마지막 말: [클리어]\n\n[플레이어 2] 풀었음\n살펴봄: graduation_photo → “졸업식 사진이다. 보라 선생님은 날 밤하늘의 빛나는 다섯 꼭짓점이라 부르셨다.”\n살펴봄: broadcast_box → “파란 상자에 낱말 자물쇠가 달렸다. 선생님, 아직도 시험을 내세요?”\n[잠김] “내 별명을 낱말로 넣어 봐.”\n(글자 1개)\n살펴봄: song_sheet → “졸업식 노래네. 밤길을 비춰 주는 친구를 부르는 노래다.”\n살펴봄: headphones → “이걸 쓰고 혼자 DJ 흉내를 냈지. 청취자는 나뿐이었다.”\n살펴봄: paper_cup → “선생님은 방송 전마다 따뜻한 물을 주셨다. 내 목보다 손이 먼저 떨렸지만.”\n살펴봄: microphone → “마이크야. 오늘은 네가 먼저 말해 줬으면 좋겠다.”\n답을 넣음: broadcast_box ← 별 → 열렸습니다!\n“열렸다! 종 모양 토큰이다. 사진 뒤에는 선생님이 내 등을 두드리는 모습도 있다.”\n[얻음] 종 모양 토큰\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: graduation_photo → “졸업식 사진이다. 보라 선생님은 날 밤하늘의 빛나는 다섯 꼭짓점이라 부르셨다.”\n살펴봄: broadcast_box → “파란 상자에 낱말 자물쇠가 달렸다. 선생님, 아직도 시험을 내세요?”\n[잠김] “내 별명을 낱말로 넣어 봐.”\n(글자 1개)\n살펴봄: song_sheet → “졸업식 노래네. 밤길을 비춰 주는 친구를 부르는 노래다.”\n살펴봄: headphones → “이걸 쓰고 혼자 DJ 흉내를 냈지. 청취자는 나뿐이었다.”\n살펴봄: microphone → “마이크야. 오늘은 네가 먼저 말해 줬으면 좋겠다.”\n살펴봄: paper_cup → “선생님은 방송 전마다 따뜻한 물을 주셨다. 내 목보다 손이 먼저 떨렸지만.”\n답을 넣음: broadcast_box ← 별 → 열렸습니다!\n“열렸다! 종 모양 토큰이다. 사진 뒤에는 선생님이 내 등을 두드리는 모습도 있다.”\n[얻음] 종 모양 토큰\n마지막 말: [클리어]",
+   "solved": 3
+  },
+  {
+   "at": 120.7,
+   "do": "시험 principal_office",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: practice_photo → “사진 밑에 적혔다. ‘민재는 말하기, 유나는 듣기, 도윤은 박수 치기.’”\n살펴봄: principal_box → “나무 상자에 세 칸이 있다. 내가 연습한 일을 차례로 고르는 모양이다.”\n[잠김] “연습한 일을 차례대로 놓아 봐.”\n보기: 박수 치기 / 내 말 하기 / 노래 듣기\n살펴봄: lesson_card → “카드다. ‘연습은 유나, 민재, 도윤 차례로 했다.’”\n살펴봄: globe → “지구본이다. 학교 밖도 이렇게 넓었는데, 난 왜 늘 여기만 무서워했지?”\n살펴봄: teapot → “선생님 찻주전자다. 쓴 차도 웃으며 마시면 덜 썼다.”\n살펴봄: umbrella → “빨간 우산이다. 선생님은 비만 오면 꼭 누군가에게 빌려주셨다.”\n답을 넣음: principal_box ← 노래 듣기, 내 말 하기, 박수 치기 → 열렸습니다!\n“열렸다! 현관문 열쇠다. 편지에는 ‘민재야, 네 말은 들을 만해’라고 적혔다.”\n[얻음] 현관문 열쇠\n마지막 말: \n\n[플레이어 2] 풀었음\n살펴봄: practice_photo → “사진 밑에 적혔다. ‘민재는 말하기, 유나는 듣기, 도윤은 박수 치기.’”\n살펴봄: principal_box → “나무 상자에 세 칸이 있다. 내가 연습한 일을 차례로 고르는 모양이다.”\n[잠김] “연습한 일을 차례대로 놓아 봐.”\n보기: 박수 치기 / 내 말 하기 / 노래 듣기\n살펴봄: lesson_card → “카드다. ‘연습은 유나, 민재, 도윤 차례로 했다.’”\n살펴봄: globe → “지구본이다. 학교 밖도 이렇게 넓었는데, 난 왜 늘 여기만 무서워했지?”\n살펴봄: umbrella → “빨간 우산이다. 선생님은 비만 오면 꼭 누군가에게 빌려주셨다.”\n살펴봄: teapot → “선생님 찻주전자다. 쓴 차도 웃으며 마시면 덜 썼다.”\n답을 넣음: principal_box ← 노래 듣기, 내 말 하기, 박수 치기 → 열렸습니다!\n“열렸다! 현관문 열쇠다. 편지에는 ‘민재야, 네 말은 들을 만해’라고 적혔다.”\n[얻음] 현관문 열쇠\n마지막 말: [클리어]\n\n[플레이어 3] 풀었음\n살펴봄: practice_photo → “사진 밑에 적혔다. ‘민재는 말하기, 유나는 듣기, 도윤은 박수 치기.’”\n살펴봄: principal_box → “나무 상자에 세 칸이 있다. 내가 연습한 일을 차례로 고르는 모양이다.”\n[잠김] “연습한 일을 차례대로 놓아 봐.”\n보기: 박수 치기 / 내 말 하기 / 노래 듣기\n살펴봄: lesson_card → “카드다. ‘연습은 유나, 민재, 도윤 차례로 했다.’”\n살펴봄: globe → “지구본이다. 학교 밖도 이렇게 넓었는데, 난 왜 늘 여기만 무서워했지?”\n살펴봄: umbrella → “빨간 우산이다. 선생님은 비만 오면 꼭 누군가에게 빌려주셨다.”\n살펴봄: teapot → “선생님 찻주전자다. 쓴 차도 웃으며 마시면 덜 썼다.”\n답을 넣음: principal_box ← 노래 듣기, 내 말 하기, 박수 치기 → 열렸습니다!\n“열렸다! 현관문 열쇠다. 편지에는 ‘민재야, 네 말은 들을 만해’라고 적혔다.”\n[얻음] 현관문 열쇠\n마지막 말: ",
+   "solved": 3
+  },
+  {
+   "at": 129.6,
+   "do": "시험 science_room",
+   "got": "3명 중 2명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: name_jars → “왼쪽부터 유나, 도윤, 나 민재의 병이다. 각 병에는 다른 무늬가 붙어 있다.”\n[그림] 무늬가 왼쪽부터 파랑 별, 초록 잎, 빨강 달\n살펴봄: experiment_cabinet → “실험장에 무늬 다이얼이 셋이다. 종이 화산보다 이게 더 무섭다.”\n[잠김] “숨은 차례대로 무늬 셋을 맞춰 봐.”\n보기: 빨강 달 / 빨강 별 / 초록 잎 / 파랑 달 / 파랑 별\n(다이얼 3개)\n살펴봄: thunder_note → “쪽지다. ‘첫 천둥엔 유나, 다음엔 민재, 마지막엔 도윤이 숨었다.’”\n살펴봄: skeleton_model → “뼈 모형도 나를 본다. 넌 시험을 안 봐서 좋겠다.”\n살펴봄: goggles → “보안경이다. 화산이 터질 때 다들 이걸 쓰고 영웅인 척했다.”\n살펴봄: paper_volcano → “종이 화산이다. 선생님은 거품이 넘치면 박수를 치셨다.”\n답을 넣음: experiment_cabinet ← 파랑 별, 빨강 달, 초록 잎 → 열렸습니다!\n“열렸다! 별 모양 토큰이다. 안에는 종이 화산 앞에서 웃는 우리 사진도 있다.”\n[얻음] 별 모양 토큰\n마지막 말: \n\n[플레이어 2] 못 풂\n살펴봄: name_jars → “왼쪽부터 유나, 도윤, 나 민재의 병이다. 각 병에는 다른 무늬가 붙어 있다.”\n[그림] 무늬가 왼쪽부터 파랑 별, 초록 잎, 빨강 달\n살펴봄: experiment_cabinet → “실험장에 무늬 다이얼이 셋이다. 종이 화산보다 이게 더 무섭다.”\n[잠김] “숨은 차례대로 무늬 셋을 맞춰 봐.”\n보기: 빨강 달 / 빨강 별 / 초록 잎 / 파랑 달 / 파랑 별\n(다이얼 3개)\n살펴봄: thunder_note → “쪽지다. ‘첫 천둥엔 유나, 다음엔 민재, 마지막엔 도윤이 숨었다.’”\n살펴봄: skeleton_model → “뼈 모형도 나를 본다. 넌 시험을 안 봐서 좋겠다.”\n살펴봄: goggles → “보안경이다. 화산이 터질 때 다들 이걸 쓰고 영웅인 척했다.”\n살펴봄: paper_volcano → “종이 화산이다. 선생님은 거품이 넘치면 박수를 치셨다.”\n답을 넣음: experiment_cabinet ← 파랑 별, 초록 잎, 빨강 달 → 맞지 않습니다. “철컥.” 다이얼이 제자리로 돌아간다.\n마지막 말: 실험장 무늬 자물쇠에서 정답으로 보이는 `파랑 별 → 초록 잎 → 빨강 달`을 입력했지만 맞지 않았습니다. 이름표와 쪽지의 대응 방식 또는 입력 순서가 헷갈려 더 진행하지 않겠습니다.\n\n[플레이어 3] 풀었음\n살펴봄: name_jars → “왼쪽부터 유나, 도윤, 나 민재의 병이다. 각 병에는 다른 무늬가 붙어 있다.”\n[그림] 무늬가 왼쪽부터 파랑 별, 초록 잎, 빨강 달\n살펴봄: experiment_cabinet → “실험장에 무늬 다이얼이 셋이다. 종이 화산보다 이게 더 무섭다.”\n[잠김] “숨은 차례대로 무늬 셋을 맞춰 봐.”\n보기: 빨강 달 / 빨강 별 / 초록 잎 / 파랑 달 / 파랑 별\n(다이얼 3개)\n살펴봄: thunder_note → “쪽지다. ‘첫 천둥엔 유나, 다음엔 민재, 마지막엔 도윤이 숨었다.’”\n살펴봄: skeleton_model → “뼈 모형도 나를 본다. 넌 시험을 안 봐서 좋겠다.”\n살펴봄: paper_volcano → “종이 화산이다. 선생님은 거품이 넘치면 박수를 치셨다.”\n살펴봄: goggles → “보안경이다. 화산이 터질 때 다들 이걸 쓰고 영웅인 척했다.”\n답을 넣음: experiment_cabinet ← 파랑 별, 빨강 달, 초록 잎 → 열렸습니다!\n“열렸다! 별 모양 토큰이다. 안에는 종이 화산 앞에서 웃는 우리 사진도 있다.”\n[얻음] 별 모양 토큰\n마지막 말: ",
+   "solved": 2
+  },
+  {
+   "at": 131.6,
+   "do": "마지막 질문 시험",
+   "got": "민재가 자기 목소리를 믿게 하려고 (수첩에 보라 선생님이 폐교 날 민재가 자기 목소리를 믿길 바라며 세 방에 수업을 남겼다고 적혀 있다.)\n민재가 자기 목소리를 믿게 하려고 (수첩에 교장 선생님이 민재가 자기 목소리를 믿길 바라며 세 방에 수업을 남겼다고 직접 적혀 있다.)\n민재가 자기 목소리를 믿게 하려고 (수첩에서 보라 선생님은 민재가 자기 목소리를 믿길 바라며 세 방에 수업을 남겼다고 했다.)"
+  },
+  {
+   "at": 143.6,
+   "do": "방 science_room",
+   "got": "통과했다.",
+   "content": {
+    "intro": "과학실 문을 여니 유리병들이 달빛에 번쩍인다. 바닥의 하얀 가루가 발에 묻는다. “유령 가루면 환불도 안 되겠네.”",
+    "things": [
+     {
+      "id": "name_jars",
+      "name": "이름표 유리병",
+      "art": "three clear glass jars, cork stoppers, white name tags, wooden shelf",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 별",
+        "초록 잎",
+        "빨강 달"
+       ]
+      },
+      "look": "“왼쪽 파랑 별은 유나 병이다. 가운데 초록 잎은 도윤 병이고, 오른쪽 빨강 달은 내 민재 병이다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "thunder_note",
+      "name": "구겨진 쪽지",
+      "art": "crumpled cream note, blue ink smudges, torn lower corner, held by a clip",
+      "spot": "wall",
+      "face": null,
+      "look": "“쪽지다. ‘첫 천둥엔 유나, 다음엔 민재, 마지막엔 도윤이 숨었다.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "experiment_cabinet",
+      "name": "유리 실험장",
+      "art": "tall glass cabinet, brass three-dial lock, dark wooden frame, cloudy glass door",
+      "spot": "floor",
+      "face": null,
+      "look": "“실험장에 무늬 다이얼이 셋이다. 종이 화산보다 이게 더 무섭다.”",
+      "lock": {
+       "kind": "marks",
+       "question": "“숨은 차례대로 무늬 셋을 맞춰 봐.”",
+       "options": [
+        "빨강 달",
+        "빨강 별",
+        "초록 잎",
+        "파랑 달",
+        "파랑 별"
+       ],
+       "clues": [
+        "name_jars",
+        "thunder_note"
+       ],
+       "how": "이름표 유리병은 유나가 파랑 별, 도윤이 초록 잎, 민재가 빨강 달인 것을 알려 준다. 구겨진 쪽지는 숨은 순서가 유나, 민재, 도윤이라고 말한다. 그러므로 그 이름에 붙은 무늬를 순서대로 파랑 별, 빨강 달, 초록 잎으로 맞춘다.",
+       "answer": [
+        "파랑 별",
+        "빨강 달",
+        "초록 잎"
+       ],
+       "hints": [
+        "이름표 유리병과 구겨진 쪽지를 보자.",
+        "누가 어느 무늬 병인지와 누가 먼저 숨었는지를 잇자.",
+        "유나, 민재, 도윤의 무늬를 그 차례대로 놓자."
+       ],
+       "wrong": "“철컥.” 다이얼이 제자리로 돌아간다."
+      },
+      "inside": "“열렸다! 별 모양 토큰이다. 안에는 종이 화산 앞에서 웃는 우리 사진도 있다.”",
+      "hidden_in": null,
+      "item": "star_token"
+     },
+     {
+      "id": "skeleton_model",
+      "name": "작은 뼈 모형",
+      "art": "ivory plastic skeleton, round black base, loose jaw, tiny red bow tie",
+      "spot": "floor",
+      "face": null,
+      "look": "“뼈 모형도 나를 본다. 넌 시험을 안 봐서 좋겠다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "goggles",
+      "name": "노란 보안경",
+      "art": "yellow safety goggles, clear scratched lenses, blue elastic strap, folded cloth",
+      "spot": "floor",
+      "face": null,
+      "look": "“보안경이다. 화산이 터질 때 다들 이걸 쓰고 영웅인 척했다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "paper_volcano",
+      "name": "종이 화산",
+      "art": "brown paper volcano, white cotton smoke, red painted rim, square cardboard base",
+      "spot": "floor",
+      "face": null,
+      "look": "“종이 화산이다. 선생님은 거품이 넘치면 박수를 치셨다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 153.2,
+   "do": "시험 science_room",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: name_jars → “왼쪽 파랑 별은 유나 병이다. 가운데 초록 잎은 도윤 병이고, 오른쪽 빨강 달은 내 민재 병이다.”\n[그림] 무늬가 왼쪽부터 파랑 별, 초록 잎, 빨강 달\n살펴봄: experiment_cabinet → “실험장에 무늬 다이얼이 셋이다. 종이 화산보다 이게 더 무섭다.”\n[잠김] “숨은 차례대로 무늬 셋을 맞춰 봐.”\n보기: 빨강 달 / 빨강 별 / 초록 잎 / 파랑 달 / 파랑 별\n(다이얼 3개)\n살펴봄: thunder_note → “쪽지다. ‘첫 천둥엔 유나, 다음엔 민재, 마지막엔 도윤이 숨었다.’”\n살펴봄: skeleton_model → “뼈 모형도 나를 본다. 넌 시험을 안 봐서 좋겠다.”\n살펴봄: goggles → “보안경이다. 화산이 터질 때 다들 이걸 쓰고 영웅인 척했다.”\n살펴봄: paper_volcano → “종이 화산이다. 선생님은 거품이 넘치면 박수를 치셨다.”\n답을 넣음: experiment_cabinet ← 파랑 별, 빨강 달, 초록 잎 → 열렸습니다!\n“열렸다! 별 모양 토큰이다. 안에는 종이 화산 앞에서 웃는 우리 사진도 있다.”\n[얻음] 별 모양 토큰\n마지막 말: \n\n[플레이어 2] 풀었음\n살펴봄: name_jars → “왼쪽 파랑 별은 유나 병이다. 가운데 초록 잎은 도윤 병이고, 오른쪽 빨강 달은 내 민재 병이다.”\n[그림] 무늬가 왼쪽부터 파랑 별, 초록 잎, 빨강 달\n살펴봄: experiment_cabinet → “실험장에 무늬 다이얼이 셋이다. 종이 화산보다 이게 더 무섭다.”\n[잠김] “숨은 차례대로 무늬 셋을 맞춰 봐.”\n보기: 빨강 달 / 빨강 별 / 초록 잎 / 파랑 달 / 파랑 별\n(다이얼 3개)\n살펴봄: thunder_note → “쪽지다. ‘첫 천둥엔 유나, 다음엔 민재, 마지막엔 도윤이 숨었다.’”\n살펴봄: skeleton_model → “뼈 모형도 나를 본다. 넌 시험을 안 봐서 좋겠다.”\n살펴봄: goggles → “보안경이다. 화산이 터질 때 다들 이걸 쓰고 영웅인 척했다.”\n살펴봄: paper_volcano → “종이 화산이다. 선생님은 거품이 넘치면 박수를 치셨다.”\n답을 넣음: experiment_cabinet ← 파랑 별, 빨강 달, 초록 잎 → 열렸습니다!\n“열렸다! 별 모양 토큰이다. 안에는 종이 화산 앞에서 웃는 우리 사진도 있다.”\n[얻음] 별 모양 토큰\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: name_jars → “왼쪽 파랑 별은 유나 병이다. 가운데 초록 잎은 도윤 병이고, 오른쪽 빨강 달은 내 민재 병이다.”\n[그림] 무늬가 왼쪽부터 파랑 별, 초록 잎, 빨강 달\n살펴봄: experiment_cabinet → “실험장에 무늬 다이얼이 셋이다. 종이 화산보다 이게 더 무섭다.”\n[잠김] “숨은 차례대로 무늬 셋을 맞춰 봐.”\n보기: 빨강 달 / 빨강 별 / 초록 잎 / 파랑 달 / 파랑 별\n(다이얼 3개)\n살펴봄: thunder_note → “쪽지다. ‘첫 천둥엔 유나, 다음엔 민재, 마지막엔 도윤이 숨었다.’”\n살펴봄: skeleton_model → “뼈 모형도 나를 본다. 넌 시험을 안 봐서 좋겠다.”\n살펴봄: paper_volcano → “종이 화산이다. 선생님은 거품이 넘치면 박수를 치셨다.”\n살펴봄: goggles → “보안경이다. 화산이 터질 때 다들 이걸 쓰고 영웅인 척했다.”\n답을 넣음: experiment_cabinet ← 파랑 별, 빨강 달, 초록 잎 → 열렸습니다!\n“열렸다! 별 모양 토큰이다. 안에는 종이 화산 앞에서 웃는 우리 사진도 있다.”\n[얻음] 별 모양 토큰\n마지막 말: ",
+   "solved": 3
+  }
+ ]
+}

@@ -40,8 +40,9 @@ button,input{font:inherit;color:inherit;border-radius:0}button{cursor:pointer;ba
 .one{grid-template-columns:1fr}.note{border-left:6px solid var(--lamp);padding-left:15px;margin:12px 0}.note small{font-size:20px;color:var(--dim);display:block}
 /* 제작 */
 #make{max-width:1200px;margin:0 auto;padding:30px 24px}#make h1{font-weight:400;font-size:36px;line-height:1.35}#mnow{color:var(--lamp);margin:6px 0 24px}
+#idea{margin-bottom:24px}#idea .wait{display:flex;gap:24px;align-items:center;background:var(--wall);box-shadow:0 0 0 3px var(--line);padding:18px 24px;max-width:46em}#idea img{width:66px}#idea li{color:var(--dim)}#idea ol{padding-left:1.4em}#idea details{color:var(--dim);max-width:60em}
 #sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:24px}.site{background:var(--wall);box-shadow:0 0 0 3px var(--line);display:flex;flex-direction:column}.site.bad{box-shadow:0 0 0 3px var(--red)}.site.ok{box-shadow:0 0 0 3px var(--moss)}
-.site .v{height:180px;position:relative;overflow:hidden;background:#0a141c repeating-linear-gradient(90deg,#ffffff08 0 3px,transparent 3px 24px)}.site .v .bg{position:absolute;left:50%;bottom:-60px;width:576px;margin-left:-288px}.site .v .floor{position:absolute;left:0;right:0;bottom:0;height:33px;background:#22343a}
+.site .v{height:180px;position:relative;overflow:hidden;background:#0a141c repeating-linear-gradient(90deg,#ffffff08 0 3px,transparent 3px 24px)}.site .v .bg{position:absolute;left:50%;bottom:-60px;width:576px;margin-left:-288px}.site .v .ground{position:absolute;left:0;right:0;bottom:0;height:33px;background:#22343a}
 .site .v .o{position:absolute;bottom:27px;max-width:72px;max-height:102px;width:auto;transform:translateX(-50%)}.site .v .o.wall{bottom:93px;max-height:66px}.site .v .bx{position:absolute;bottom:30px;width:30px;height:39px;background:#3c6470;transform:translateX(-50%)}.site .v .bx.wall{bottom:102px;height:27px}
 .pl{position:absolute;bottom:6px;width:51px;transition:left .5s linear;z-index:3}.pl.p1{filter:hue-rotate(150deg)}.pl.p2{filter:hue-rotate(290deg)}.pl.work{animation:wk .5s steps(2) infinite}@keyframes wk{50%{transform:translateY(-6px)}}
 .bub{position:absolute;bottom:86px;background:var(--paper);color:#231502;padding:0 6px;font-size:20px;z-index:4;transform:translateX(-30%)}
@@ -56,7 +57,7 @@ button,input{font:inherit;color:inherit;border-radius:0}button{cursor:pointer;ba
  <form id="ask"><input name="p" maxlength="200" required minlength="2" aria-label="방탈출의 배경" placeholder="어디에 갇혔나요?"><button class="b go">만들기</button></form>
  <div class="egs"></div><div id="shelf"></div>
 </main>
-<main id="make" hidden><h1></h1><p id="mnow"></p><div id="sites"></div><div id="bars"></div></main>
+<main id="make" hidden><h1></h1><p id="mnow"></p><div id="idea"></div><div id="sites"></div><div id="bars"></div></main>
 <main id="game" hidden><div id="top"></div><div id="stage"></div><div id="say" aria-live="polite"></div></main>
 <main id="blind" hidden></main>
 <div id="modal"></div>
@@ -87,12 +88,12 @@ $('#ask').onsubmit=async e=>{e.preventDefault();const p=e.target.p.value;try{con
 const tell=t=>{$('#modal').innerHTML=`<div class="veil"><div class="card one"><p>${esc(t)}</p><div class="acts"><button class="b go">닫기</button></div></div></div>`;$('#modal button').onclick=()=>$('#modal').innerHTML='';$('#modal button').focus()};
 /* ── 제작 과정 ── */
 let M,mt;
-function watch(p){M={p,plan:null,site:{},spans:[],t0:Date.now(),now:0,gid:null};show('make');$('#make h1').textContent=p;$('#sites').innerHTML=$('#bars').innerHTML='';$('#mnow').textContent='코디네이터가 이야기를 고르고 방을 나누고 있습니다.';clearInterval(mt);mt=setInterval(()=>{if(!M.fixed)M.now=(Date.now()-M.t0)/1000;bars()},500)}
+function watch(p){M={p,plan:null,site:{},spans:[],t0:Date.now(),now:0,gid:null};show('make');$('#make h1').textContent=p;$('#sites').innerHTML=$('#bars').innerHTML='';$('#idea').innerHTML='<div class="wait"><img class="px" src="/hero/think.png" alt=""><ol><li>느낌이 다른 줄거리를 셋 떠올립니다</li><li>가장 뜻밖인 것을 하나 고릅니다</li><li>방을 나누고, 어느 방의 물건이 어디에 쓰이는지 잇습니다</li><li>정답을 모르는 AI 셋이 마지막 질문을 먼저 풀어 봅니다</li></ol></div>';$('#mnow').textContent='코디네이터가 이야기를 고르고 방을 나누고 있습니다.';clearInterval(mt);mt=setInterval(()=>{if(!M.fixed)M.now=(Date.now()-M.t0)/1000;bars()},500)}
 const nm=r=>M.plan?.rooms.find(x=>x.id==r)?.name||'';
 function say(t){$('#mnow').textContent=t}
 function feed(e){if(e.at!=null&&M.fixed)M.now=e.at;const k=e.who+(e.room||'')+e.turn;
  if(e.type=='start')M.spans.push({k,who:e.who,room:e.room,turn:e.turn,s:e.at??M.now});if(e.type=='end'){const s=M.spans.findLast(x=>x.k==k);if(s)s.e=e.at??M.now}
- if(e.plan){M.plan=e.plan;$('#make h1').textContent=e.plan.title;for(const r of e.plan.rooms){const d=document.createElement('div');d.className='site';d.innerHTML=`<div class="v"><div class="floor"></div></div><div class="d"><b>${esc(r.name)}</b><span class="s">워커를 기다리는 중</span><div class="more"></div></div>`;$('#sites').append(d);M.site[r.id]={el:d,things:[]}}}
+ if(e.plan){M.plan=e.plan;$('#idea').innerHTML=`<details><summary>코디네이터가 떠올린 줄거리 셋과 고른 이유 (이야기가 드러납니다)</summary><pre>${esc(e.plan.pitches.map((x,i)=>`${i+1}. ${x}`).join('\n\n')+'\n\n고른 이유: '+e.plan.chosen)}</pre></details>`;$('#make h1').textContent=e.plan.title;for(const r of e.plan.rooms){const d=document.createElement('div');d.className='site';d.innerHTML=`<div class="v"><div class="ground"></div></div><div class="d"><b>${esc(r.name)}</b><span class="s">워커를 기다리는 중</span><div class="more"></div></div>`;$('#sites').append(d);M.site[r.id]={el:d,things:[]}}}
  const S=M.site[e.room],v=S&&$('.v',S.el),st=t=>$('.s',S.el).textContent=t;
  if(e.type=='start'&&e.who=='워커'){say(e.turn>1?`막힌 방을 고치고 있습니다: ${nm(e.room)}`:'워커들이 방을 하나씩 맡아 동시에 만들고 있습니다.');S.el.classList.remove('bad');st(e.turn>1?'단서를 고치는 중':'만드는 중');people(v,1,'work')}
  if(e.draft){S.things=e.draft.content.things;S.order=e.draft;people(v,0);boxes(S,v);st('다 만들었습니다. 코드 검사를 '+(e.draft.errors.length?'통과하지 못했습니다':'통과했습니다'));
@@ -107,7 +108,7 @@ function feed(e){if(e.at!=null&&M.fixed)M.now=e.at;const k=e.who+(e.room||'')+e.
 const pos=(S,i)=>{const t=S.things[i],g=S.things.filter(x=>x.spot==t.spot);return (g.indexOf(t)+.5)/g.length*100};
 function people(v,n,c=''){$$('.pl,.bub',v).forEach(x=>x.remove());for(let i=0;i<n;i++){const p=new Image;p.src='/hero/'+(c?'back':'front')+'.png';p.className=`px pl p${i} ${c}`;p.style.left=n==1?'45%':20+i*28+'%';v.append(p)}}
 function boxes(S,v){$$('.bx,.o',v).forEach(x=>x.remove());S.things.forEach((t,i)=>{if(t.hidden_in)return;const b=document.createElement('div');b.className='bx '+t.spot;b.title=t.name;b.style.left=pos(S,i)+'%';v.append(b)})}
-function dress(){for(const [r,S] of Object.entries(M.site)){const v=$('.v',S.el);people(v,0);const b=new Image;b.className='px bg';b.onload=()=>{$$('.bx,.floor',v).forEach(x=>x.remove());v.prepend(b);S.things.forEach((t,i)=>{if(t.hidden_in)return;const o=new Image;o.className='px o '+t.spot;o.src=`/art/${M.gid}/${r}/${t.id}.png`;o.style.left=pos(S,i)+'%';o.onerror=()=>o.remove();v.append(o)})};b.src=`/art/${M.gid}/${r}/room.png`}}
+function dress(){for(const [r,S] of Object.entries(M.site)){const v=$('.v',S.el);people(v,0);const b=new Image;b.className='px bg';b.onload=()=>{$$('.bx,.ground',v).forEach(x=>x.remove());v.prepend(b);S.things.forEach((t,i)=>{if(t.hidden_in)return;const o=new Image;o.className='px o '+t.spot;o.src=`/art/${M.gid}/${r}/${t.id}.png`;o.style.left=pos(S,i)+'%';o.onerror=()=>o.remove();v.append(o)})};b.src=`/art/${M.gid}/${r}/room.png`}}
 function bars(){if(!M?.spans.length)return;const L=Math.max(M.now,10),rows=[['코디네이터',s=>!s.room],...(M.plan?.rooms||[]).map(r=>[r.name,s=>s.room==r.id])];$('#bars').innerHTML=rows.map(([n,f])=>`<div class="row"><span>${esc(n)}</span><div class="tr">${M.spans.filter(f).map(s=>`<i class="k${s.who}" title="${s.who} ${s.turn}차" style="left:${s.s/L*100}%;width:${Math.max(.3,((s.e??M.now)-s.s)/L*100)}%"></i>`).join('')}</div></div>`).join('')+`<div class="key"><span><i class="k기획"></i>코디네이터</span><span><i class="k워커"></i>워커</span><span><i class="k플레이어"></i>시험 플레이</span><span><i class="k그림"></i>그림</span><span>${Math.round(M.now)}초</span></div>`}
 async function replay(g,fast=8){const r=await api('/api/record/'+g);watch(r.prompt);M.fixed=1;const ev=[...r.events,{type:'done',at:r.seconds,game:g,seconds:r.seconds,total:r.total}];let i=0,t=0,me=M;const go=setInterval(()=>{if(M!=me||$('#make').hidden)return clearInterval(go);t+=.1*fast;M.now=t;while(i<ev.length&&ev[i].at<=t)feed(ev[i++]);if(i>=ev.length)clearInterval(go)},100)}
 /* ── 플레이 ── */

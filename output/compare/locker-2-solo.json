@@ -1,0 +1,392 @@
+{
+ "prompt": "동네 목욕탕의 잠긴 사물함 하나",
+ "level": "easy",
+ "maker": "gpt-5.6-terra",
+ "player": "gpt-5.6-luna",
+ "budget": 40,
+ "seconds": 63.3,
+ "total": {
+  "calls": 4,
+  "tokens_in": 33167,
+  "tokens_out": 4358
+ },
+ "game": {
+  "plan": {
+   "pitches": [
+    "목욕탕 사물함의 주인이 돈을 숨긴 줄 알았는데, 안에는 이사를 앞둔 단골 할아버지가 목욕탕 친구들에게 남긴 마지막 선물이 있다. 처음엔 욕심과 의심이 들다가, 주인이 이곳을 얼마나 아꼈는지 알고 미안하고 따뜻해진다.",
+    "사물함에서 나는 두드리는 소리를 귀신 탓으로 믿지만, 진실은 관리인 순자 이모가 잃어버린 고양이를 찾으려고 남긴 장난감 소리다. 무서움이 풀린 뒤 허탈하게 웃는다.",
+    "누군가 사물함에 폭탄 같은 꾸러미를 숨겼다고 믿지만, 진실은 목욕탕 단골들이 주인공의 생일을 까먹지 않으려 만든 엉성한 선물 상자다. 긴장이 풀리고 민망하면서도 웃음이 난다."
+   ],
+   "chosen": "사물함 하나라는 작은 공간에 단골의 손때와 작별 인사를 담을 수 있는 첫 이야기로 정했다. 잠긴 물건을 억지로 열려던 마음이 고마움으로 바뀌는 결말을 꼭 전하고 싶다.",
+   "title": "마지막 때수건 사물함",
+   "story": "동네 목욕탕에서 나오려는데 내 신발장 열쇠가 사라졌다. 관리인 순자 이모는 옆 사물함을 열면 찾을 수 있다며 급히 나갔다. 사물함 주인인 단골 복만 할아버지가 남긴 답을 찾아야 한다. “목욕 끝났는데 추리는 이제 시작이네.”",
+   "goal": "복만 할아버지의 사물함을 열어 내 신발장 열쇠를 찾는다.",
+   "items": [
+    {
+     "id": "shoe_locker_key",
+     "name": "신발장 열쇠"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "bathhouse_locker",
+     "name": "목욕탕 사물함 앞",
+     "brief": "① 낡은 사물함과 수건들 때문에 복만 할아버지가 열쇠를 감춘 듯 보이는 따뜻한 탈의실이다.\n② 복만 할아버지가 아끼던 노란 때수건과 찬물만 찾던 버릇을 적은 목욕 바구니를 견주면, 사물함이 묻는 별명을 안다.\n③ 열고 나면 신발장 열쇠와 작별 사진이 나와, 평범한 때수건이 할아버지의 인사가 된다. 자물쇠는 word다.",
+     "needs": [],
+     "gives": "shoe_locker_key",
+     "locks": 1,
+     "reveals": "복만 할아버지는 이사 전날에도 노란 때수건을 챙겼고, 순자 이모에게 사물함을 맡겼다.",
+     "scene": "Pale tiled walls, a damp gray tile floor, a small frosted window, and warm yellow ceiling light."
+    }
+   ],
+   "exit_needs": [
+    "shoe_locker_key"
+   ],
+   "final": null,
+   "ending": "사물함 안에는 내 신발장 열쇠와 사진 한 장이 있었다. 복만 할아버지는 이 동네를 떠나도 목욕탕은 잊지 말라고 적었다. “다음에 오시면 때수건부터 새로 사 드려야지.”"
+  },
+  "rooms": {
+   "bathhouse_locker": {
+    "intro": "김 빠진 탈의실에 낡은 사물함이 남아 있다. 내 신발장 열쇠가 안에 있으면 좋겠다. “할아버지, 급한 사람 먼저요.”",
+    "things": [
+     {
+      "id": "farewell_photo",
+      "name": "복만 할아버지 사진",
+      "art": "a small wooden frame, faded cream photo paper, rounded corners, a tiny brass hanger",
+      "spot": "wall",
+      "face": null,
+      "look": "“복만 할아버지 사진이다. 목에 노란 때수건을 두르고 활짝 웃고 계신다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bath_basket",
+      "name": "목욕 바구니",
+      "art": "a blue plastic basket, curved handle, soap dish, folded white cloth",
+      "spot": "floor",
+      "face": null,
+      "look": "“복만 할아버지 바구니다. 순자 이모가 ‘노란 걸 보면 삐약삐약 웃던 분’이라고 적었다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "locked_locker",
+      "name": "잠긴 사물함",
+      "art": "a dented green metal locker, round silver dial, chipped paint, short wooden feet",
+      "spot": "floor",
+      "face": null,
+      "look": "“복만 할아버지 사물함이다. 다이얼이 꼭 입을 다문 것처럼 안 돈다.”",
+      "lock": {
+       "kind": "word",
+       "question": "“복만 할아버지가 사진 속 수건을 부른 말을 넣자.”",
+       "options": [],
+       "clues": [
+        "farewell_photo",
+        "bath_basket"
+       ],
+       "how": "사진에서 복만 할아버지가 노란 때수건을 목에 두른 것을 본다. 목욕 바구니의 메모에서 그는 노란 것을 보고 삐약삐약 웃었다는 버릇을 안다. 노란 것을 보고 내는 삐약 소리의 동물은 병아리다. 따라서 노란 수건을 부른 말은 병아리다.",
+       "answer": [
+        "병아리"
+       ],
+       "hints": [
+        "복만 할아버지 사진과 목욕 바구니를 다시 보자.",
+        "사진의 수건 색과 바구니 메모의 소리를 견주자.",
+        "노랗고 삐약삐약 우는 동물 이름을 넣자."
+       ],
+       "wrong": "“철컥.” 다이얼이 한 바퀴 헛돌고 다시 멈췄다."
+      },
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "foggy_mirror",
+      "name": "김 서린 거울",
+      "art": "a rectangular silver mirror, cloudy glass, thin brown frame, wall brackets",
+      "spot": "wall",
+      "face": null,
+      "look": "“거울이 뿌옇다. 지금 보면 내 얼굴도 삶은 달걀처럼 보이겠다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "plastic_stool",
+      "name": "낮은 의자",
+      "art": "a short red plastic stool, round seat, four stubby legs, wet shine",
+      "spot": "floor",
+      "face": null,
+      "look": "“낮은 의자다. 여기 앉으면 어른이 된 기분이었는데, 이제는 무릎이 먼저 운다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "shoe_locker_key",
+      "name": "신발장 열쇠",
+      "art": "a small brass key, blue plastic tag, curled metal ring, tiny scratch",
+      "spot": "floor",
+      "face": null,
+      "look": "“내 신발장 열쇠다! 이제 맨발로 집에 갈 걱정은 안 해도 된다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "locked_locker",
+      "item": "shoe_locker_key"
+     }
+    ]
+   }
+  }
+ },
+ "result": {
+  "escapable": true,
+  "steps": 8,
+  "errors": {}
+ },
+ "log": [
+  {
+   "at": 16.7,
+   "do": "뼈대",
+   "got": "통과했다.",
+   "content": {
+    "pitches": [
+     "목욕탕 사물함의 주인이 돈을 숨긴 줄 알았는데, 안에는 이사를 앞둔 단골 할아버지가 목욕탕 친구들에게 남긴 마지막 선물이 있다. 처음엔 욕심과 의심이 들다가, 주인이 이곳을 얼마나 아꼈는지 알고 미안하고 따뜻해진다.",
+     "사물함에서 나는 두드리는 소리를 귀신 탓으로 믿지만, 진실은 관리인 순자 이모가 잃어버린 고양이를 찾으려고 남긴 장난감 소리다. 무서움이 풀린 뒤 허탈하게 웃는다.",
+     "누군가 사물함에 폭탄 같은 꾸러미를 숨겼다고 믿지만, 진실은 목욕탕 단골들이 주인공의 생일을 까먹지 않으려 만든 엉성한 선물 상자다. 긴장이 풀리고 민망하면서도 웃음이 난다."
+    ],
+    "chosen": "사물함 하나라는 작은 공간에 단골의 손때와 작별 인사를 담을 수 있는 첫 이야기로 정했다. 잠긴 물건을 억지로 열려던 마음이 고마움으로 바뀌는 결말을 꼭 전하고 싶다.",
+    "title": "마지막 때수건 사물함",
+    "story": "동네 목욕탕에서 나오려는데 내 신발장 열쇠가 사라졌다. 관리인 순자 이모는 옆 사물함을 열면 찾을 수 있다며 급히 나갔다. 사물함 주인인 단골 복만 할아버지가 남긴 답을 찾아야 한다. “목욕 끝났는데 추리는 이제 시작이네.”",
+    "goal": "복만 할아버지의 사물함을 열어 내 신발장 열쇠를 찾는다.",
+    "items": [
+     {
+      "id": "shoe_locker_key",
+      "name": "신발장 열쇠"
+     }
+    ],
+    "rooms": [
+     {
+      "id": "bathhouse_locker",
+      "name": "목욕탕 사물함 앞",
+      "brief": "① 낡은 사물함과 수건들 때문에 복만 할아버지가 열쇠를 감춘 듯 보이는 따뜻한 탈의실이다.\n② 복만 할아버지가 아끼던 노란 때수건과 찬물만 찾던 버릇을 적은 목욕 바구니를 견주면, 사물함이 묻는 별명을 안다.\n③ 열고 나면 신발장 열쇠와 작별 사진이 나와, 평범한 때수건이 할아버지의 인사가 된다. 자물쇠는 word다.",
+      "needs": [],
+      "gives": "shoe_locker_key",
+      "locks": 1,
+      "reveals": "복만 할아버지는 이사 전날에도 노란 때수건을 챙겼고, 순자 이모에게 사물함을 맡겼다.",
+      "scene": "Pale tiled walls, a damp gray tile floor, a small frosted window, and warm yellow ceiling light."
+     }
+    ],
+    "exit_needs": [
+     "shoe_locker_key"
+    ],
+    "final": null,
+    "ending": "사물함 안에는 내 신발장 열쇠와 사진 한 장이 있었다. 복만 할아버지는 이 동네를 떠나도 목욕탕은 잊지 말라고 적었다. “다음에 오시면 때수건부터 새로 사 드려야지.”"
+   }
+  },
+  {
+   "at": 49.7,
+   "do": "방 bathhouse_locker",
+   "got": "걸렸다.\n- 잠긴 사물함: 정답이 '목욕 바구니'의 글에 그대로 적혀 있다\n- 방의 intro 가 85자다. 75자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다",
+   "content": {
+    "intro": "김이 빠진 탈의실에 낡은 사물함 하나가 남아 있다. 순자 이모 말대로 내 신발장 열쇠가 안에 있으면 좋겠다. “할아버지, 급한 사람 먼저 좀 봐주세요.”",
+    "things": [
+     {
+      "id": "farewell_photo",
+      "name": "복만 할아버지 사진",
+      "art": "a small wooden frame, faded cream photo paper, rounded corners, a tiny brass hanger",
+      "spot": "wall",
+      "face": null,
+      "look": "“복만 할아버지 사진이다. 목에 노란 때수건을 두르고 활짝 웃고 계신다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bath_basket",
+      "name": "목욕 바구니",
+      "art": "a blue plastic basket, curved handle, soap dish, folded white cloth",
+      "spot": "floor",
+      "face": null,
+      "look": "“복만 할아버지 바구니다. ‘노란 건 다 병아리라고 부름’이라고 순자 이모가 적어 뒀다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "locked_locker",
+      "name": "잠긴 사물함",
+      "art": "a dented green metal locker, round silver dial, chipped paint, short wooden feet",
+      "spot": "floor",
+      "face": null,
+      "look": "“복만 할아버지 사물함이다. 다이얼이 꼭 입을 다문 것처럼 안 돈다.”",
+      "lock": {
+       "kind": "word",
+       "question": "“복만 할아버지가 사진 속 수건을 부른 말을 넣자.”",
+       "options": [],
+       "clues": [
+        "farewell_photo",
+        "bath_basket"
+       ],
+       "how": "사진에서 복만 할아버지가 노란 때수건을 목에 두른 것을 본다. 목욕 바구니의 메모에서 복만 할아버지는 노란 것을 모두 병아리라고 불렀음을 안다. 따라서 사진 속 노란 수건을 부른 말은 병아리다.",
+       "answer": [
+        "병아리"
+       ],
+       "hints": [
+        "복만 할아버지 사진과 목욕 바구니를 다시 보자.",
+        "사진의 수건 색과 바구니 메모의 노란 것을 견주자.",
+        "복만 할아버지가 노란 물건에 붙인 말을 넣자."
+       ],
+       "wrong": "“철컥.” 다이얼이 한 바퀴 헛돌고 다시 멈췄다."
+      },
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "foggy_mirror",
+      "name": "김 서린 거울",
+      "art": "a rectangular silver mirror, cloudy glass, thin brown frame, wall brackets",
+      "spot": "wall",
+      "face": null,
+      "look": "“거울이 뿌옇다. 지금 보면 내 얼굴도 삶은 달걀처럼 보이겠다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "plastic_stool",
+      "name": "낮은 의자",
+      "art": "a short red plastic stool, round seat, four stubby legs, wet shine",
+      "spot": "floor",
+      "face": null,
+      "look": "“낮은 의자다. 여기 앉으면 어른이 된 기분이었는데, 이제는 무릎이 먼저 운다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "shoe_locker_key",
+      "name": "신발장 열쇠",
+      "art": "a small brass key, blue plastic tag, curled metal ring, tiny scratch",
+      "spot": "floor",
+      "face": null,
+      "look": "“내 신발장 열쇠다! 이제 맨발로 집에 갈 걱정은 안 해도 된다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "locked_locker",
+      "item": "shoe_locker_key"
+     }
+    ]
+   }
+  },
+  {
+   "at": 61.4,
+   "do": "방 bathhouse_locker",
+   "got": "통과했다.",
+   "content": {
+    "intro": "김 빠진 탈의실에 낡은 사물함이 남아 있다. 내 신발장 열쇠가 안에 있으면 좋겠다. “할아버지, 급한 사람 먼저요.”",
+    "things": [
+     {
+      "id": "farewell_photo",
+      "name": "복만 할아버지 사진",
+      "art": "a small wooden frame, faded cream photo paper, rounded corners, a tiny brass hanger",
+      "spot": "wall",
+      "face": null,
+      "look": "“복만 할아버지 사진이다. 목에 노란 때수건을 두르고 활짝 웃고 계신다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bath_basket",
+      "name": "목욕 바구니",
+      "art": "a blue plastic basket, curved handle, soap dish, folded white cloth",
+      "spot": "floor",
+      "face": null,
+      "look": "“복만 할아버지 바구니다. 순자 이모가 ‘노란 걸 보면 삐약삐약 웃던 분’이라고 적었다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "locked_locker",
+      "name": "잠긴 사물함",
+      "art": "a dented green metal locker, round silver dial, chipped paint, short wooden feet",
+      "spot": "floor",
+      "face": null,
+      "look": "“복만 할아버지 사물함이다. 다이얼이 꼭 입을 다문 것처럼 안 돈다.”",
+      "lock": {
+       "kind": "word",
+       "question": "“복만 할아버지가 사진 속 수건을 부른 말을 넣자.”",
+       "options": [],
+       "clues": [
+        "farewell_photo",
+        "bath_basket"
+       ],
+       "how": "사진에서 복만 할아버지가 노란 때수건을 목에 두른 것을 본다. 목욕 바구니의 메모에서 그는 노란 것을 보고 삐약삐약 웃었다는 버릇을 안다. 노란 것을 보고 내는 삐약 소리의 동물은 병아리다. 따라서 노란 수건을 부른 말은 병아리다.",
+       "answer": [
+        "병아리"
+       ],
+       "hints": [
+        "복만 할아버지 사진과 목욕 바구니를 다시 보자.",
+        "사진의 수건 색과 바구니 메모의 소리를 견주자.",
+        "노랗고 삐약삐약 우는 동물 이름을 넣자."
+       ],
+       "wrong": "“철컥.” 다이얼이 한 바퀴 헛돌고 다시 멈췄다."
+      },
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "foggy_mirror",
+      "name": "김 서린 거울",
+      "art": "a rectangular silver mirror, cloudy glass, thin brown frame, wall brackets",
+      "spot": "wall",
+      "face": null,
+      "look": "“거울이 뿌옇다. 지금 보면 내 얼굴도 삶은 달걀처럼 보이겠다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "plastic_stool",
+      "name": "낮은 의자",
+      "art": "a short red plastic stool, round seat, four stubby legs, wet shine",
+      "spot": "floor",
+      "face": null,
+      "look": "“낮은 의자다. 여기 앉으면 어른이 된 기분이었는데, 이제는 무릎이 먼저 운다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "shoe_locker_key",
+      "name": "신발장 열쇠",
+      "art": "a small brass key, blue plastic tag, curled metal ring, tiny scratch",
+      "spot": "floor",
+      "face": null,
+      "look": "“내 신발장 열쇠다! 이제 맨발로 집에 갈 걱정은 안 해도 된다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "locked_locker",
+      "item": "shoe_locker_key"
+     }
+    ]
+   }
+  }
+ ]
+}
