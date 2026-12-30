@@ -1,0 +1,711 @@
+{
+ "prompt": "동네 목욕탕의 잠긴 사물함 하나",
+ "level": "hard",
+ "maker": "gpt-5.6-terra",
+ "player": "gpt-5.6-luna",
+ "budget": 40,
+ "seconds": 156.1,
+ "total": {
+  "calls": 26,
+  "tokens_in": 147216,
+  "tokens_out": 13797
+ },
+ "game": {
+  "plan": {
+   "pitches": [
+    "폐업하는 목욕탕에서 엄마가 숨긴 돈을 찾는다고 믿는다 → 잠긴 사물함에는 돈 대신, 엄마가 떠나기 전 겁 많은 아이를 다시 목욕탕에 데려오려 준비한 물건이 있다 → 버려졌다는 서운함이 미안함과 따뜻함으로 바뀐다.",
+    "밤마다 혼자 열리는 사물함이 귀신의 장난이라고 믿는다 → 그 안은 목욕탕 주인 복자 이모가 잃어버린 손님 물건을 돌려주려고 만든 작은 보관함이다 → 무서웠던 소문이 다정한 고집으로 보인다.",
+    "사물함에 목욕탕 보물이 있다는 소문을 믿는다 → 보물은 동네 어른들이 서로 빌려 간 고무오리들의 ‘실종 사건’ 기록이다 → 거창하게 찾던 내가 고무오리 심부름꾼이었다는 걸 알고 웃는다."
+   ],
+   "chosen": "첫 번째 이야기. 잠긴 사물함이라는 작은 장소에서 ‘버림받았다’고 믿은 기억이 ‘돌아올 자리를 남긴 마음’으로 뒤집히면, 짧아도 여운이 남는다.",
+   "title": "달이 사물함",
+   "story": "철거 전날 동네 목욕탕에 왔다가 자동 셔터에 갇혔다. 목욕탕 주인 복자 이모가 출입문 열쇠는 엄마의 옛 사물함에 있다고 했다. 엄마가 숨긴 돈도 거기 있다는 소문이 있었다. “돈이면 좋고, 우선 나가게 해 줘.”",
+   "goal": "엄마의 옛 사물함을 열어 출입문 열쇠를 얻고 목욕탕에서 나간다.",
+   "items": [
+    {
+     "id": "front_door_key",
+     "name": "출입문 열쇠"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "changing_room",
+     "name": "오래된 탈의실",
+     "brief": "① 낡은 사물함과 수건이 남은, 철거 직전의 동네 목욕탕 탈의실로 보인다.\n② 엄마가 붙인 수건 쪽지와 어린 시절 사진을 견주면 엄마가 나를 부른 별명을 알아낸다. 자물쇠 종류는 word다.\n③ 사물함을 열면 돈을 찾으러 왔던 곳이, 엄마가 겁먹은 나를 다시 데려오려 준비한 자리였음이 드러난다.",
+     "needs": [],
+     "gives": "front_door_key",
+     "locks": 1,
+     "reveals": "엄마는 내가 감기 뒤 목욕탕을 무서워하자, 다시 올 날을 기다리며 열쇠와 사진을 사물함에 맡겼다.",
+     "scene": "Cracked pale green tiled walls, a damp gray tile floor, a high frosted window, and weak yellow ceiling light."
+    }
+   ],
+   "exit_needs": [
+    "front_door_key"
+   ],
+   "final": null,
+   "ending": "출입문을 열자 복자 이모가 수건을 들고 서 있었다. 사물함에는 돈보다 먼저, 엄마가 남긴 내 사진이 있었다. “달이라니… 나, 꽤 귀여웠네.”"
+  },
+  "rooms": {
+   "changing_room": {
+    "intro": "문 닫은 탈의실은 조용한데, 사물함 하나만 반짝인다. “돈이든 열쇠든, 하나만 나오면 좋겠다.”",
+    "things": [
+     {
+      "id": "childhood_photo",
+      "name": "낡은 어린이 사진",
+      "art": "A small faded photograph in a chipped white frame, curled corners, pale stains, and a brass wall hook.",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "초록 달",
+        "보라 별"
+       ]
+      },
+      "look": "“사진 속 아이가 나다. 모자 앞에 낯익은 무늬가 둘이나 붙어 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "towel_rack",
+      "name": "줄무늬 수건 걸이",
+      "art": "A wooden towel rack with three striped cotton towels, rusted metal hooks, frayed edges, and a small paper tag.",
+      "spot": "wall",
+      "face": null,
+      "look": "“엄마 글씨다. ‘창문 밖에 둥글게 뜬 무늬에 이를 붙여 널 불렀지. 사진을 봐.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bathhouse_sign",
+      "name": "목욕탕 나무 간판",
+      "art": "A narrow wooden bathhouse sign, peeling blue paint, rounded corners, and two dark nail heads.",
+      "spot": "wall",
+      "face": null,
+      "look": "“어릴 땐 이 간판만 보면 도망쳤다. 뜨거운 물이 그렇게 무서웠나?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "old_locker",
+      "name": "엄마의 옛 사물함",
+      "art": "A tall cream metal locker, scratched door, round brass dial lock, and a bent vent grille.",
+      "spot": "floor",
+      "face": null,
+      "look": "“번호표도 없는데 엄마 이름만 희미하게 남았다. 안에는 뭐가 있을까?”",
+      "lock": {
+       "kind": "word",
+       "question": "“사물함 낙서다. ‘엄마가 널 부른 별명은?’ 두 글자를 넣자.”",
+       "options": [],
+       "clues": [
+        "towel_rack",
+        "childhood_photo"
+       ],
+       "how": "수건 걸이의 쪽지는 사진에서 창문 밖에 둥글게 뜬 무늬를 찾고, 그 말에 ‘이’를 붙이라고 한다. 사진의 초록 달과 보라 별 중 둥글게 뜨는 것은 달이다. 달에 이를 붙이면 두 글자 별명이 된다.",
+       "answer": [
+        "달이"
+       ],
+       "hints": [
+        "수건 걸이에 달린 엄마 쪽지를 다시 보자.",
+        "사진 속 두 무늬 중 창문 밖에 둥글게 뜨는 것을 찾자.",
+        "찾은 무늬 이름 뒤에 쪽지가 말한 한 글자를 붙이자."
+       ],
+       "wrong": "“철컥” 하고 다이얼이 돌아갔다가 제자리로 왔다."
+      },
+      "inside": "“열렸다! 출입문 열쇠와 사진 봉투가 있다. 봉투에는 ‘언젠가 다시 씻으러 오자’라고 적혀 있다.”",
+      "hidden_in": null,
+      "item": "front_door_key"
+     },
+     {
+      "id": "wooden_bench",
+      "name": "낮은 나무 의자",
+      "art": "A low wooden bath stool, worn brown seat, four short legs, and a pale soap stain.",
+      "spot": "floor",
+      "face": null,
+      "look": "“여기 앉으면 꼭 키가 줄어든 기분이었다. 지금도 좀 낮다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "plastic_basin",
+      "name": "파란 목욕 바가지",
+      "art": "A blue plastic wash basin on a square tile, white rim scratches, a small handle, and water droplets.",
+      "spot": "floor",
+      "face": null,
+      "look": "“바가지는 멀쩡하네. 내 기억보다 이 목욕탕이 오래 버텼다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  }
+ },
+ "result": {
+  "escapable": true,
+  "steps": 8,
+  "errors": {}
+ },
+ "log": [
+  {
+   "at": 34.4,
+   "do": "뼈대",
+   "got": "통과했다.",
+   "content": {
+    "pitches": [
+     "폐업하는 목욕탕에서 엄마가 숨긴 돈을 찾는다고 믿는다 → 잠긴 사물함에는 돈 대신, 엄마가 떠나기 전 겁 많은 아이를 다시 목욕탕에 데려오려 준비한 물건이 있다 → 버려졌다는 서운함이 미안함과 따뜻함으로 바뀐다.",
+     "밤마다 혼자 열리는 사물함이 귀신의 장난이라고 믿는다 → 그 안은 목욕탕 주인 복자 이모가 잃어버린 손님 물건을 돌려주려고 만든 작은 보관함이다 → 무서웠던 소문이 다정한 고집으로 보인다.",
+     "사물함에 목욕탕 보물이 있다는 소문을 믿는다 → 보물은 동네 어른들이 서로 빌려 간 고무오리들의 ‘실종 사건’ 기록이다 → 거창하게 찾던 내가 고무오리 심부름꾼이었다는 걸 알고 웃는다."
+    ],
+    "chosen": "첫 번째 이야기. 잠긴 사물함이라는 작은 장소에서 ‘버림받았다’고 믿은 기억이 ‘돌아올 자리를 남긴 마음’으로 뒤집히면, 짧아도 여운이 남는다.",
+    "title": "개구리 사물함",
+    "story": "철거 전날 동네 목욕탕에 왔다가 자동 셔터에 갇혔다. 목욕탕 주인 복자 이모가 출입문 열쇠는 엄마의 옛 사물함에 있다고 했다. 엄마가 숨긴 돈도 거기 있다는 소문이 있었다. “돈이면 좋고, 우선 나가게 해 줘.”",
+    "goal": "엄마의 옛 사물함을 열어 출입문 열쇠를 얻고 목욕탕에서 나간다.",
+    "items": [
+     {
+      "id": "front_door_key",
+      "name": "출입문 열쇠"
+     }
+    ],
+    "rooms": [
+     {
+      "id": "changing_room",
+      "name": "오래된 탈의실",
+      "brief": "① 낡은 사물함과 수건이 남은, 철거 직전의 동네 목욕탕 탈의실로 보인다.\n② 엄마가 붙인 수건 쪽지와 어린 시절 사진을 견주면 엄마가 나를 부른 별명을 알아낸다. 자물쇠 종류는 word다.\n③ 사물함을 열면 돈을 찾으러 왔던 곳이, 엄마가 겁먹은 나를 다시 데려오려 준비한 자리였음이 드러난다.",
+      "needs": [],
+      "gives": "front_door_key",
+      "locks": 1,
+      "reveals": "엄마는 내가 감기 뒤 목욕탕을 무서워하자, 다시 올 날을 기다리며 열쇠와 사진을 사물함에 맡겼다.",
+      "scene": "Cracked pale green tiled walls, a damp gray tile floor, a high frosted window, and weak yellow ceiling light."
+     }
+    ],
+    "exit_needs": [
+     "front_door_key"
+    ],
+    "final": null,
+    "ending": "출입문을 열자 복자 이모가 수건을 들고 서 있었다. 사물함에는 돈보다 먼저, 엄마가 남긴 내 사진이 있었다. “개구리라니… 나, 꽤 귀여웠네.”"
+   }
+  },
+  {
+   "at": 70.0,
+   "do": "방 changing_room",
+   "got": "걸렸다.\n- 엄마의 옛 사물함: 정답이 '낡은 어린이 사진'의 글에 그대로 적혀 있다",
+   "content": {
+    "intro": "문 닫은 탈의실은 조용한데, 사물함 하나만 반짝인다. “돈이든 열쇠든, 하나만 나오면 좋겠다.”",
+    "things": [
+     {
+      "id": "childhood_photo",
+      "name": "낡은 어린이 사진",
+      "art": "A small faded photograph in a chipped white frame, curled corners, pale stains, and a brass wall hook.",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "초록 달"
+       ]
+      },
+      "look": "“사진 속 아이가 나다. 모자 앞에 낯익은 무늬가 붙어 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "towel_rack",
+      "name": "줄무늬 수건 걸이",
+      "art": "A wooden towel rack with three striped cotton towels, rusted metal hooks, frayed edges, and a small paper tag.",
+      "spot": "wall",
+      "face": null,
+      "look": "“엄마 글씨다. ‘감기 나은 날 네가 쓴 모자 무늬를, 난 네 별명으로 불렀지. 사진을 봐.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bathhouse_sign",
+      "name": "목욕탕 나무 간판",
+      "art": "A narrow wooden bathhouse sign, peeling blue paint, rounded corners, and two dark nail heads.",
+      "spot": "wall",
+      "face": null,
+      "look": "“어릴 땐 이 간판만 보면 도망쳤다. 뜨거운 물이 그렇게 무서웠나?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "old_locker",
+      "name": "엄마의 옛 사물함",
+      "art": "A tall cream metal locker, scratched door, round brass dial lock, and a bent vent grille.",
+      "spot": "floor",
+      "face": null,
+      "look": "“번호표도 없는데 엄마 이름만 희미하게 남았다. 안에는 뭐가 있을까?”",
+      "lock": {
+       "kind": "word",
+       "question": "“사물함 낙서다. ‘엄마가 널 부른 별명은?’ 세 글자를 붙여 넣자.”",
+       "options": [],
+       "clues": [
+        "towel_rack",
+        "childhood_photo"
+       ],
+       "how": "수건 걸이의 쪽지는 엄마가 감기 나은 날 쓴 모자의 무늬를 내 별명으로 불렀다고 말한다. 어린이 사진의 모자에는 초록 달 무늬가 보인다. 무늬 이름을 띄어쓰기 없이 붙이면 세 글자 별명이 된다.",
+       "answer": [
+        "초록달"
+       ],
+       "hints": [
+        "수건 걸이에 달린 엄마 쪽지를 다시 보자.",
+        "쪽지가 말한 날에 쓴 모자가 무엇인지 어린이 사진에서 보자.",
+        "사진의 모자 무늬 이름을 띄어쓰기 없이 붙여 넣자."
+       ],
+       "wrong": "“철컥” 하고 다이얼이 돌아갔다가 제자리로 왔다."
+      },
+      "inside": "“열렸다! 출입문 열쇠와 사진 봉투가 있다. 봉투에는 ‘언젠가 다시 씻으러 오자’라고 적혀 있다.”",
+      "hidden_in": null,
+      "item": "front_door_key"
+     },
+     {
+      "id": "wooden_bench",
+      "name": "낮은 나무 의자",
+      "art": "A low wooden bath stool, worn brown seat, four short legs, and a pale soap stain.",
+      "spot": "floor",
+      "face": null,
+      "look": "“여기 앉으면 꼭 키가 줄어든 기분이었다. 지금도 좀 낮다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "plastic_basin",
+      "name": "파란 목욕 바가지",
+      "art": "A blue plastic wash basin on a square tile, white rim scratches, a small handle, and water droplets.",
+      "spot": "floor",
+      "face": null,
+      "look": "“바가지는 멀쩡하네. 내 기억보다 이 목욕탕이 오래 버텼다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 83.0,
+   "do": "방 changing_room",
+   "got": "걸렸다.\n- 엄마의 옛 사물함: 정답이 '낡은 어린이 사진'의 글에 그대로 적혀 있다",
+   "content": {
+    "intro": "문 닫은 탈의실은 조용한데, 사물함 하나만 반짝인다. “돈이든 열쇠든, 하나만 나오면 좋겠다.”",
+    "things": [
+     {
+      "id": "childhood_photo",
+      "name": "낡은 어린이 사진",
+      "art": "A small faded photograph in a chipped white frame, curled corners, pale stains, and a brass wall hook.",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "초록 달",
+        "보라 별"
+       ]
+      },
+      "look": "“사진 속 아이가 나다. 모자 앞에 낯익은 무늬가 둘이나 붙어 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "towel_rack",
+      "name": "줄무늬 수건 걸이",
+      "art": "A wooden towel rack with three striped cotton towels, rusted metal hooks, frayed edges, and a small paper tag.",
+      "spot": "wall",
+      "face": null,
+      "look": "“엄마 글씨다. ‘창에 걸린 밤하늘 무늬를, 난 네 별명으로 불렀지. 사진을 봐.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bathhouse_sign",
+      "name": "목욕탕 나무 간판",
+      "art": "A narrow wooden bathhouse sign, peeling blue paint, rounded corners, and two dark nail heads.",
+      "spot": "wall",
+      "face": null,
+      "look": "“어릴 땐 이 간판만 보면 도망쳤다. 뜨거운 물이 그렇게 무서웠나?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "old_locker",
+      "name": "엄마의 옛 사물함",
+      "art": "A tall cream metal locker, scratched door, round brass dial lock, and a bent vent grille.",
+      "spot": "floor",
+      "face": null,
+      "look": "“번호표도 없는데 엄마 이름만 희미하게 남았다. 안에는 뭐가 있을까?”",
+      "lock": {
+       "kind": "word",
+       "question": "“사물함 낙서다. ‘엄마가 널 부른 별명은?’ 세 글자를 붙여 넣자.”",
+       "options": [],
+       "clues": [
+        "towel_rack",
+        "childhood_photo"
+       ],
+       "how": "수건 걸이의 쪽지는 창에 걸린 밤하늘 무늬를 별명으로 불렀다고 말한다. 사진에는 초록 달과 보라 별이 있으나, 창에 걸리는 것은 달이다. 선택한 무늬의 색과 모양을 띄어쓰기 없이 붙이면 세 글자 별명이 된다.",
+       "answer": [
+        "초록달"
+       ],
+       "hints": [
+        "수건 걸이에 달린 엄마 쪽지를 다시 보자.",
+        "사진 속 두 무늬 중 창에 걸릴 수 있는 것을 찾자.",
+        "그 무늬의 색과 모양을 띄어쓰기 없이 붙여 넣자."
+       ],
+       "wrong": "“철컥” 하고 다이얼이 돌아갔다가 제자리로 왔다."
+      },
+      "inside": "“열렸다! 출입문 열쇠와 사진 봉투가 있다. 봉투에는 ‘언젠가 다시 씻으러 오자’라고 적혀 있다.”",
+      "hidden_in": null,
+      "item": "front_door_key"
+     },
+     {
+      "id": "wooden_bench",
+      "name": "낮은 나무 의자",
+      "art": "A low wooden bath stool, worn brown seat, four short legs, and a pale soap stain.",
+      "spot": "floor",
+      "face": null,
+      "look": "“여기 앉으면 꼭 키가 줄어든 기분이었다. 지금도 좀 낮다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "plastic_basin",
+      "name": "파란 목욕 바가지",
+      "art": "A blue plastic wash basin on a square tile, white rim scratches, a small handle, and water droplets.",
+      "spot": "floor",
+      "face": null,
+      "look": "“바가지는 멀쩡하네. 내 기억보다 이 목욕탕이 오래 버텼다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 97.9,
+   "do": "방 changing_room",
+   "got": "통과했다.",
+   "content": {
+    "intro": "문 닫은 탈의실은 조용한데, 사물함 하나만 반짝인다. “돈이든 열쇠든, 하나만 나오면 좋겠다.”",
+    "things": [
+     {
+      "id": "childhood_photo",
+      "name": "낡은 어린이 사진",
+      "art": "A small faded photograph in a chipped white frame, curled corners, pale stains, and a brass wall hook.",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "초록 달",
+        "보라 별"
+       ]
+      },
+      "look": "“사진 속 아이가 나다. 모자 앞에 낯익은 무늬가 둘이나 붙어 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "towel_rack",
+      "name": "줄무늬 수건 걸이",
+      "art": "A wooden towel rack with three striped cotton towels, rusted metal hooks, frayed edges, and a small paper tag.",
+      "spot": "wall",
+      "face": null,
+      "look": "“엄마 글씨다. ‘창에 걸린 밤하늘 무늬에 이를 붙여 널 불렀지. 사진을 봐.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bathhouse_sign",
+      "name": "목욕탕 나무 간판",
+      "art": "A narrow wooden bathhouse sign, peeling blue paint, rounded corners, and two dark nail heads.",
+      "spot": "wall",
+      "face": null,
+      "look": "“어릴 땐 이 간판만 보면 도망쳤다. 뜨거운 물이 그렇게 무서웠나?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "old_locker",
+      "name": "엄마의 옛 사물함",
+      "art": "A tall cream metal locker, scratched door, round brass dial lock, and a bent vent grille.",
+      "spot": "floor",
+      "face": null,
+      "look": "“번호표도 없는데 엄마 이름만 희미하게 남았다. 안에는 뭐가 있을까?”",
+      "lock": {
+       "kind": "word",
+       "question": "“사물함 낙서다. ‘엄마가 널 부른 별명은?’ 두 글자를 넣자.”",
+       "options": [],
+       "clues": [
+        "towel_rack",
+        "childhood_photo"
+       ],
+       "how": "수건 걸이의 쪽지는 사진에서 창에 걸리는 밤하늘 무늬를 찾고, 그 말에 ‘이’를 붙이라고 한다. 사진의 초록 달과 보라 별 중 창에 걸리는 것은 달이다. 달에 이를 붙이면 두 글자 별명이 된다.",
+       "answer": [
+        "달이"
+       ],
+       "hints": [
+        "수건 걸이에 달린 엄마 쪽지를 다시 보자.",
+        "사진 속 두 무늬 중 창에 걸릴 수 있는 것을 찾자.",
+        "찾은 무늬 이름 뒤에 쪽지가 말한 한 글자를 붙이자."
+       ],
+       "wrong": "“철컥” 하고 다이얼이 돌아갔다가 제자리로 왔다."
+      },
+      "inside": "“열렸다! 출입문 열쇠와 사진 봉투가 있다. 봉투에는 ‘언젠가 다시 씻으러 오자’라고 적혀 있다.”",
+      "hidden_in": null,
+      "item": "front_door_key"
+     },
+     {
+      "id": "wooden_bench",
+      "name": "낮은 나무 의자",
+      "art": "A low wooden bath stool, worn brown seat, four short legs, and a pale soap stain.",
+      "spot": "floor",
+      "face": null,
+      "look": "“여기 앉으면 꼭 키가 줄어든 기분이었다. 지금도 좀 낮다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "plastic_basin",
+      "name": "파란 목욕 바가지",
+      "art": "A blue plastic wash basin on a square tile, white rim scratches, a small handle, and water droplets.",
+      "spot": "floor",
+      "face": null,
+      "look": "“바가지는 멀쩡하네. 내 기억보다 이 목욕탕이 오래 버텼다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 116.9,
+   "do": "시험 changing_room",
+   "got": "3명 중 0명이 풀었다.\n\n[플레이어 1] 못 풂\n살펴봄: childhood_photo → “사진 속 아이가 나다. 모자 앞에 낯익은 무늬가 둘이나 붙어 있다.”\n[그림] 무늬가 왼쪽부터 초록 달, 보라 별\n살펴봄: bathhouse_sign → “어릴 땐 이 간판만 보면 도망쳤다. 뜨거운 물이 그렇게 무서웠나?”\n살펴봄: towel_rack → “엄마 글씨다. ‘창에 걸린 밤하늘 무늬에 이를 붙여 널 불렀지. 사진을 봐.’”\n살펴봄: old_locker → “번호표도 없는데 엄마 이름만 희미하게 남았다. 안에는 뭐가 있을까?”\n[잠김] “사물함 낙서다. ‘엄마가 널 부른 별명은?’ 두 글자를 넣자.”\n(글자 2개)\n살펴봄: plastic_basin → “바가지는 멀쩡하네. 내 기억보다 이 목욕탕이 오래 버텼다.”\n살펴봄: wooden_bench → “여기 앉으면 꼭 키가 줄어든 기분이었다. 지금도 좀 낮다.”\n마지막 말: 엄마의 옛 사물함 자물쇠에서 ‘달이’와 ‘별이’ 중 어느 두 글자 별명인지 구별할 단서가 부족했습니다. 두 무늬 모두 사진에 있고 “이를 붙여”라는 단서가 각각의 답으로 읽혀, 억지로 입력하지 않고 멈춥니다.\n\n[플레이어 2] 못 풂\n살펴봄: childhood_photo → “사진 속 아이가 나다. 모자 앞에 낯익은 무늬가 둘이나 붙어 있다.”\n[그림] 무늬가 왼쪽부터 초록 달, 보라 별\n살펴봄: bathhouse_sign → “어릴 땐 이 간판만 보면 도망쳤다. 뜨거운 물이 그렇게 무서웠나?”\n살펴봄: towel_rack → “엄마 글씨다. ‘창에 걸린 밤하늘 무늬에 이를 붙여 널 불렀지. 사진을 봐.’”\n살펴봄: old_locker → “번호표도 없는데 엄마 이름만 희미하게 남았다. 안에는 뭐가 있을까?”\n[잠김] “사물함 낙서다. ‘엄마가 널 부른 별명은?’ 두 글자를 넣자.”\n(글자 2개)\n살펴봄: plastic_basin → “바가지는 멀쩡하네. 내 기억보다 이 목욕탕이 오래 버텼다.”\n살펴봄: wooden_bench → “여기 앉으면 꼭 키가 줄어든 기분이었다. 지금도 좀 낮다.”\n마지막 말: 엄마의 옛 사물함 자물쇠에서 별명이 헷갈립니다. 사진에는 초록 달과 보라 별이 있고 “이를 붙여”라는 단서로 ‘달이’와 ‘별이’가 모두 가능해 답을 하나로 정할 수 없습니다.\n\n[플레이어 3] 못 풂\n살펴봄: towel_rack → “엄마 글씨다. ‘창에 걸린 밤하늘 무늬에 이를 붙여 널 불렀지. 사진을 봐.’”\n살펴봄: childhood_photo → “사진 속 아이가 나다. 모자 앞에 낯익은 무늬가 둘이나 붙어 있다.”\n[그림] 무늬가 왼쪽부터 초록 달, 보라 별\n살펴봄: bathhouse_sign → “어릴 땐 이 간판만 보면 도망쳤다. 뜨거운 물이 그렇게 무서웠나?”\n살펴봄: plastic_basin → “바가지는 멀쩡하네. 내 기억보다 이 목욕탕이 오래 버텼다.”\n살펴봄: wooden_bench → “여기 앉으면 꼭 키가 줄어든 기분이었다. 지금도 좀 낮다.”\n살펴봄: old_locker → “번호표도 없는데 엄마 이름만 희미하게 남았다. 안에는 뭐가 있을까?”\n[잠김] “사물함 낙서다. ‘엄마가 널 부른 별명은?’ 두 글자를 넣자.”\n(글자 2개)\n답을 넣음: old_locker ← 달별 → 맞지 않습니다. “철컥” 하고 다이얼이 돌아갔다가 제자리로 왔다.\n마지막 말: 엄마의 옛 사물함에서 별명 단서가 헷갈렸습니다. 사진에는 달과 별이 둘 다 있고, “이를 붙여”라는 말로 ‘달이’와 ‘별이’ 중 어느 것인지 확정할 수 없습니다.",
+   "solved": 0
+  },
+  {
+   "at": 127.6,
+   "do": "방 changing_room",
+   "got": "통과했다.",
+   "content": {
+    "intro": "문 닫은 탈의실은 조용한데, 사물함 하나만 반짝인다. “돈이든 열쇠든, 하나만 나오면 좋겠다.”",
+    "things": [
+     {
+      "id": "childhood_photo",
+      "name": "낡은 어린이 사진",
+      "art": "A small faded photograph in a chipped white frame, curled corners, pale stains, and a brass wall hook.",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "초록 달",
+        "보라 별"
+       ]
+      },
+      "look": "“사진 속 아이가 나다. 모자 앞에 낯익은 무늬가 둘이나 붙어 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "towel_rack",
+      "name": "줄무늬 수건 걸이",
+      "art": "A wooden towel rack with three striped cotton towels, rusted metal hooks, frayed edges, and a small paper tag.",
+      "spot": "wall",
+      "face": null,
+      "look": "“엄마 글씨다. ‘창문 밖에 둥글게 뜬 무늬에 이를 붙여 널 불렀지. 사진을 봐.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bathhouse_sign",
+      "name": "목욕탕 나무 간판",
+      "art": "A narrow wooden bathhouse sign, peeling blue paint, rounded corners, and two dark nail heads.",
+      "spot": "wall",
+      "face": null,
+      "look": "“어릴 땐 이 간판만 보면 도망쳤다. 뜨거운 물이 그렇게 무서웠나?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "old_locker",
+      "name": "엄마의 옛 사물함",
+      "art": "A tall cream metal locker, scratched door, round brass dial lock, and a bent vent grille.",
+      "spot": "floor",
+      "face": null,
+      "look": "“번호표도 없는데 엄마 이름만 희미하게 남았다. 안에는 뭐가 있을까?”",
+      "lock": {
+       "kind": "word",
+       "question": "“사물함 낙서다. ‘엄마가 널 부른 별명은?’ 두 글자를 넣자.”",
+       "options": [],
+       "clues": [
+        "towel_rack",
+        "childhood_photo"
+       ],
+       "how": "수건 걸이의 쪽지는 사진에서 창문 밖에 둥글게 뜬 무늬를 찾고, 그 말에 ‘이’를 붙이라고 한다. 사진의 초록 달과 보라 별 중 둥글게 뜨는 것은 달이다. 달에 이를 붙이면 두 글자 별명이 된다.",
+       "answer": [
+        "달이"
+       ],
+       "hints": [
+        "수건 걸이에 달린 엄마 쪽지를 다시 보자.",
+        "사진 속 두 무늬 중 창문 밖에 둥글게 뜨는 것을 찾자.",
+        "찾은 무늬 이름 뒤에 쪽지가 말한 한 글자를 붙이자."
+       ],
+       "wrong": "“철컥” 하고 다이얼이 돌아갔다가 제자리로 왔다."
+      },
+      "inside": "“열렸다! 출입문 열쇠와 사진 봉투가 있다. 봉투에는 ‘언젠가 다시 씻으러 오자’라고 적혀 있다.”",
+      "hidden_in": null,
+      "item": "front_door_key"
+     },
+     {
+      "id": "wooden_bench",
+      "name": "낮은 나무 의자",
+      "art": "A low wooden bath stool, worn brown seat, four short legs, and a pale soap stain.",
+      "spot": "floor",
+      "face": null,
+      "look": "“여기 앉으면 꼭 키가 줄어든 기분이었다. 지금도 좀 낮다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "plastic_basin",
+      "name": "파란 목욕 바가지",
+      "art": "A blue plastic wash basin on a square tile, white rim scratches, a small handle, and water droplets.",
+      "spot": "floor",
+      "face": null,
+      "look": "“바가지는 멀쩡하네. 내 기억보다 이 목욕탕이 오래 버텼다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 138.4,
+   "do": "시험 changing_room",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: childhood_photo → “사진 속 아이가 나다. 모자 앞에 낯익은 무늬가 둘이나 붙어 있다.”\n[그림] 무늬가 왼쪽부터 초록 달, 보라 별\n살펴봄: bathhouse_sign → “어릴 땐 이 간판만 보면 도망쳤다. 뜨거운 물이 그렇게 무서웠나?”\n살펴봄: towel_rack → “엄마 글씨다. ‘창문 밖에 둥글게 뜬 무늬에 이를 붙여 널 불렀지. 사진을 봐.’”\n살펴봄: old_locker → “번호표도 없는데 엄마 이름만 희미하게 남았다. 안에는 뭐가 있을까?”\n[잠김] “사물함 낙서다. ‘엄마가 널 부른 별명은?’ 두 글자를 넣자.”\n(글자 2개)\n살펴봄: wooden_bench → “여기 앉으면 꼭 키가 줄어든 기분이었다. 지금도 좀 낮다.”\n살펴봄: plastic_basin → “바가지는 멀쩡하네. 내 기억보다 이 목욕탕이 오래 버텼다.”\n답을 넣음: old_locker ← 달이 → 열렸습니다!\n“열렸다! 출입문 열쇠와 사진 봉투가 있다. 봉투에는 ‘언젠가 다시 씻으러 오자’라고 적혀 있다.”\n[얻음] 출입문 열쇠\n마지막 말: [클리어]\n\n[플레이어 2] 풀었음\n살펴봄: childhood_photo → “사진 속 아이가 나다. 모자 앞에 낯익은 무늬가 둘이나 붙어 있다.”\n[그림] 무늬가 왼쪽부터 초록 달, 보라 별\n살펴봄: bathhouse_sign → “어릴 땐 이 간판만 보면 도망쳤다. 뜨거운 물이 그렇게 무서웠나?”\n살펴봄: towel_rack → “엄마 글씨다. ‘창문 밖에 둥글게 뜬 무늬에 이를 붙여 널 불렀지. 사진을 봐.’”\n살펴봄: old_locker → “번호표도 없는데 엄마 이름만 희미하게 남았다. 안에는 뭐가 있을까?”\n[잠김] “사물함 낙서다. ‘엄마가 널 부른 별명은?’ 두 글자를 넣자.”\n(글자 2개)\n살펴봄: wooden_bench → “여기 앉으면 꼭 키가 줄어든 기분이었다. 지금도 좀 낮다.”\n살펴봄: plastic_basin → “바가지는 멀쩡하네. 내 기억보다 이 목욕탕이 오래 버텼다.”\n답을 넣음: old_locker ← 달이 → 열렸습니다!\n“열렸다! 출입문 열쇠와 사진 봉투가 있다. 봉투에는 ‘언젠가 다시 씻으러 오자’라고 적혀 있다.”\n[얻음] 출입문 열쇠\n마지막 말: [클리어]\n\n[플레이어 3] 풀었음\n살펴봄: childhood_photo → “사진 속 아이가 나다. 모자 앞에 낯익은 무늬가 둘이나 붙어 있다.”\n[그림] 무늬가 왼쪽부터 초록 달, 보라 별\n살펴봄: bathhouse_sign → “어릴 땐 이 간판만 보면 도망쳤다. 뜨거운 물이 그렇게 무서웠나?”\n살펴봄: towel_rack → “엄마 글씨다. ‘창문 밖에 둥글게 뜬 무늬에 이를 붙여 널 불렀지. 사진을 봐.’”\n살펴봄: old_locker → “번호표도 없는데 엄마 이름만 희미하게 남았다. 안에는 뭐가 있을까?”\n[잠김] “사물함 낙서다. ‘엄마가 널 부른 별명은?’ 두 글자를 넣자.”\n(글자 2개)\n살펴봄: plastic_basin → “바가지는 멀쩡하네. 내 기억보다 이 목욕탕이 오래 버텼다.”\n살펴봄: wooden_bench → “여기 앉으면 꼭 키가 줄어든 기분이었다. 지금도 좀 낮다.”\n답을 넣음: old_locker ← 달이 → 열렸습니다!\n“열렸다! 출입문 열쇠와 사진 봉투가 있다. 봉투에는 ‘언젠가 다시 씻으러 오자’라고 적혀 있다.”\n[얻음] 출입문 열쇠\n마지막 말: ",
+   "solved": 3
+  },
+  {
+   "at": 144.8,
+   "do": "뼈대",
+   "got": "통과했다.",
+   "content": {
+    "pitches": [
+     "폐업하는 목욕탕에서 엄마가 숨긴 돈을 찾는다고 믿는다 → 잠긴 사물함에는 돈 대신, 엄마가 떠나기 전 겁 많은 아이를 다시 목욕탕에 데려오려 준비한 물건이 있다 → 버려졌다는 서운함이 미안함과 따뜻함으로 바뀐다.",
+     "밤마다 혼자 열리는 사물함이 귀신의 장난이라고 믿는다 → 그 안은 목욕탕 주인 복자 이모가 잃어버린 손님 물건을 돌려주려고 만든 작은 보관함이다 → 무서웠던 소문이 다정한 고집으로 보인다.",
+     "사물함에 목욕탕 보물이 있다는 소문을 믿는다 → 보물은 동네 어른들이 서로 빌려 간 고무오리들의 ‘실종 사건’ 기록이다 → 거창하게 찾던 내가 고무오리 심부름꾼이었다는 걸 알고 웃는다."
+    ],
+    "chosen": "첫 번째 이야기. 잠긴 사물함이라는 작은 장소에서 ‘버림받았다’고 믿은 기억이 ‘돌아올 자리를 남긴 마음’으로 뒤집히면, 짧아도 여운이 남는다.",
+    "title": "개구리 사물함",
+    "story": "철거 전날 동네 목욕탕에 왔다가 자동 셔터에 갇혔다. 목욕탕 주인 복자 이모가 출입문 열쇠는 엄마의 옛 사물함에 있다고 했다. 엄마가 숨긴 돈도 거기 있다는 소문이 있었다. “돈이면 좋고, 우선 나가게 해 줘.”",
+    "goal": "엄마의 옛 사물함을 열어 출입문 열쇠를 얻고 목욕탕에서 나간다.",
+    "items": [
+     {
+      "id": "front_door_key",
+      "name": "출입문 열쇠"
+     }
+    ],
+    "rooms": [
+     {
+      "id": "changing_room",
+      "name": "오래된 탈의실",
+      "brief": "① 낡은 사물함과 수건이 남은, 철거 직전의 동네 목욕탕 탈의실로 보인다.\n② 엄마가 붙인 수건 쪽지와 어린 시절 사진을 견주면 엄마가 나를 부른 별명을 알아낸다. 자물쇠 종류는 word다.\n③ 사물함을 열면 돈을 찾으러 왔던 곳이, 엄마가 겁먹은 나를 다시 데려오려 준비한 자리였음이 드러난다.",
+      "needs": [],
+      "gives": "front_door_key",
+      "locks": 1,
+      "reveals": "엄마는 내가 감기 뒤 목욕탕을 무서워하자, 다시 올 날을 기다리며 열쇠와 사진을 사물함에 맡겼다.",
+      "scene": "Cracked pale green tiled walls, a damp gray tile floor, a high frosted window, and weak yellow ceiling light."
+     }
+    ],
+    "exit_needs": [
+     "front_door_key"
+    ],
+    "final": null,
+    "ending": "출입문을 열자 복자 이모가 수건을 들고 서 있었다. 사물함에는 돈보다 먼저, 엄마가 남긴 내 사진이 있었다. “달이라니… 나, 꽤 귀여웠네.”"
+   }
+  },
+  {
+   "at": 153.6,
+   "do": "뼈대",
+   "got": "통과했다.",
+   "content": {
+    "pitches": [
+     "폐업하는 목욕탕에서 엄마가 숨긴 돈을 찾는다고 믿는다 → 잠긴 사물함에는 돈 대신, 엄마가 떠나기 전 겁 많은 아이를 다시 목욕탕에 데려오려 준비한 물건이 있다 → 버려졌다는 서운함이 미안함과 따뜻함으로 바뀐다.",
+     "밤마다 혼자 열리는 사물함이 귀신의 장난이라고 믿는다 → 그 안은 목욕탕 주인 복자 이모가 잃어버린 손님 물건을 돌려주려고 만든 작은 보관함이다 → 무서웠던 소문이 다정한 고집으로 보인다.",
+     "사물함에 목욕탕 보물이 있다는 소문을 믿는다 → 보물은 동네 어른들이 서로 빌려 간 고무오리들의 ‘실종 사건’ 기록이다 → 거창하게 찾던 내가 고무오리 심부름꾼이었다는 걸 알고 웃는다."
+    ],
+    "chosen": "첫 번째 이야기. 잠긴 사물함이라는 작은 장소에서 ‘버림받았다’고 믿은 기억이 ‘돌아올 자리를 남긴 마음’으로 뒤집히면, 짧아도 여운이 남는다.",
+    "title": "달이 사물함",
+    "story": "철거 전날 동네 목욕탕에 왔다가 자동 셔터에 갇혔다. 목욕탕 주인 복자 이모가 출입문 열쇠는 엄마의 옛 사물함에 있다고 했다. 엄마가 숨긴 돈도 거기 있다는 소문이 있었다. “돈이면 좋고, 우선 나가게 해 줘.”",
+    "goal": "엄마의 옛 사물함을 열어 출입문 열쇠를 얻고 목욕탕에서 나간다.",
+    "items": [
+     {
+      "id": "front_door_key",
+      "name": "출입문 열쇠"
+     }
+    ],
+    "rooms": [
+     {
+      "id": "changing_room",
+      "name": "오래된 탈의실",
+      "brief": "① 낡은 사물함과 수건이 남은, 철거 직전의 동네 목욕탕 탈의실로 보인다.\n② 엄마가 붙인 수건 쪽지와 어린 시절 사진을 견주면 엄마가 나를 부른 별명을 알아낸다. 자물쇠 종류는 word다.\n③ 사물함을 열면 돈을 찾으러 왔던 곳이, 엄마가 겁먹은 나를 다시 데려오려 준비한 자리였음이 드러난다.",
+      "needs": [],
+      "gives": "front_door_key",
+      "locks": 1,
+      "reveals": "엄마는 내가 감기 뒤 목욕탕을 무서워하자, 다시 올 날을 기다리며 열쇠와 사진을 사물함에 맡겼다.",
+      "scene": "Cracked pale green tiled walls, a damp gray tile floor, a high frosted window, and weak yellow ceiling light."
+     }
+    ],
+    "exit_needs": [
+     "front_door_key"
+    ],
+    "final": null,
+    "ending": "출입문을 열자 복자 이모가 수건을 들고 서 있었다. 사물함에는 돈보다 먼저, 엄마가 남긴 내 사진이 있었다. “달이라니… 나, 꽤 귀여웠네.”"
+   }
+  }
+ ]
+}

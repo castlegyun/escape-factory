@@ -1,0 +1,1564 @@
+{
+ "prompt": "폐교에 갇혔다. 방송실, 과학실, 교장실을 거쳐 새벽 전에 나가야 한다",
+ "level": "hard",
+ "maker": "gpt-5.6-terra",
+ "player": "gpt-5.6-luna",
+ "plan": {
+  "pitches": [
+   "폐교에 누가 장난으로 가뒀다고 믿지만, 세 방의 물건은 주인공이 오래전 친구에게 건네지 못한 사과를 가리킨다. 친구를 잃은 줄만 알았던 기억이 사실은 자기 겁 때문에 멈췄다는 걸 알고, 늦었지만 편지를 읽게 되어 뭉클하다.",
+   "귀신이 밤마다 학교 방송을 켠다고 믿지만, 방송은 죽은 과학 교사의 실험을 따라 하는 자동 장치다. 장치가 남긴 마지막 수업은 주인공이 어린 시절 숨긴 위험한 일을 드러내고, 학교가 자신을 내보내지 않는 이유가 오싹해진다.",
+   "교장이 보물 지도를 남겨 학생들을 시험한다고 믿지만, 교장실까지의 모든 장치는 급식실 요리사 아저씨가 숨긴 전교생 레시피 책을 찾는 소동이다. 거창한 단서 끝에 튀어나오는 비밀 메뉴 때문에 허탈하게 웃게 된다."
+  ],
+  "chosen": "첫 번째 이야기. 오래된 학교의 물건들이 주인공을 혼내는 대신, 미뤄 둔 사과를 할 기회로 바뀌는 순간을 꼭 보여 주고 싶다.",
+  "title": "새벽 전, 세 개의 교실",
+  "story": "폐교 방송실에서 눈을 떴는데 문이 잠겨 있다. 복도 끝 창문도 쇠창살이라 못 나간다. 새벽 전에 방송실, 과학실, 교장실을 돌며 출구 열쇠를 찾아야 한다. “졸업생한테 이런 숙제는 너무하잖아.”",
+  "goal": "세 방의 물건을 모아 출구 문을 열고, 마지막 쪽지의 질문에 답해야 한다.",
+  "items": [
+   {
+    "id": "lab_token",
+    "name": "과학실 출입패"
+   },
+   {
+    "id": "principal_key",
+    "name": "교장실 열쇠"
+   },
+   {
+    "id": "exit_key",
+    "name": "정문 열쇠"
+   }
+  ],
+  "rooms": [
+   {
+    "id": "broadcast_room",
+    "name": "방송실",
+    "brief": "① 먼지 쌓인 방송실은 누군가 졸업식 방송을 틀다 만 곳처럼 보인다. 이 방의 주인인 방송부 준이는 늘 카세트테이프를 연필로 감고 다녔고, 친구 은지에게 마지막 노래를 들려주고 싶어 했다.\n② 멈춘 벽시계의 face와 카세트마다 적힌 재생 시간, 방송 원고의 순서를 견주어 number 자물쇠를 푼다. 원고에는 내가 은지의 전학 날 사과편지를 방송 원고 뒤에 숨겼다는 사실이 드러난다.\n③ 열고 나면 과학실 출입패와, 준이가 은지 몫까지 노래를 연습한 사진이 나온다. 겁나서 말 못 한 내가 준이에게 부탁했던 장면이라 물건이 다시 보인다.",
+    "needs": [],
+    "gives": "lab_token",
+    "locks": 1,
+    "reveals": "“은지 전학 날, 나는 사과편지를 방송 원고 뒤에 숨겼다.”",
+    "scene": "Faded soundproof walls, a cracked tile floor, a high narrow window, and pale emergency light fill the room."
+   },
+   {
+    "id": "science_room",
+    "name": "과학실",
+    "brief": "① 차가운 과학실은 누군가 급히 실험을 끝내고 도망친 곳처럼 보인다. 이 방의 주인인 과학 선생 미정 선생님은 색깔 양말을 짝짝이로 신었고, 금 간 현미경을 아꼈다.\n② 시험관 받침의 색 무늬 face와 창가 화분의 꽃잎 색, 실험 수첩에 그린 양말 무늬를 견주어 marks 자물쇠를 푼다. 은지가 내가 깨뜨린 현미경을 자기 탓이라며 교장실로 혼자 갔다는 사실을 알아낸다.\n③ 열고 나면 교장실 열쇠와 현미경 렌즈 닦는 천이 나온다. 미정 선생님이 은지를 혼내지 않고 내 이름을 물었던 날의 물건이라 다시 보인다.",
+    "needs": [],
+    "gives": "principal_key",
+    "locks": 1,
+    "reveals": "“은지는 내가 깬 현미경을 자기 탓이라며 교장실로 혼자 갔다.”",
+    "scene": "White tiled walls, a scuffed linoleum floor, frosted windows, and a flickering ceiling light fill the room."
+   },
+   {
+    "id": "principal_office",
+    "name": "교장실",
+    "brief": "① 교장실은 무서운 교장이 학생 물건을 빼앗아 둔 곳처럼 보인다. 이 방의 주인인 관리인 복희 할머니는 빗자루에 리본을 묶고 다니며, 은지의 빨간 목도리를 오래 간직했다.\n② 책상 달력의 동그라미 face, 벽 사진 속 졸업식 순서, 목도리에 묶인 쪽지의 사건 순서를 견주어 order 자물쇠를 푼다. 복희 할머니가 내 편지가 아직 방송 원고 뒤에 있음을 알고도 나를 기다렸다는 사실이 드러난다.\n③ 열고 나면 정문 열쇠와 접힌 사과편지가 나온다. 복희 할머니가 목도리와 함께 편지를 지킨 까닭이 보여, 무서운 교장실이 기다려 준 방으로 다시 보인다.",
+    "needs": [
+     "lab_token",
+     "principal_key"
+    ],
+    "gives": "exit_key",
+    "locks": 1,
+    "reveals": "“복희 할머니는 내 편지가 원고 뒤에 있는 걸 알고도 기다렸다.”",
+    "scene": "Dark wood-paneled walls, a worn carpet floor, rain-streaked tall windows, and a green desk-lamp glow fill the room."
+   }
+  ],
+  "exit_needs": [
+   "lab_token",
+   "principal_key",
+   "exit_key"
+  ],
+  "final": {
+   "question": "“복희 할머니는 왜 나를 가뒀을까?”",
+   "options": [
+    "은지에게 사과할 용기를 주려고",
+    "현미경 값을 물어내게 하려고",
+    "준이의 방송을 끝까지 듣게 하려고",
+    "교장실 물건을 지키게 하려고"
+   ],
+   "why": "방송실에서 나는 사과편지를 숨겼다. 과학실에서 은지는 내 잘못을 대신 안고 교장실에 갔다. 교장실에서 복희 할머니가 그 편지를 기다렸다는 사실을 알면, 벌이나 물건이 아니라 사과를 하게 하려는 뜻만 남는다.",
+   "answer": "은지에게 사과할 용기를 주려고",
+   "wrong_ending": "“그건 아닌 것 같아.” 정문 열쇠가 손에서 차갑게 식는다."
+  },
+  "ending": "정문을 열자 복희 할머니가 보온병을 들고 서 있다. 나는 떨리는 손으로 은지에게 편지를 보낸다. “답장 안 와도 괜찮아요. 이번엔 제가 먼저 말할게요.”"
+ },
+ "picks": [
+  {
+   "answer": "은지에게 사과할 용기를 주려고",
+   "picks": [
+    {
+     "reason": "복희 할머니는 숨겨진 사과편지를 알고도 기다렸으므로, 준이가 편지를 찾아 은지에게 사과할 용기를 내게 하려 한 것이다.",
+     "choice": "은지에게 사과할 용기를 주려고"
+    },
+    {
+     "reason": "편지를 원고 뒤에 숨긴 것은 은지에게 사과하려 했다는 뜻이고, 복희 할머니는 그 사과를 직접 전할 때까지 기다린 것으로 보인다.",
+     "choice": "은지에게 사과할 용기를 주려고"
+    },
+    {
+     "reason": "수첩의 내용상 복희 할머니는 사과편지가 있다는 것을 알고도 기다렸으므로, 준이가 은지에게 직접 사과할 용기를 내도록 가둔 것이다.",
+     "choice": "은지에게 사과할 용기를 주려고"
+    }
+   ]
+  }
+ ],
+ "todo": [],
+ "drafts": [
+  {
+   "room": "broadcast_room",
+   "turn": 1,
+   "order": "[세계관] 폐교 방송실에서 눈을 떴는데 문이 잠겨 있다. 복도 끝 창문도 쇠창살이라 못 나간다. 새벽 전에 방송실, 과학실, 교장실을 돌며 출구 열쇠를 찾아야 한다. “졸업생한테 이런 숙제는 너무하잖아.”\n[맡은 방] 방송실\n[제작 지시] ① 먼지 쌓인 방송실은 누군가 졸업식 방송을 틀다 만 곳처럼 보인다. 이 방의 주인인 방송부 준이는 늘 카세트테이프를 연필로 감고 다녔고, 친구 은지에게 마지막 노래를 들려주고 싶어 했다.\n② 멈춘 벽시계의 face와 카세트마다 적힌 재생 시간, 방송 원고의 순서를 견주어 number 자물쇠를 푼다. 원고에는 내가 은지의 전학 날 사과편지를 방송 원고 뒤에 숨겼다는 사실이 드러난다.\n③ 열고 나면 과학실 출입패와, 준이가 은지 몫까지 노래를 연습한 사진이 나온다. 겁나서 말 못 한 내가 준이에게 부탁했던 장면이라 물건이 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 없음\n[이 방이 줘야 하는 물건] 과학실 출입패 (item=lab_token)\n[방을 풀면 수첩에 적히는 조각] “은지 전학 날, 나는 사과편지를 방송 원고 뒤에 숨겼다.”\n[다른 워커가 맡은 방] 과학실: ① 차가운 과학실은 누군가 급히 실험을 끝내고 도망친 곳처럼 보인다. 이 방의 주인인 과학 선생 미정 선생님은 색깔 양말을 짝짝이로 신었고, 금; 교장실: ① 교장실은 무서운 교장이 학생 물건을 빼앗아 둔 곳처럼 보인다. 이 방의 주인인 관리인 복희 할머니는 빗자루에 리본을 묶고 다니며, 은지의 빨",
+   "fix": "",
+   "content": {
+    "intro": "먼지 쌓인 방송실인데, 졸업식 방송을 틀다 만 것 같다. 문은 꿈쩍도 안 한다. “졸업생한테 이런 숙제는 너무하잖아.”",
+    "things": [
+     {
+      "id": "clock",
+      "name": "멈춘 벽시계",
+      "art": "a round yellowed plastic wall clock with thick dust, cracked clear cover, and a faded school emblem",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "03:07"
+       ]
+      },
+      "look": "“새벽도 아닌데 3시 7분에서 멈췄다. 배터리도 졸업했나?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "speaker",
+      "name": "천장 스피커",
+      "art": "a square cream ceiling speaker with rusty grille holes, loose black wire, and a small cobweb",
+      "spot": "wall",
+      "face": null,
+      "look": "“졸업식 날엔 여기서 교가가 나왔지. 음치인 나를 덮어 준 고마운 스피커다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "script",
+      "name": "졸업식 방송 원고",
+      "art": "a stack of wrinkled white paper on a wooden desk with blue binder clip, coffee ring, and folded corner",
+      "spot": "floor",
+      "face": null,
+      "look": "“원고엔 3시 정각부터 ‘잘 가요’, ‘졸업 사진’, ‘다시 만나’ 순서다. 뒤엔 ‘은지 전학 날 네가 사과편지를 이 원고 뒤에 숨겼지’가 적혔다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cassettes",
+      "name": "카세트테이프 꽂이",
+      "art": "a black plastic cassette rack holding three colorful cassette cases with clear windows, worn corners, and dusty tape reels",
+      "spot": "floor",
+      "face": null,
+      "look": "“준이 카세트다. ‘잘 가요’는 3분 15초, ‘졸업 사진’은 2분 35초, ‘다시 만나’는 4분 10초다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "pencilcup",
+      "name": "연필 꽂이",
+      "art": "a chipped blue metal pencil cup holding yellow pencils, a bent paper clip, and a small eraser nub",
+      "spot": "floor",
+      "face": null,
+      "look": "“테이프가 늘어지면 준이는 늘 연필로 감았다. 연필이 이렇게 중요한 장비일 줄이야.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cabinet",
+      "name": "방송 장비함",
+      "art": "a dented gray metal equipment cabinet with vent slits, round combination dial, and peeling black paint",
+      "spot": "floor",
+      "face": null,
+      "look": "“장비함이 잠겼다. 안에 뭔가가 종이처럼 바스락거린다.”",
+      "lock": {
+       "kind": "number",
+       "question": "“멈춘 시각에 나오던 노래의 재생 시간 네 자리를 넣어.”",
+       "options": [],
+       "clues": [
+        "clock",
+        "script",
+        "cassettes"
+       ],
+       "how": "벽시계는 3시 7분이다. 원고에서 방송은 3시 정각에 시작하며 카세트 순서가 ‘잘 가요’, ‘졸업 사진’, ‘다시 만나’임을 본다. 첫 노래 3분 15초와 둘째 노래 2분 35초를 합치면 5분 50초이므로, 3시 7분에는 셋째 노래가 나온다. 셋째 카세트의 4분 10초에서 콜론을 빼 0410을 넣는다.",
+       "answer": [
+        "0410"
+       ],
+       "hints": [
+        "멈춘 벽시계와 졸업식 방송 원고를 다시 보자.",
+        "방송 시작 시각부터 첫 두 카세트가 끝나는 때까지를 견줘 보자.",
+        "그때 재생 중인 카세트를 찾고, 적힌 시간을 네 자리로 넣자."
+       ],
+       "wrong": "“아니네. 준이가 테이프를 너무 많이 감아 둔 건가?”"
+      },
+      "inside": "“열렸다! 과학실 출입패와 사진이다. 은지 전학 날, 나는 사과편지를 방송 원고 뒤에 숨겼다.”",
+      "hidden_in": null,
+      "item": "lab_token"
+     },
+     {
+      "id": "practice_photo",
+      "name": "노래 연습 사진",
+      "art": "a faded glossy photograph with curled edges showing a boy at a microphone, an empty chair, and a girl-shaped school uniform on a hanger",
+      "spot": "floor",
+      "face": null,
+      "look": "“사진 속 준이는 마이크 앞에서 혼자 두 사람 몫을 연습한다. 뒷면엔 ‘겁나서 못 하겠다는 네 부탁으로 은지 몫까지 불렀다’고 적혔다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "cabinet",
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    [
+     "졸업식 방송 원고의 look 가 97자다. 85자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다"
+    ],
+    [
+     "졸업식 방송 원고의 look 가 91자다. 85자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다"
+    ],
+    []
+   ]
+  },
+  {
+   "room": "science_room",
+   "turn": 1,
+   "order": "[세계관] 폐교 방송실에서 눈을 떴는데 문이 잠겨 있다. 복도 끝 창문도 쇠창살이라 못 나간다. 새벽 전에 방송실, 과학실, 교장실을 돌며 출구 열쇠를 찾아야 한다. “졸업생한테 이런 숙제는 너무하잖아.”\n[맡은 방] 과학실\n[제작 지시] ① 차가운 과학실은 누군가 급히 실험을 끝내고 도망친 곳처럼 보인다. 이 방의 주인인 과학 선생 미정 선생님은 색깔 양말을 짝짝이로 신었고, 금 간 현미경을 아꼈다.\n② 시험관 받침의 색 무늬 face와 창가 화분의 꽃잎 색, 실험 수첩에 그린 양말 무늬를 견주어 marks 자물쇠를 푼다. 은지가 내가 깨뜨린 현미경을 자기 탓이라며 교장실로 혼자 갔다는 사실을 알아낸다.\n③ 열고 나면 교장실 열쇠와 현미경 렌즈 닦는 천이 나온다. 미정 선생님이 은지를 혼내지 않고 내 이름을 물었던 날의 물건이라 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 없음\n[이 방이 줘야 하는 물건] 교장실 열쇠 (item=principal_key)\n[방을 풀면 수첩에 적히는 조각] “은지는 내가 깬 현미경을 자기 탓이라며 교장실로 혼자 갔다.”\n[다른 워커가 맡은 방] 방송실: ① 먼지 쌓인 방송실은 누군가 졸업식 방송을 틀다 만 곳처럼 보인다. 이 방의 주인인 방송부 준이는 늘 카세트테이프를 연필로 감고 다녔고, 친구; 교장실: ① 교장실은 무서운 교장이 학생 물건을 빼앗아 둔 곳처럼 보인다. 이 방의 주인인 관리인 복희 할머니는 빗자루에 리본을 묶고 다니며, 은지의 빨",
+   "fix": "",
+   "content": {
+    "intro": "과학실 공기가 냉장고 안 같다. 누가 실험을 급히 끝내고 달아난 모양이다. “여기도 숙제라니, 졸업생을 너무 부려.”",
+    "things": [
+     {
+      "id": "blackboard",
+      "name": "칠판",
+      "art": "a dusty green chalkboard, smeared chalk clouds, a wooden tray, one worn eraser",
+      "spot": "wall",
+      "face": null,
+      "look": "칠판 지우개가 가루를 뿜는다. 이걸 털면 내가 먼저 기침으로 항복하겠다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "safety_poster",
+      "name": "안전 포스터",
+      "art": "a curled paper safety poster, bold hazard icons, taped corners, faded laboratory drawings",
+      "spot": "wall",
+      "face": null,
+      "look": "안전 포스터다. ‘뛰지 마세요’라는데, 지금은 마음이 먼저 뛰고 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "microscope",
+      "name": "금 간 현미경",
+      "art": "an old brass microscope, a hairline crack across one lens, heavy black base, bent focusing wheel",
+      "spot": "floor",
+      "face": null,
+      "look": "미정 쌤이 아끼던 현미경이다. 렌즈 금을 보니 내 속도 같이 쩍 갈라진다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "tube_rack",
+      "name": "시험관 받침",
+      "art": "a wooden test-tube rack, three empty round slots, cloudy glass tubes, damp laboratory tray",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 물방울",
+        "빨강 물방울",
+        "파랑 물방울"
+       ]
+      },
+      "look": "세 칸의 색 표시가 왼쪽부터 이어진다. 그날 시험관을 내려놓은 자리다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "flowerpot",
+      "name": "창가 화분",
+      "art": "a terracotta flowerpot, three leafy stems, three round flower heads, cracked saucer",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 해",
+        "노랑 해",
+        "파랑 해"
+       ]
+      },
+      "look": "빨강 꽃은 내가, 노랑 꽃은 은지가, 파랑 꽃은 미정 쌤이 심었다. 화분까지 출석부였네.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lab_notebook",
+      "name": "실험 수첩",
+      "art": "an open stained laboratory notebook, penciled sock sketches, curled paper corners, a clipped pencil",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "하양 눈",
+        "빨강 별",
+        "파랑 잎",
+        "노랑 달"
+       ]
+      },
+      "look": "내 양말은 빨강 별, 은지는 노랑 달이다. 미정 쌤은 왼발 파랑 잎, 오른발 하양 눈을 신었다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "steel_cabinet",
+      "name": "철제 보관함",
+      "art": "a dented gray steel cabinet, narrow drawers, a round combination dial, peeling label holder",
+      "spot": "floor",
+      "face": null,
+      "look": "보관함이 꼭 다문 입처럼 잠겨 있다. 안에 뭔가 묵직하게 들어 있다.",
+      "lock": {
+       "kind": "marks",
+       "question": "“시험관을 놓은 사람들의 양말 무늬는?”",
+       "options": [
+        "노랑 달",
+        "빨강 달",
+        "빨강 별",
+        "파랑 별",
+        "파랑 잎",
+        "하양 눈"
+       ],
+       "clues": [
+        "tube_rack",
+        "flowerpot",
+        "lab_notebook"
+       ],
+       "how": "시험관 받침의 색을 왼쪽부터 본다. 화분에서 그 색 꽃을 심은 사람을 찾는다. 수첩에서 그 사람들의 양말 무늬를 찾고, 미정 쌤의 것은 왼발과 오른발 순으로 놓는다: 노랑 달, 빨강 별, 파랑 잎, 하양 눈.",
+       "answer": [
+        "노랑 달",
+        "빨강 별",
+        "파랑 잎",
+        "하양 눈"
+       ],
+       "hints": [
+        "시험관 받침의 세 색 표시를 왼쪽부터 다시 본다.",
+        "화분에서 각 꽃 색을 심은 사람이 누구인지 찾는다.",
+        "수첩에서 그 사람들의 양말 무늬를 찾는다. 미정 쌤 것은 왼발부터다."
+       ],
+       "wrong": "다이얼이 덜컥거린다. “양말도 주인을 잘못 찾으면 삐치나 봐.”"
+      },
+      "inside": "열쇠와 렌즈 천이다. 쌤은 은지를 안 혼내고 내 이름을 물었다. 은지는 내가 깬 현미경 탓이라며 교장실로 혼자 갔다.",
+      "hidden_in": null,
+      "item": "principal_key"
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    [
+     "철제 보관함: 정답 무늬가 순서까지 그대로 그려져 있다. 순서나 무늬를 추리하게 나눠라",
+     "철제 보관함의 inside 가 72자다. 70자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다"
+    ],
+    []
+   ]
+  },
+  {
+   "room": "principal_office",
+   "turn": 1,
+   "order": "[세계관] 폐교 방송실에서 눈을 떴는데 문이 잠겨 있다. 복도 끝 창문도 쇠창살이라 못 나간다. 새벽 전에 방송실, 과학실, 교장실을 돌며 출구 열쇠를 찾아야 한다. “졸업생한테 이런 숙제는 너무하잖아.”\n[맡은 방] 교장실\n[제작 지시] ① 교장실은 무서운 교장이 학생 물건을 빼앗아 둔 곳처럼 보인다. 이 방의 주인인 관리인 복희 할머니는 빗자루에 리본을 묶고 다니며, 은지의 빨간 목도리를 오래 간직했다.\n② 책상 달력의 동그라미 face, 벽 사진 속 졸업식 순서, 목도리에 묶인 쪽지의 사건 순서를 견주어 order 자물쇠를 푼다. 복희 할머니가 내 편지가 아직 방송 원고 뒤에 있음을 알고도 나를 기다렸다는 사실이 드러난다.\n③ 열고 나면 정문 열쇠와 접힌 사과편지가 나온다. 복희 할머니가 목도리와 함께 편지를 지킨 까닭이 보여, 무서운 교장실이 기다려 준 방으로 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 과학실 출입패, 교장실 열쇠\n[이 방이 줘야 하는 물건] 정문 열쇠 (item=exit_key)\n[방을 풀면 수첩에 적히는 조각] “복희 할머니는 내 편지가 원고 뒤에 있는 걸 알고도 기다렸다.”\n[다른 워커가 맡은 방] 방송실: ① 먼지 쌓인 방송실은 누군가 졸업식 방송을 틀다 만 곳처럼 보인다. 이 방의 주인인 방송부 준이는 늘 카세트테이프를 연필로 감고 다녔고, 친구; 과학실: ① 차가운 과학실은 누군가 급히 실험을 끝내고 도망친 곳처럼 보인다. 이 방의 주인인 과학 선생 미정 선생님은 색깔 양말을 짝짝이로 신었고, 금",
+   "fix": "",
+   "content": {
+    "intro": "교장실 열쇠로 들어오니 빼앗긴 물건이 가득하다. “졸업생한테 이런 숙제는 너무하잖아.”",
+    "things": [
+     {
+      "id": "grad_photo",
+      "name": "졸업식 사진판",
+      "art": "a dusty wooden wall board holding two rows of small graduation photographs, one row shows winter coats and scarves, the other row shows short sleeves; flower bouquet, diploma tube, group pose",
+      "spot": "wall",
+      "face": null,
+      "look": "“사진 밑에 날짜가 붙어 있다. 2월 14일 사진은 교장 인사, 졸업장, 단체사진 순서다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "confiscation_cabinet",
+      "name": "압수 물건장",
+      "art": "a tall dark metal cabinet with wire mesh doors, visible lunch box, toy robot, slingshot, and worn pencil case; a chunky combination dial",
+      "spot": "wall",
+      "face": null,
+      "look": "“이건 학생 물건을 몽땅 빼앗아 둔 장이다. 내 연필도 있으면 교장 선생님께 진짜 서운할 텐데.”",
+      "lock": {
+       "kind": "order",
+       "question": "“2월 14일의 일을 순서대로 놓아야 해.”",
+       "options": [
+        "목도리를 벗어 의자에 둠",
+        "교장 선생님 인사",
+        "단체사진을 찍음",
+        "졸업장을 받음"
+       ],
+       "clues": [
+        "desk_calendar",
+        "grad_photo",
+        "red_scarf"
+       ],
+       "how": "책상 달력에서 동그라미 친 날이 2월 14일임을 본다. 졸업식 사진판에서 그 날짜 사진의 앞 세 순서가 교장 선생님 인사, 졸업장, 단체사진임을 확인한다. 빨간 목도리 쪽지에서 단체사진 뒤에 목도리를 의자에 두었다는 일을 확인해, 네 보기를 그 순서로 놓는다.",
+       "answer": [
+        "교장 선생님 인사",
+        "졸업장을 받음",
+        "단체사진을 찍음",
+        "목도리를 벗어 의자에 둠"
+       ],
+       "hints": [
+        "책상 달력에서 동그라미 친 날짜를 먼저 봐야겠다.",
+        "그 날짜가 붙은 졸업식 사진과 목도리 쪽지를 견줘 보자.",
+        "사진 속 행사가 먼저고, 쪽지에 적힌 일은 그 뒤다."
+       ],
+       "wrong": "“철컥도 안 하네. 그날 나는 이 순서로 움직이지 않았나 보다.”"
+      },
+      "inside": "“열렸다! 정문 열쇠와 접힌 편지가 있다. 복희 할머니가 이걸 숨긴 거였구나.”",
+      "hidden_in": null,
+      "item": "exit_key"
+     },
+     {
+      "id": "desk_calendar",
+      "name": "책상 달력",
+      "art": "a yellowed desk calendar on a heavy oak desk, curled paper pages, brass corner clips, spilled ink bottle beside it",
+      "spot": "floor",
+      "face": {
+       "kind": "calendar",
+       "value": [
+        "2",
+        "14"
+       ]
+      },
+      "look": "“교장 선생님 책상 달력이다. 동그라미가 진하게 눌려 있어서 괜히 나까지 긴장된다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "red_scarf",
+      "name": "빨간 목도리",
+      "art": "a long red knitted scarf folded on a wooden chair, loose wool fringe, small cream note tied with a faded blue ribbon",
+      "spot": "floor",
+      "face": null,
+      "look": "“내 빨간 목도리다. 리본 쪽지에는 ‘2월 14일, 단체사진 뒤 목도리를 의자에 두고 갔다’고 적혀 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "ribbon_broom",
+      "name": "리본 빗자루",
+      "art": "an old straw broom leaning against a cabinet, bright green ribbon tied around the handle, tiny bell, frayed straw ends",
+      "spot": "floor",
+      "face": null,
+      "look": "“복희 할머니 빗자루다. 빗자루에 리본까지 묶다니, 청소도 졸업식처럼 하셨나 보다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "principal_chair",
+      "name": "가죽 교장 의자",
+      "art": "a huge cracked brown leather office chair with high back, one missing caster, crooked cushion, brass armrest caps",
+      "spot": "floor",
+      "face": null,
+      "look": "“교장 선생님 의자는 여전히 크다. 앉으면 자세가 자동으로 반성문 자세가 될 것 같다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "apology_letter",
+      "name": "접힌 사과편지",
+      "art": "a folded cream letter with softened creases, red scarf yarn caught in the fold, small flower sticker seal",
+      "spot": "floor",
+      "face": null,
+      "look": "“복희 할머니 글씨다. ‘은지야, 네 편지는 방송 원고 뒤에 있더라. 네가 직접 꺼낼 때까지 기다릴게. 목도리는 내가 맡는다.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "confiscation_cabinet",
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    [
+     "방의 intro 가 82자다. 75자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다"
+    ],
+    []
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "room": "broadcast_room",
+   "turn": 1,
+   "solved": 2,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 8,
+     "wrong": [
+      {
+       "thing": "cabinet",
+       "value": "0315"
+      }
+     ],
+     "log": [
+      {
+       "do": "살펴봄: clock",
+       "got": "“새벽도 아닌데 3시 7분에서 멈췄다. 배터리도 졸업했나?”\n[그림] 시곗바늘이 03:07 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: script",
+       "got": "“원고엔 3시 정각부터 ‘잘 가요’, ‘졸업 사진’, ‘다시 만나’ 순서다. 뒤엔 ‘은지 전학 날 네가 사과편지를 이 원고 뒤에 숨겼지’가 적혔다.”"
+      },
+      {
+       "do": "살펴봄: speaker",
+       "got": "“졸업식 날엔 여기서 교가가 나왔지. 음치인 나를 덮어 준 고마운 스피커다.”"
+      },
+      {
+       "do": "살펴봄: cassettes",
+       "got": "“준이 카세트다. ‘잘 가요’는 3분 15초, ‘졸업 사진’은 2분 35초, ‘다시 만나’는 4분 10초다.”"
+      },
+      {
+       "do": "살펴봄: cabinet",
+       "got": "“장비함이 잠겼다. 안에 뭔가가 종이처럼 바스락거린다.”\n[잠김] “멈춘 시각에 나오던 노래의 재생 시간 네 자리를 넣어.”\n(숫자 4개)"
+      },
+      {
+       "do": "살펴봄: pencilcup",
+       "got": "“테이프가 늘어지면 준이는 늘 연필로 감았다. 연필이 이렇게 중요한 장비일 줄이야.”"
+      },
+      {
+       "do": "답을 넣음: cabinet ← 0315",
+       "got": "맞지 않습니다. “아니네. 준이가 테이프를 너무 많이 감아 둔 건가?”"
+      },
+      {
+       "do": "답을 넣음: cabinet ← 0410",
+       "got": "열렸습니다!\n“열렸다! 과학실 출입패와 사진이다. 은지 전학 날, 나는 사과편지를 방송 원고 뒤에 숨겼다.”\n[얻음] 과학실 출입패"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": false,
+     "locks": 1,
+     "opened": 0,
+     "acts": 7,
+     "wrong": [
+      {
+       "thing": "cabinet",
+       "value": "0315"
+      }
+     ],
+     "log": [
+      {
+       "do": "살펴봄: clock",
+       "got": "“새벽도 아닌데 3시 7분에서 멈췄다. 배터리도 졸업했나?”\n[그림] 시곗바늘이 03:07 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: speaker",
+       "got": "“졸업식 날엔 여기서 교가가 나왔지. 음치인 나를 덮어 준 고마운 스피커다.”"
+      },
+      {
+       "do": "살펴봄: script",
+       "got": "“원고엔 3시 정각부터 ‘잘 가요’, ‘졸업 사진’, ‘다시 만나’ 순서다. 뒤엔 ‘은지 전학 날 네가 사과편지를 이 원고 뒤에 숨겼지’가 적혔다.”"
+      },
+      {
+       "do": "살펴봄: cassettes",
+       "got": "“준이 카세트다. ‘잘 가요’는 3분 15초, ‘졸업 사진’은 2분 35초, ‘다시 만나’는 4분 10초다.”"
+      },
+      {
+       "do": "살펴봄: pencilcup",
+       "got": "“테이프가 늘어지면 준이는 늘 연필로 감았다. 연필이 이렇게 중요한 장비일 줄이야.”"
+      },
+      {
+       "do": "살펴봄: cabinet",
+       "got": "“장비함이 잠겼다. 안에 뭔가가 종이처럼 바스락거린다.”\n[잠김] “멈춘 시각에 나오던 노래의 재생 시간 네 자리를 넣어.”\n(숫자 4개)"
+      },
+      {
+       "do": "답을 넣음: cabinet ← 0315",
+       "got": "맞지 않습니다. “아니네. 준이가 테이프를 너무 많이 감아 둔 건가?”"
+      }
+     ],
+     "said": "방송 장비함 자물쇠에서 답이 헷갈렸다. 3시 7분에는 ‘잘 가요’가 재생 중으로 보이지만, 재생 시간 3분 15초를 `0315`로 입력해도 맞지 않아 더 진행할 수 없다."
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 8,
+     "wrong": [
+      {
+       "thing": "cabinet",
+       "value": "0315"
+      }
+     ],
+     "log": [
+      {
+       "do": "살펴봄: clock",
+       "got": "“새벽도 아닌데 3시 7분에서 멈췄다. 배터리도 졸업했나?”\n[그림] 시곗바늘이 03:07 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: speaker",
+       "got": "“졸업식 날엔 여기서 교가가 나왔지. 음치인 나를 덮어 준 고마운 스피커다.”"
+      },
+      {
+       "do": "살펴봄: script",
+       "got": "“원고엔 3시 정각부터 ‘잘 가요’, ‘졸업 사진’, ‘다시 만나’ 순서다. 뒤엔 ‘은지 전학 날 네가 사과편지를 이 원고 뒤에 숨겼지’가 적혔다.”"
+      },
+      {
+       "do": "살펴봄: cassettes",
+       "got": "“준이 카세트다. ‘잘 가요’는 3분 15초, ‘졸업 사진’은 2분 35초, ‘다시 만나’는 4분 10초다.”"
+      },
+      {
+       "do": "살펴봄: pencilcup",
+       "got": "“테이프가 늘어지면 준이는 늘 연필로 감았다. 연필이 이렇게 중요한 장비일 줄이야.”"
+      },
+      {
+       "do": "살펴봄: cabinet",
+       "got": "“장비함이 잠겼다. 안에 뭔가가 종이처럼 바스락거린다.”\n[잠김] “멈춘 시각에 나오던 노래의 재생 시간 네 자리를 넣어.”\n(숫자 4개)"
+      },
+      {
+       "do": "답을 넣음: cabinet ← 0315",
+       "got": "맞지 않습니다. “아니네. 준이가 테이프를 너무 많이 감아 둔 건가?”"
+      },
+      {
+       "do": "답을 넣음: cabinet ← 0410",
+       "got": "열렸습니다!\n“열렸다! 과학실 출입패와 사진이다. 은지 전학 날, 나는 사과편지를 방송 원고 뒤에 숨겼다.”\n[얻음] 과학실 출입패"
+      }
+     ],
+     "said": ""
+    }
+   ]
+  },
+  {
+   "room": "science_room",
+   "turn": 1,
+   "solved": 3,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 8,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: blackboard",
+       "got": "칠판 지우개가 가루를 뿜는다. 이걸 털면 내가 먼저 기침으로 항복하겠다."
+      },
+      {
+       "do": "살펴봄: microscope",
+       "got": "미정 쌤이 아끼던 현미경이다. 렌즈 금을 보니 내 속도 같이 쩍 갈라진다."
+      },
+      {
+       "do": "살펴봄: safety_poster",
+       "got": "안전 포스터다. ‘뛰지 마세요’라는데, 지금은 마음이 먼저 뛰고 있다."
+      },
+      {
+       "do": "살펴봄: tube_rack",
+       "got": "세 칸의 색 표시가 왼쪽부터 이어진다. 그날 시험관을 내려놓은 자리다.\n[그림] 무늬가 왼쪽부터 노랑 물방울, 빨강 물방울, 파랑 물방울"
+      },
+      {
+       "do": "살펴봄: lab_notebook",
+       "got": "내 양말은 빨강 별, 은지는 노랑 달이다. 미정 쌤은 왼발 파랑 잎, 오른발 하양 눈을 신었다.\n[그림] 무늬가 왼쪽부터 하양 눈, 빨강 별, 파랑 잎, 노랑 달"
+      },
+      {
+       "do": "살펴봄: steel_cabinet",
+       "got": "보관함이 꼭 다문 입처럼 잠겨 있다. 안에 뭔가 묵직하게 들어 있다.\n[잠김] “시험관을 놓은 사람들의 양말 무늬는?”\n보기: 노랑 달 / 빨강 달 / 빨강 별 / 파랑 별 / 파랑 잎 / 하양 눈\n(다이얼 4개)"
+      },
+      {
+       "do": "살펴봄: flowerpot",
+       "got": "빨강 꽃은 내가, 노랑 꽃은 은지가, 파랑 꽃은 미정 쌤이 심었다. 화분까지 출석부였네.\n[그림] 무늬가 왼쪽부터 빨강 해, 노랑 해, 파랑 해"
+      },
+      {
+       "do": "답을 넣음: steel_cabinet ← 노랑 달, 빨강 별, 파랑 잎, 하양 눈",
+       "got": "열렸습니다!\n열쇠와 렌즈 천이다. 쌤은 은지를 안 혼내고 내 이름을 물었다. 은지는 내가 깬 현미경 탓이라며 교장실로 혼자 갔다.\n[얻음] 교장실 열쇠"
+      }
+     ],
+     "said": "[클리어]"
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 8,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: blackboard",
+       "got": "칠판 지우개가 가루를 뿜는다. 이걸 털면 내가 먼저 기침으로 항복하겠다."
+      },
+      {
+       "do": "살펴봄: microscope",
+       "got": "미정 쌤이 아끼던 현미경이다. 렌즈 금을 보니 내 속도 같이 쩍 갈라진다."
+      },
+      {
+       "do": "살펴봄: safety_poster",
+       "got": "안전 포스터다. ‘뛰지 마세요’라는데, 지금은 마음이 먼저 뛰고 있다."
+      },
+      {
+       "do": "살펴봄: tube_rack",
+       "got": "세 칸의 색 표시가 왼쪽부터 이어진다. 그날 시험관을 내려놓은 자리다.\n[그림] 무늬가 왼쪽부터 노랑 물방울, 빨강 물방울, 파랑 물방울"
+      },
+      {
+       "do": "살펴봄: flowerpot",
+       "got": "빨강 꽃은 내가, 노랑 꽃은 은지가, 파랑 꽃은 미정 쌤이 심었다. 화분까지 출석부였네.\n[그림] 무늬가 왼쪽부터 빨강 해, 노랑 해, 파랑 해"
+      },
+      {
+       "do": "살펴봄: steel_cabinet",
+       "got": "보관함이 꼭 다문 입처럼 잠겨 있다. 안에 뭔가 묵직하게 들어 있다.\n[잠김] “시험관을 놓은 사람들의 양말 무늬는?”\n보기: 노랑 달 / 빨강 달 / 빨강 별 / 파랑 별 / 파랑 잎 / 하양 눈\n(다이얼 4개)"
+      },
+      {
+       "do": "살펴봄: lab_notebook",
+       "got": "내 양말은 빨강 별, 은지는 노랑 달이다. 미정 쌤은 왼발 파랑 잎, 오른발 하양 눈을 신었다.\n[그림] 무늬가 왼쪽부터 하양 눈, 빨강 별, 파랑 잎, 노랑 달"
+      },
+      {
+       "do": "답을 넣음: steel_cabinet ← 노랑 달, 빨강 별, 파랑 잎, 하양 눈",
+       "got": "열렸습니다!\n열쇠와 렌즈 천이다. 쌤은 은지를 안 혼내고 내 이름을 물었다. 은지는 내가 깬 현미경 탓이라며 교장실로 혼자 갔다.\n[얻음] 교장실 열쇠"
+      }
+     ],
+     "said": "[클리어]"
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 8,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: blackboard",
+       "got": "칠판 지우개가 가루를 뿜는다. 이걸 털면 내가 먼저 기침으로 항복하겠다."
+      },
+      {
+       "do": "살펴봄: microscope",
+       "got": "미정 쌤이 아끼던 현미경이다. 렌즈 금을 보니 내 속도 같이 쩍 갈라진다."
+      },
+      {
+       "do": "살펴봄: safety_poster",
+       "got": "안전 포스터다. ‘뛰지 마세요’라는데, 지금은 마음이 먼저 뛰고 있다."
+      },
+      {
+       "do": "살펴봄: tube_rack",
+       "got": "세 칸의 색 표시가 왼쪽부터 이어진다. 그날 시험관을 내려놓은 자리다.\n[그림] 무늬가 왼쪽부터 노랑 물방울, 빨강 물방울, 파랑 물방울"
+      },
+      {
+       "do": "살펴봄: lab_notebook",
+       "got": "내 양말은 빨강 별, 은지는 노랑 달이다. 미정 쌤은 왼발 파랑 잎, 오른발 하양 눈을 신었다.\n[그림] 무늬가 왼쪽부터 하양 눈, 빨강 별, 파랑 잎, 노랑 달"
+      },
+      {
+       "do": "살펴봄: steel_cabinet",
+       "got": "보관함이 꼭 다문 입처럼 잠겨 있다. 안에 뭔가 묵직하게 들어 있다.\n[잠김] “시험관을 놓은 사람들의 양말 무늬는?”\n보기: 노랑 달 / 빨강 달 / 빨강 별 / 파랑 별 / 파랑 잎 / 하양 눈\n(다이얼 4개)"
+      },
+      {
+       "do": "살펴봄: flowerpot",
+       "got": "빨강 꽃은 내가, 노랑 꽃은 은지가, 파랑 꽃은 미정 쌤이 심었다. 화분까지 출석부였네.\n[그림] 무늬가 왼쪽부터 빨강 해, 노랑 해, 파랑 해"
+      },
+      {
+       "do": "답을 넣음: steel_cabinet ← 노랑 달, 빨강 별, 파랑 잎, 하양 눈",
+       "got": "열렸습니다!\n열쇠와 렌즈 천이다. 쌤은 은지를 안 혼내고 내 이름을 물었다. 은지는 내가 깬 현미경 탓이라며 교장실로 혼자 갔다.\n[얻음] 교장실 열쇠"
+      }
+     ],
+     "said": "[클리어]"
+    }
+   ]
+  },
+  {
+   "room": "principal_office",
+   "turn": 1,
+   "solved": 3,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: grad_photo",
+       "got": "“사진 밑에 날짜가 붙어 있다. 2월 14일 사진은 교장 인사, 졸업장, 단체사진 순서다.”"
+      },
+      {
+       "do": "살펴봄: desk_calendar",
+       "got": "“교장 선생님 책상 달력이다. 동그라미가 진하게 눌려 있어서 괜히 나까지 긴장된다.”\n[그림] 2월 달력에서 14일에 동그라미가 있다"
+      },
+      {
+       "do": "살펴봄: confiscation_cabinet",
+       "got": "“이건 학생 물건을 몽땅 빼앗아 둔 장이다. 내 연필도 있으면 교장 선생님께 진짜 서운할 텐데.”\n[잠김] “2월 14일의 일을 순서대로 놓아야 해.”\n보기: 목도리를 벗어 의자에 둠 / 교장 선생님 인사 / 단체사진을 찍음 / 졸업장을 받음"
+      },
+      {
+       "do": "살펴봄: red_scarf",
+       "got": "“내 빨간 목도리다. 리본 쪽지에는 ‘2월 14일, 단체사진 뒤 목도리를 의자에 두고 갔다’고 적혀 있다.”"
+      },
+      {
+       "do": "살펴봄: principal_chair",
+       "got": "“교장 선생님 의자는 여전히 크다. 앉으면 자세가 자동으로 반성문 자세가 될 것 같다.”"
+      },
+      {
+       "do": "살펴봄: ribbon_broom",
+       "got": "“복희 할머니 빗자루다. 빗자루에 리본까지 묶다니, 청소도 졸업식처럼 하셨나 보다.”"
+      },
+      {
+       "do": "답을 넣음: confiscation_cabinet ← 교장 선생님 인사, 졸업장을 받음, 단체사진을 찍음, 목도리를 벗어 의자에 둠",
+       "got": "열렸습니다!\n“열렸다! 정문 열쇠와 접힌 편지가 있다. 복희 할머니가 이걸 숨긴 거였구나.”\n[얻음] 정문 열쇠"
+      }
+     ],
+     "said": "[클리어]"
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: grad_photo",
+       "got": "“사진 밑에 날짜가 붙어 있다. 2월 14일 사진은 교장 인사, 졸업장, 단체사진 순서다.”"
+      },
+      {
+       "do": "살펴봄: desk_calendar",
+       "got": "“교장 선생님 책상 달력이다. 동그라미가 진하게 눌려 있어서 괜히 나까지 긴장된다.”\n[그림] 2월 달력에서 14일에 동그라미가 있다"
+      },
+      {
+       "do": "살펴봄: confiscation_cabinet",
+       "got": "“이건 학생 물건을 몽땅 빼앗아 둔 장이다. 내 연필도 있으면 교장 선생님께 진짜 서운할 텐데.”\n[잠김] “2월 14일의 일을 순서대로 놓아야 해.”\n보기: 목도리를 벗어 의자에 둠 / 교장 선생님 인사 / 단체사진을 찍음 / 졸업장을 받음"
+      },
+      {
+       "do": "살펴봄: red_scarf",
+       "got": "“내 빨간 목도리다. 리본 쪽지에는 ‘2월 14일, 단체사진 뒤 목도리를 의자에 두고 갔다’고 적혀 있다.”"
+      },
+      {
+       "do": "살펴봄: principal_chair",
+       "got": "“교장 선생님 의자는 여전히 크다. 앉으면 자세가 자동으로 반성문 자세가 될 것 같다.”"
+      },
+      {
+       "do": "살펴봄: ribbon_broom",
+       "got": "“복희 할머니 빗자루다. 빗자루에 리본까지 묶다니, 청소도 졸업식처럼 하셨나 보다.”"
+      },
+      {
+       "do": "답을 넣음: confiscation_cabinet ← 교장 선생님 인사, 졸업장을 받음, 단체사진을 찍음, 목도리를 벗어 의자에 둠",
+       "got": "열렸습니다!\n“열렸다! 정문 열쇠와 접힌 편지가 있다. 복희 할머니가 이걸 숨긴 거였구나.”\n[얻음] 정문 열쇠"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: grad_photo",
+       "got": "“사진 밑에 날짜가 붙어 있다. 2월 14일 사진은 교장 인사, 졸업장, 단체사진 순서다.”"
+      },
+      {
+       "do": "살펴봄: confiscation_cabinet",
+       "got": "“이건 학생 물건을 몽땅 빼앗아 둔 장이다. 내 연필도 있으면 교장 선생님께 진짜 서운할 텐데.”\n[잠김] “2월 14일의 일을 순서대로 놓아야 해.”\n보기: 목도리를 벗어 의자에 둠 / 교장 선생님 인사 / 단체사진을 찍음 / 졸업장을 받음"
+      },
+      {
+       "do": "살펴봄: desk_calendar",
+       "got": "“교장 선생님 책상 달력이다. 동그라미가 진하게 눌려 있어서 괜히 나까지 긴장된다.”\n[그림] 2월 달력에서 14일에 동그라미가 있다"
+      },
+      {
+       "do": "살펴봄: red_scarf",
+       "got": "“내 빨간 목도리다. 리본 쪽지에는 ‘2월 14일, 단체사진 뒤 목도리를 의자에 두고 갔다’고 적혀 있다.”"
+      },
+      {
+       "do": "살펴봄: ribbon_broom",
+       "got": "“복희 할머니 빗자루다. 빗자루에 리본까지 묶다니, 청소도 졸업식처럼 하셨나 보다.”"
+      },
+      {
+       "do": "살펴봄: principal_chair",
+       "got": "“교장 선생님 의자는 여전히 크다. 앉으면 자세가 자동으로 반성문 자세가 될 것 같다.”"
+      },
+      {
+       "do": "답을 넣음: confiscation_cabinet ← 교장 선생님 인사, 졸업장을 받음, 단체사진을 찍음, 목도리를 벗어 의자에 둠",
+       "got": "열렸습니다!\n“열렸다! 정문 열쇠와 접힌 편지가 있다. 복희 할머니가 이걸 숨긴 거였구나.”\n[얻음] 정문 열쇠"
+      }
+     ],
+     "said": "[클리어]"
+    }
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "room": "broadcast_room",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 2명이 풀었다",
+   "fix": ""
+  },
+  {
+   "room": "science_room",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 3명이 풀었다",
+   "fix": ""
+  },
+  {
+   "room": "principal_office",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 3명이 풀었다",
+   "fix": ""
+  }
+ ],
+ "spans": [
+  {
+   "who": "기획",
+   "room": null,
+   "turn": 1,
+   "start": 1798600506.9384203,
+   "end": 1798600556.8475966,
+   "calls": 4,
+   "tokens_in": 5210,
+   "tokens_out": 3274
+  },
+  {
+   "who": "워커",
+   "room": "broadcast_room",
+   "turn": 1,
+   "start": 1798600556.8486707,
+   "end": 1798600637.4684825,
+   "calls": 3,
+   "tokens_in": 19594,
+   "tokens_out": 5754
+  },
+  {
+   "who": "워커",
+   "room": "science_room",
+   "turn": 1,
+   "start": 1798600556.8508067,
+   "end": 1798600691.5229986,
+   "calls": 2,
+   "tokens_in": 11904,
+   "tokens_out": 8587
+  },
+  {
+   "who": "워커",
+   "room": "principal_office",
+   "turn": 1,
+   "start": 1798600556.853286,
+   "end": 1798600624.658094,
+   "calls": 2,
+   "tokens_in": 11982,
+   "tokens_out": 4543
+  },
+  {
+   "who": "플레이어",
+   "room": "broadcast_room",
+   "turn": 1,
+   "start": 1798600691.5246518,
+   "end": 1798600703.6196969,
+   "calls": 11,
+   "tokens_in": 13895,
+   "tokens_out": 1597
+  },
+  {
+   "who": "플레이어",
+   "room": "science_room",
+   "turn": 1,
+   "start": 1798600691.5249488,
+   "end": 1798600700.6347563,
+   "calls": 9,
+   "tokens_in": 11758,
+   "tokens_out": 1255
+  },
+  {
+   "who": "플레이어",
+   "room": "principal_office",
+   "turn": 1,
+   "start": 1798600691.5250952,
+   "end": 1798600698.040665,
+   "calls": 9,
+   "tokens_in": 10259,
+   "tokens_out": 694
+  },
+  {
+   "who": "점검",
+   "room": null,
+   "turn": 1,
+   "start": 1798600703.620287,
+   "end": 1798600703.6204212,
+   "calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "who": "종합",
+   "room": null,
+   "turn": 1,
+   "start": 1798600703.6210408,
+   "end": 1798600711.1436334,
+   "calls": 1,
+   "tokens_in": 2292,
+   "tokens_out": 402
+  }
+ ],
+ "usage": [
+  {
+   "calls": 4,
+   "tokens_in": 5210,
+   "tokens_out": 3274
+  },
+  {
+   "calls": 3,
+   "tokens_in": 19594,
+   "tokens_out": 5754
+  },
+  {
+   "calls": 2,
+   "tokens_in": 11904,
+   "tokens_out": 8587
+  },
+  {
+   "calls": 2,
+   "tokens_in": 11982,
+   "tokens_out": 4543
+  },
+  {
+   "calls": 11,
+   "tokens_in": 13895,
+   "tokens_out": 1597
+  },
+  {
+   "calls": 9,
+   "tokens_in": 11758,
+   "tokens_out": 1255
+  },
+  {
+   "calls": 9,
+   "tokens_in": 10259,
+   "tokens_out": 694
+  },
+  {
+   "calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "calls": 1,
+   "tokens_in": 2292,
+   "tokens_out": 402
+  }
+ ],
+ "art_dir": "",
+ "arts": [],
+ "game": {
+  "plan": {
+   "pitches": [
+    "폐교에 누가 장난으로 가뒀다고 믿지만, 세 방의 물건은 주인공이 오래전 친구에게 건네지 못한 사과를 가리킨다. 친구를 잃은 줄만 알았던 기억이 사실은 자기 겁 때문에 멈췄다는 걸 알고, 늦었지만 편지를 읽게 되어 뭉클하다.",
+    "귀신이 밤마다 학교 방송을 켠다고 믿지만, 방송은 죽은 과학 교사의 실험을 따라 하는 자동 장치다. 장치가 남긴 마지막 수업은 주인공이 어린 시절 숨긴 위험한 일을 드러내고, 학교가 자신을 내보내지 않는 이유가 오싹해진다.",
+    "교장이 보물 지도를 남겨 학생들을 시험한다고 믿지만, 교장실까지의 모든 장치는 급식실 요리사 아저씨가 숨긴 전교생 레시피 책을 찾는 소동이다. 거창한 단서 끝에 튀어나오는 비밀 메뉴 때문에 허탈하게 웃게 된다."
+   ],
+   "chosen": "첫 번째 이야기. 오래된 학교의 물건들이 주인공을 혼내는 대신, 미뤄 둔 사과를 할 기회로 바뀌는 순간을 꼭 보여 주고 싶다.",
+   "title": "새벽 전, 세 개의 교실",
+   "story": "폐교 방송실에 갇혔다. 누군가 내가 숨긴 사과를 찾게 하려는 듯하다. 새벽 전 세 교실을 돌며 나갈 열쇠와 미뤄 둔 편지를 찾아야 한다. “졸업생한테 이런 숙제는 너무하잖아.”",
+   "goal": "세 방의 물건을 모아 출구 문을 열고, 마지막 쪽지의 질문에 답해야 한다.",
+   "items": [
+    {
+     "id": "lab_token",
+     "name": "과학실 출입패"
+    },
+    {
+     "id": "principal_key",
+     "name": "교장실 열쇠"
+    },
+    {
+     "id": "exit_key",
+     "name": "정문 열쇠"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "broadcast_room",
+     "name": "방송실",
+     "brief": "① 먼지 쌓인 방송실은 누군가 졸업식 방송을 틀다 만 곳처럼 보인다. 이 방의 주인인 방송부 준이는 늘 카세트테이프를 연필로 감고 다녔고, 친구 은지에게 마지막 노래를 들려주고 싶어 했다.\n② 멈춘 벽시계의 face와 카세트마다 적힌 재생 시간, 방송 원고의 순서를 견주어 number 자물쇠를 푼다. 원고에는 내가 은지의 전학 날 사과편지를 방송 원고 뒤에 숨겼다는 사실이 드러난다.\n③ 열고 나면 과학실 출입패와, 준이가 은지 몫까지 노래를 연습한 사진이 나온다. 겁나서 말 못 한 내가 준이에게 부탁했던 장면이라 물건이 다시 보인다.",
+     "needs": [],
+     "gives": "lab_token",
+     "locks": 1,
+     "reveals": "“은지 전학 날, 나는 사과편지를 방송 원고 뒤에 숨겼다.”",
+     "scene": "Faded soundproof walls, a cracked tile floor, a high narrow window, and pale emergency light fill the room."
+    },
+    {
+     "id": "science_room",
+     "name": "과학실",
+     "brief": "① 차가운 과학실은 누군가 급히 실험을 끝내고 도망친 곳처럼 보인다. 이 방의 주인인 과학 선생 미정 선생님은 색깔 양말을 짝짝이로 신었고, 금 간 현미경을 아꼈다.\n② 시험관 받침의 색 무늬 face와 창가 화분의 꽃잎 색, 실험 수첩에 그린 양말 무늬를 견주어 marks 자물쇠를 푼다. 은지가 내가 깨뜨린 현미경을 자기 탓이라며 교장실로 혼자 갔다는 사실을 알아낸다.\n③ 열고 나면 교장실 열쇠와 현미경 렌즈 닦는 천이 나온다. 미정 선생님이 은지를 혼내지 않고 내 이름을 물었던 날의 물건이라 다시 보인다.",
+     "needs": [],
+     "gives": "principal_key",
+     "locks": 1,
+     "reveals": "“은지는 내가 깬 현미경을 자기 탓이라며 교장실로 혼자 갔다.”",
+     "scene": "White tiled walls, a scuffed linoleum floor, frosted windows, and a flickering ceiling light fill the room."
+    },
+    {
+     "id": "principal_office",
+     "name": "교장실",
+     "brief": "① 교장실은 무서운 교장이 학생 물건을 빼앗아 둔 곳처럼 보인다. 이 방의 주인인 관리인 복희 할머니는 빗자루에 리본을 묶고 다니며, 은지의 빨간 목도리를 오래 간직했다.\n② 책상 달력의 동그라미 face, 벽 사진 속 졸업식 순서, 목도리에 묶인 쪽지의 사건 순서를 견주어 order 자물쇠를 푼다. 복희 할머니가 내 편지가 아직 방송 원고 뒤에 있음을 알고도 나를 기다렸다는 사실이 드러난다.\n③ 열고 나면 정문 열쇠와 접힌 사과편지가 나온다. 복희 할머니가 목도리와 함께 편지를 지킨 까닭이 보여, 무서운 교장실이 기다려 준 방으로 다시 보인다.",
+     "needs": [
+      "lab_token",
+      "principal_key"
+     ],
+     "gives": "exit_key",
+     "locks": 1,
+     "reveals": "“복희 할머니는 내 편지가 원고 뒤에 있는 걸 알고도 기다렸다.”",
+     "scene": "Dark wood-paneled walls, a worn carpet floor, rain-streaked tall windows, and a green desk-lamp glow fill the room."
+    }
+   ],
+   "exit_needs": [
+    "lab_token",
+    "principal_key",
+    "exit_key"
+   ],
+   "final": {
+    "question": "“복희 할머니는 왜 나를 가뒀을까?”",
+    "options": [
+     "은지에게 사과할 용기를 주려고",
+     "현미경 값을 물어내게 하려고",
+     "준이의 방송을 끝까지 듣게 하려고",
+     "교장실 물건을 지키게 하려고"
+    ],
+    "why": "방송실에서 나는 사과편지를 숨겼다. 과학실에서 은지는 내 잘못을 대신 안고 교장실에 갔다. 교장실에서 복희 할머니가 그 편지를 기다렸다는 사실을 알면, 벌이나 물건이 아니라 사과를 하게 하려는 뜻만 남는다.",
+    "answer": "은지에게 사과할 용기를 주려고",
+    "wrong_ending": "“그건 아닌 것 같아.” 정문 열쇠가 손에서 차갑게 식는다."
+   },
+   "ending": "정문을 열자 복희 할머니가 보온병을 들고 서 있다. 나를 가둔 건 은지에게 사과할 용기를 주려던 거였다. 나는 떨리는 손으로 편지를 보낸다. “이번엔 제가 먼저 말할게요.”"
+  },
+  "rooms": {
+   "broadcast_room": {
+    "intro": "먼지 쌓인 방송실은 졸업식 방송이 멈춘 날 그대로다. 원고를 보니, 자꾸 은지에게 못 한 말이 떠오른다.",
+    "things": [
+     {
+      "id": "clock",
+      "name": "멈춘 벽시계",
+      "art": "a round yellowed plastic wall clock with thick dust, cracked clear cover, and a faded school emblem",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "03:07"
+       ]
+      },
+      "look": "“새벽도 아닌데 3시 7분에서 멈췄다. 배터리도 졸업했나?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "speaker",
+      "name": "천장 스피커",
+      "art": "a square cream ceiling speaker with rusty grille holes, loose black wire, and a small cobweb",
+      "spot": "wall",
+      "face": null,
+      "look": "“졸업식 날엔 여기서 교가가 나왔지. 음치인 나를 덮어 준 고마운 스피커다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "script",
+      "name": "졸업식 방송 원고",
+      "art": "a stack of wrinkled white paper on a wooden desk with blue binder clip, coffee ring, and folded corner",
+      "spot": "floor",
+      "face": null,
+      "look": "“원고엔 3시 정각부터 ‘잘 가요’, ‘졸업 사진’, ‘다시 만나’ 순서다. 뒤엔 ‘은지 전학 날 네가 사과편지를 이 원고 뒤에 숨겼지’가 적혔다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cassettes",
+      "name": "카세트테이프 꽂이",
+      "art": "a black plastic cassette rack holding three colorful cassette cases with clear windows, worn corners, and dusty tape reels",
+      "spot": "floor",
+      "face": null,
+      "look": "“준이 카세트다. ‘잘 가요’는 3분 15초, ‘졸업 사진’은 2분 35초, ‘다시 만나’는 4분 10초다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "pencilcup",
+      "name": "연필 꽂이",
+      "art": "a chipped blue metal pencil cup holding yellow pencils, a bent paper clip, and a small eraser nub",
+      "spot": "floor",
+      "face": null,
+      "look": "“테이프가 늘어지면 준이는 늘 연필로 감았다. 연필이 이렇게 중요한 장비일 줄이야.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cabinet",
+      "name": "방송 장비함",
+      "art": "a dented gray metal equipment cabinet with vent slits, round combination dial, and peeling black paint",
+      "spot": "floor",
+      "face": null,
+      "look": "“장비함이 잠겼다. 안에 뭔가가 종이처럼 바스락거린다.”",
+      "lock": {
+       "kind": "number",
+       "question": "“멈춘 시각에 나오던 노래의 재생 시간 네 자리를 넣어.”",
+       "options": [],
+       "clues": [
+        "clock",
+        "script",
+        "cassettes"
+       ],
+       "how": "벽시계는 3시 7분이다. 원고에서 방송은 3시 정각에 시작하며 카세트 순서가 ‘잘 가요’, ‘졸업 사진’, ‘다시 만나’임을 본다. 첫 노래 3분 15초와 둘째 노래 2분 35초를 합치면 5분 50초이므로, 3시 7분에는 셋째 노래가 나온다. 셋째 카세트의 4분 10초에서 콜론을 빼 0410을 넣는다.",
+       "answer": [
+        "0410"
+       ],
+       "hints": [
+        "멈춘 벽시계와 졸업식 방송 원고를 다시 보자.",
+        "방송 시작 시각부터 첫 두 카세트가 끝나는 때까지를 견줘 보자.",
+        "그때 재생 중인 카세트를 찾고, 적힌 시간을 네 자리로 넣자."
+       ],
+       "wrong": "“아니네. 준이가 테이프를 너무 많이 감아 둔 건가?”"
+      },
+      "inside": "“열렸다! 과학실 출입패와 사진이다. 은지 전학 날, 나는 사과편지를 방송 원고 뒤에 숨겼다.”",
+      "hidden_in": null,
+      "item": "lab_token"
+     },
+     {
+      "id": "practice_photo",
+      "name": "노래 연습 사진",
+      "art": "a faded glossy photograph with curled edges showing a boy at a microphone, an empty chair, and a girl-shaped school uniform on a hanger",
+      "spot": "floor",
+      "face": null,
+      "look": "“사진 속 준이는 마이크 앞에서 혼자 두 사람 몫을 연습한다. 뒷면엔 ‘겁나서 못 하겠다는 네 부탁으로 은지 몫까지 불렀다’고 적혔다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "cabinet",
+      "item": null
+     }
+    ]
+   },
+   "science_room": {
+    "intro": "과학실 공기는 냉장고 안 같다. 은지가 혼자 떠안았던 일이 이곳 물건마다 남아 있는 것 같다. “여기도 숙제라니.”",
+    "things": [
+     {
+      "id": "blackboard",
+      "name": "칠판",
+      "art": "a dusty green chalkboard, smeared chalk clouds, a wooden tray, one worn eraser",
+      "spot": "wall",
+      "face": null,
+      "look": "칠판 지우개가 가루를 뿜는다. 이걸 털면 내가 먼저 기침으로 항복하겠다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "safety_poster",
+      "name": "안전 포스터",
+      "art": "a curled paper safety poster, bold hazard icons, taped corners, faded laboratory drawings",
+      "spot": "wall",
+      "face": null,
+      "look": "안전 포스터다. ‘뛰지 마세요’라는데, 지금은 마음이 먼저 뛰고 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "microscope",
+      "name": "금 간 현미경",
+      "art": "an old brass microscope, a hairline crack across one lens, heavy black base, bent focusing wheel",
+      "spot": "floor",
+      "face": null,
+      "look": "미정 쌤이 아끼던 현미경이다. 렌즈 금을 보니 내 속도 같이 쩍 갈라진다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "tube_rack",
+      "name": "시험관 받침",
+      "art": "a wooden test-tube rack, three empty round slots, cloudy glass tubes, damp laboratory tray",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 물방울",
+        "빨강 물방울",
+        "파랑 물방울"
+       ]
+      },
+      "look": "세 칸의 색 표시가 왼쪽부터 이어진다. 그날 시험관을 내려놓은 자리다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "flowerpot",
+      "name": "창가 화분",
+      "art": "a terracotta flowerpot, three leafy stems, three round flower heads, cracked saucer",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 해",
+        "노랑 해",
+        "파랑 해"
+       ]
+      },
+      "look": "빨강 꽃은 내가, 노랑 꽃은 은지가, 파랑 꽃은 미정 쌤이 심었다. 화분까지 출석부였네.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lab_notebook",
+      "name": "실험 수첩",
+      "art": "an open stained laboratory notebook, penciled sock sketches, curled paper corners, a clipped pencil",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "하양 눈",
+        "빨강 별",
+        "파랑 잎",
+        "노랑 달"
+       ]
+      },
+      "look": "내 양말은 빨강 별, 은지는 노랑 달이다. 미정 쌤은 왼발 파랑 잎, 오른발 하양 눈을 신었다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "steel_cabinet",
+      "name": "철제 보관함",
+      "art": "a dented gray steel cabinet, narrow drawers, a round combination dial, peeling label holder",
+      "spot": "floor",
+      "face": null,
+      "look": "보관함이 꼭 다문 입처럼 잠겨 있다. 안에 뭔가 묵직하게 들어 있다.",
+      "lock": {
+       "kind": "marks",
+       "question": "“시험관을 놓은 사람들의 양말 무늬는?”",
+       "options": [
+        "노랑 달",
+        "빨강 달",
+        "빨강 별",
+        "파랑 별",
+        "파랑 잎",
+        "하양 눈"
+       ],
+       "clues": [
+        "tube_rack",
+        "flowerpot",
+        "lab_notebook"
+       ],
+       "how": "시험관 받침의 색을 왼쪽부터 본다. 화분에서 그 색 꽃을 심은 사람을 찾는다. 수첩에서 그 사람들의 양말 무늬를 찾고, 미정 쌤의 것은 왼발과 오른발 순으로 놓는다: 노랑 달, 빨강 별, 파랑 잎, 하양 눈.",
+       "answer": [
+        "노랑 달",
+        "빨강 별",
+        "파랑 잎",
+        "하양 눈"
+       ],
+       "hints": [
+        "시험관 받침의 세 색 표시를 왼쪽부터 다시 본다.",
+        "화분에서 각 꽃 색을 심은 사람이 누구인지 찾는다.",
+        "수첩에서 그 사람들의 양말 무늬를 찾는다. 미정 쌤 것은 왼발부터다."
+       ],
+       "wrong": "다이얼이 덜컥거린다. “양말도 주인을 잘못 찾으면 삐치나 봐.”"
+      },
+      "inside": "열쇠와 렌즈 천이다. 쌤은 은지를 안 혼내고 내 이름을 물었다. 은지는 내가 깬 현미경 탓이라며 교장실로 혼자 갔다.",
+      "hidden_in": null,
+      "item": "principal_key"
+     }
+    ]
+   },
+   "principal_office": {
+    "intro": "교장실은 빼앗긴 물건을 쌓아 둔 곳인 줄 알았다. 그런데 빨간 목도리와 리본 빗자루를 보니, 누군가 오래 나를 기다린 듯하다.",
+    "things": [
+     {
+      "id": "grad_photo",
+      "name": "졸업식 사진판",
+      "art": "a dusty wooden wall board holding two rows of small graduation photographs, one row shows winter coats and scarves, the other row shows short sleeves; flower bouquet, diploma tube, group pose",
+      "spot": "wall",
+      "face": null,
+      "look": "“사진 밑에 날짜가 붙어 있다. 2월 14일 사진은 교장 인사, 졸업장, 단체사진 순서다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "confiscation_cabinet",
+      "name": "압수 물건장",
+      "art": "a tall dark metal cabinet with wire mesh doors, visible lunch box, toy robot, slingshot, and worn pencil case; a chunky combination dial",
+      "spot": "wall",
+      "face": null,
+      "look": "“이건 학생 물건을 몽땅 빼앗아 둔 장이다. 내 연필도 있으면 교장 선생님께 진짜 서운할 텐데.”",
+      "lock": {
+       "kind": "order",
+       "question": "“2월 14일의 일을 순서대로 놓아야 해.”",
+       "options": [
+        "목도리를 벗어 의자에 둠",
+        "교장 선생님 인사",
+        "단체사진을 찍음",
+        "졸업장을 받음"
+       ],
+       "clues": [
+        "desk_calendar",
+        "grad_photo",
+        "red_scarf"
+       ],
+       "how": "책상 달력에서 동그라미 친 날이 2월 14일임을 본다. 졸업식 사진판에서 그 날짜 사진의 앞 세 순서가 교장 선생님 인사, 졸업장, 단체사진임을 확인한다. 빨간 목도리 쪽지에서 단체사진 뒤에 목도리를 의자에 두었다는 일을 확인해, 네 보기를 그 순서로 놓는다.",
+       "answer": [
+        "교장 선생님 인사",
+        "졸업장을 받음",
+        "단체사진을 찍음",
+        "목도리를 벗어 의자에 둠"
+       ],
+       "hints": [
+        "책상 달력에서 동그라미 친 날짜를 먼저 봐야겠다.",
+        "그 날짜가 붙은 졸업식 사진과 목도리 쪽지를 견줘 보자.",
+        "사진 속 행사가 먼저고, 쪽지에 적힌 일은 그 뒤다."
+       ],
+       "wrong": "“철컥도 안 하네. 그날 나는 이 순서로 움직이지 않았나 보다.”"
+      },
+      "inside": "“열렸다! 정문 열쇠와 접힌 편지가 있다. 복희 할머니가 이걸 숨긴 거였구나.”",
+      "hidden_in": null,
+      "item": "exit_key"
+     },
+     {
+      "id": "desk_calendar",
+      "name": "책상 달력",
+      "art": "a yellowed desk calendar on a heavy oak desk, curled paper pages, brass corner clips, spilled ink bottle beside it",
+      "spot": "floor",
+      "face": {
+       "kind": "calendar",
+       "value": [
+        "2",
+        "14"
+       ]
+      },
+      "look": "“교장 선생님 책상 달력이다. 동그라미가 진하게 눌려 있어서 괜히 나까지 긴장된다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "red_scarf",
+      "name": "빨간 목도리",
+      "art": "a long red knitted scarf folded on a wooden chair, loose wool fringe, small cream note tied with a faded blue ribbon",
+      "spot": "floor",
+      "face": null,
+      "look": "“내 빨간 목도리다. 리본 쪽지에는 ‘2월 14일, 단체사진 뒤 목도리를 의자에 두고 갔다’고 적혀 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "ribbon_broom",
+      "name": "리본 빗자루",
+      "art": "an old straw broom leaning against a cabinet, bright green ribbon tied around the handle, tiny bell, frayed straw ends",
+      "spot": "floor",
+      "face": null,
+      "look": "“복희 할머니 빗자루다. 빗자루에 리본까지 묶다니, 청소도 졸업식처럼 하셨나 보다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "principal_chair",
+      "name": "가죽 교장 의자",
+      "art": "a huge cracked brown leather office chair with high back, one missing caster, crooked cushion, brass armrest caps",
+      "spot": "floor",
+      "face": null,
+      "look": "“교장 선생님 의자는 여전히 크다. 앉으면 자세가 자동으로 반성문 자세가 될 것 같다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "apology_letter",
+      "name": "접힌 사과편지",
+      "art": "a folded cream letter with softened creases, red scarf yarn caught in the fold, small flower sticker seal",
+      "spot": "floor",
+      "face": null,
+      "look": "“복희 할머니 글씨다. ‘은지야, 네 편지는 방송 원고 뒤에 있더라. 네가 직접 꺼낼 때까지 기다릴게. 목도리는 내가 맡는다.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "confiscation_cabinet",
+      "item": null
+     }
+    ]
+   }
+  }
+ },
+ "result": {
+  "escapable": true,
+  "steps": 25,
+  "errors": {},
+  "synth": "묶은 글을 씀",
+  "stuck": []
+ },
+ "seconds": 204.2,
+ "total": {
+  "calls": 41,
+  "tokens_in": 86894,
+  "tokens_out": 26106
+ }
+}

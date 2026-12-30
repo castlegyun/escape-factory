@@ -94,6 +94,12 @@ def norm(s: str) -> str:
     return re.sub(r"[\s\-_.,:·/]+", "", s).casefold()
 
 
+def same(a: str, b: str) -> bool:
+    """마지막 질문의 답을 견준다. AI 가 보기의 따옴표나 마침표를 빼고 답해도 같은 답이다."""
+    clean = lambda s: re.sub(r"[\"'“”‘’]", "", norm(s))
+    return clean(a) == clean(b)
+
+
 def drawn(f: Face | None) -> str:
     """그림 단서를 글로 옮긴 것. AI 플레이어는 사람이 그림에서 보는 것을 이 글로 본다."""
     if not f:
@@ -271,7 +277,8 @@ def long_plan(p: GamePlan) -> list[str]:
 
 
 def long_room(r: Room) -> list[str]:
-    return too_long(("방", "intro", r.intro), *((t.name, k, v) for t in r.things for k, v in (("look", t.look), ("inside", t.inside), ("question", t.lock.question if t.lock else ""))))
+    return too_long(("방", "intro", r.intro), *((t.name, k, v) for t in r.things for k, v in (("look", t.look), ("inside", t.inside), ("question", t.lock.question if t.lock else "")))) + [
+        f"{t.name}: 열었을 때 나오는 글(inside)이 비어 있다" for t in r.things if t.lock and not (t.inside or "").strip()]
 
 
 def check_plan(p: GamePlan, max_rooms=5, level="hard") -> list[str]:

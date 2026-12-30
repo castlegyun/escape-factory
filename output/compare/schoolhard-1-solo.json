@@ -1,0 +1,1332 @@
+{
+ "prompt": "폐교에 갇혔다. 방송실, 과학실, 교장실을 거쳐 새벽 전에 나가야 한다",
+ "level": "hard",
+ "maker": "gpt-5.6-terra",
+ "player": "gpt-5.6-luna",
+ "budget": 80,
+ "seconds": 197.6,
+ "total": {
+  "calls": 44,
+  "tokens_in": 188078,
+  "tokens_out": 15432
+ },
+ "game": {
+  "plan": {
+   "pitches": [
+    "처음에는 폐교의 누군가가 나를 벌주려고 가뒀다고 믿는다. 방송실·과학실·교장실의 물건을 따라가면, 늘 혼자였다고 생각한 내 졸업식 날 친구와 선생님이 몰래 준비한 작별 인사가 드러나 뭉클해진다.",
+    "처음에는 새벽마다 울린 방송이 귀신의 장난이라고 믿는다. 진실은 밤 경비를 서던 전직 교사가 아이들의 마지막 목소리를 지키려 했다는 것이고, 그 다정함이 오히려 서늘하게 느껴진다.",
+    "처음에는 교장이 숨긴 비싼 물건을 찾는 줄 안다. 진실은 교장과 학생들이 서로 떠넘기던 낡은 우승컵 하나를 마지막까지 학교에 남겨 둔 것이어서 허무하게 웃게 된다."
+   ],
+   "chosen": "첫 번째 이야기. 무서운 폐교라는 첫인상을, 주인공이 잊었던 다정한 작별 인사로 뒤집어 친구에게 꼭 들려주고 싶다.",
+   "title": "새벽 방송의 마지막 손님",
+   "story": "폐교 방송실에 들어오자 문이 철컥 잠겼다. 새벽이면 건물이 철거되니 정문으로 나가야 한다. 방송부 친구 유나와 과학 선생님 도윤 선생님이 남긴 물건을 찾아 열쇠를 모아 보자. “귀신이면 제발 쉬운 문제로 내 줘.”",
+   "goal": "방송실, 과학실, 교장실의 열쇠를 모두 모아 철거 전 정문으로 나간다.",
+   "items": [
+    {
+     "id": "science_room_key",
+     "name": "과학실 열쇠"
+    },
+    {
+     "id": "principal_office_key",
+     "name": "교장실 열쇠"
+    },
+    {
+     "id": "front_gate_key",
+     "name": "정문 열쇠"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "broadcast_room",
+     "name": "방송실",
+     "brief": "① 먼지 쌓인 폐교 방송실처럼 보이지만 유나가 마지막 방송을 준비하던 곳이다.\n② 유나의 대본과 테이프 타이머를 견주어, 주인공에게 남긴 방송이 끝난 시각을 알아내는 number 자물쇠를 푼다.\n③ 열고 나면 유나가 혼자 가는 주인공을 위해 작별 방송을 녹음했다는 사실과 과학실 열쇠가 다시 보인다.",
+     "needs": [],
+     "gives": "science_room_key",
+     "locks": 1,
+     "reveals": "유나는 전학 가는 나를 위해 밤 열한 시 십 분에 작별 방송을 녹음했다.",
+     "scene": "A dusty pale green wall, cracked gray tile floor, a narrow high window, and cold moonlight."
+    },
+    {
+     "id": "science_lab",
+     "name": "과학실",
+     "brief": "① 깨진 것 없는 조용한 과학실처럼 보이지만 도윤 선생님이 유나의 방송을 들으려 기다린 곳이다.\n② 그림 속 학생들의 무늬와 모임 쪽지의 도착 순서를 견주어, 마지막 모임 순서를 marks 자물쇠로 맞춘다.\n③ 열고 나면 도윤 선생님이 교장에게 부탁해 내 전학을 막을 방법을 찾았다는 편지와 교장실 열쇠가 다시 보인다.",
+     "needs": [
+      "science_room_key"
+     ],
+     "gives": "principal_office_key",
+     "locks": 1,
+     "reveals": "도윤 선생님은 유나와 나를 먼저 보내고, 교장 선생님을 마지막 모임에 부르려 했다.",
+     "scene": "A faded cream wall, dark blue linoleum floor, tall frosted windows, and thin moonlight."
+    },
+    {
+     "id": "principal_office",
+     "name": "교장실",
+     "brief": "① 엄한 교장실처럼 보이지만 교장 선생님이 전학 통지서를 붙잡고 있던 곳이다.\n② 교장 선생님의 화분 낙서와 유나의 편지를 견주어, 교장이 끝내 부르지 못한 내 별명을 word 자물쇠로 푼다.\n③ 열고 나면 교장 선생님이 내 가족의 사정 때문에 전학을 막지 못했고, 정문 열쇠와 작별 선물을 남겼다는 사실이 다시 보인다.",
+     "needs": [
+      "principal_office_key"
+     ],
+     "gives": "front_gate_key",
+     "locks": 1,
+     "reveals": "교장 선생님은 내 집 사정을 알고도 붙잡지 못해, 내 별명으로 마지막 선물을 남겼다.",
+     "scene": "A worn brown wood-paneled wall, dark oak floor, a curtained side window, and a small pool of moonlight."
+    }
+   ],
+   "exit_needs": [
+    "science_room_key",
+    "principal_office_key",
+    "front_gate_key"
+   ],
+   "final": {
+    "question": "“세 사람이 한 일 중 맞는 것은?”",
+    "options": [
+     "유나는 작별 방송을 준비했다",
+     "도윤 선생님은 나를 벌주려 했다",
+     "교장 선생님은 전학을 막았다"
+    ],
+    "why": "방송실 조각은 유나가 전학 가는 주인공을 위해 작별 방송을 녹음했다고 말한다. 과학실 조각은 도윤 선생님이 유나와 주인공을 먼저 보내려 했다고 말해 벌을 주려 했다는 선택을 지운다. 교장실 조각은 교장이 가족 사정 때문에 붙잡지 못했다고 말해 전학을 막았다는 선택도 지운다. 그러므로 유나가 작별 방송을 준비했다만 남는다.",
+    "answer": "유나는 작별 방송을 준비했다",
+    "wrong_ending": "정문이 꿈쩍도 하지 않는다. “아직 내가 놓친 사람이 있나 봐.”"
+   },
+   "ending": "정문이 열리자 유나가 운동장에 서 있다. 유나는 녹음한 방송을 틀며 웃었다. “이번엔 네가 작별 인사해.” 나는 울다가 “아침밥부터 먹자”고 말했다."
+  },
+  "rooms": {
+   "broadcast_room": {
+    "intro": "먼지뿐인 방송실인데 전기는 살아 있다. 책상 위 빨간 불이 깜빡인다. “폐교가 나보다 부지런하네.”",
+    "things": [
+     {
+      "id": "wall_clock",
+      "name": "벽시계",
+      "art": "round plastic clock, yellowed ivory face, black rim, small crack near the edge",
+      "spot": "wall",
+      "face": null,
+      "look": "“벽시계는 멈췄다. 시간을 모르는 척하는 데는 나보다 낫다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "broadcast_script",
+      "name": "방송 대본",
+      "art": "cream paper sheets, blue folder, curled corners, small music note sticker",
+      "spot": "wall",
+      "face": null,
+      "look": "“유나 글씨다. ‘작별 방송은 열한 시에 시작할게.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "class_photo",
+      "name": "졸업 사진",
+      "art": "wooden photo frame, faded group photo, silver corner clips, dusty glass",
+      "spot": "wall",
+      "face": null,
+      "look": "“유나는 맨 앞에서 브이 했다. 사진 찍을 땐 제일 용감했지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "tape_cabinet",
+      "name": "카세트 보관함",
+      "art": "gray metal cabinet, black keypad, red handle, peeling label corner",
+      "spot": "floor",
+      "face": null,
+      "look": "“카세트 보관함이다. 숫자판이 막고 있다.”",
+      "lock": {
+       "kind": "number",
+       "question": "“유나 방송이 끝난 시각을 네 자리로 넣자.”",
+       "options": [],
+       "clues": [
+        "broadcast_script",
+        "tape_timer"
+       ],
+       "how": "방송 대본에서 작별 방송이 열한 시에 시작함을 읽는다. 테이프 타이머에서 유나의 작별 방송은 십 분짜리였음을 확인한다. 열한 시에서 십 분 뒤인 11:10을 네 자리 1110으로 넣는다.",
+       "answer": [
+        "1110"
+       ],
+       "hints": [
+        "방송 대본과 테이프 타이머를 보자.",
+        "시작 시각과 방송 길이를 견줘 보자.",
+        "열한 시에서 십 분 뒤의 시각을 네 자리로 넣자."
+       ],
+       "wrong": "“삐익! 보관함이 삐친 소리를 낸다.”"
+      },
+      "inside": "“열렸다! 유나 목소리가 든 테이프와 과학실 열쇠가 있다.”",
+      "hidden_in": null,
+      "item": "science_room_key"
+     },
+     {
+      "id": "tape_timer",
+      "name": "테이프 타이머",
+      "art": "small black tape timer, silver dial, red switch, scratched plastic case",
+      "spot": "floor",
+      "face": null,
+      "look": "“옆에 붙은 메모다. ‘유나의 작별 방송은 십 분짜리.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "desk_microphone",
+      "name": "책상 마이크",
+      "art": "silver desk microphone, black mesh head, bent stand, red button",
+      "spot": "floor",
+      "face": null,
+      "look": "“내 목소리는 여기서 늘 개미만 했다. 유나는 왜 그렇게 컸지?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "rolling_chair",
+      "name": "바퀴 의자",
+      "art": "brown vinyl chair, five black wheels, torn seat edge, crooked backrest",
+      "spot": "floor",
+      "face": null,
+      "look": "“앉으면 삐걱댄다. 귀신보다 관절이 먼저 놀랄 의자다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "science_lab": {
+    "intro": "과학실 문을 여니 약품 냄새 대신 비누 냄새가 난다. 누군가 오래 기다린 모양이다. “도윤 선생님, 청소는 정말 열심이셨네.”",
+    "things": [
+     {
+      "id": "student_drawing",
+      "name": "학생 그림",
+      "art": "white drawing paper, four simple child figures, green crayon border, taped corners",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 별",
+        "파랑 달",
+        "노랑 해",
+        "초록 잎"
+       ]
+      },
+      "look": "“그림 아래 이름이 있다. ‘유나는 빨강 별, 나는 파랑 달, 도윤 선생님은 노랑 해, 교장 선생님은 초록 잎.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "periodic_poster",
+      "name": "주기율표 포스터",
+      "art": "faded science poster, blue border, curled lower edge, torn corner",
+      "spot": "wall",
+      "face": null,
+      "look": "“외울 때마다 도망치고 싶던 표다. 오늘은 내가 먼저 도망쳐야 한다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lab_photo",
+      "name": "실험 사진",
+      "art": "black and white photo, cardboard frame, silver paper clip, faded edges",
+      "spot": "wall",
+      "face": null,
+      "look": "“도윤 선생님은 사진에서도 장갑을 꼈다. 손이 차가운 건 싫다셨지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "meeting_note",
+      "name": "모임 쪽지",
+      "art": "folded yellow note, blue ink, taped fold, smudged edge",
+      "spot": "floor",
+      "face": null,
+      "look": "“유나 쪽지다. ‘유나 먼저, 너 다음, 교장 선생님 마지막. 선생님은 모셔 올게.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "specimen_case",
+      "name": "표본 상자",
+      "art": "dark wooden specimen case, brass latch, four round pattern dials, glass lid",
+      "spot": "floor",
+      "face": null,
+      "look": "“표본 상자에 무늬 다이얼이 달렸다. 벌레보다 이게 더 무섭다.”",
+      "lock": {
+       "kind": "marks",
+       "question": "“마지막 모임의 도착 순서로 맞추자.”",
+       "options": [
+        "노랑 해",
+        "빨강 별",
+        "초록 잎",
+        "파랑 달"
+       ],
+       "clues": [
+        "student_drawing",
+        "meeting_note"
+       ],
+       "how": "학생 그림 아래 이름으로 유나는 빨강 별, 주인공은 파랑 달, 교장 선생님은 초록 잎임을 확인한다. 모임 쪽지에서 유나, 주인공, 교장 선생님 순으로 도착했음을 읽는다. 그 순서대로 빨강 별, 파랑 달, 초록 잎을 맞춘다.",
+       "answer": [
+        "빨강 별",
+        "파랑 달",
+        "초록 잎"
+       ],
+       "hints": [
+        "학생 그림과 모임 쪽지를 보자.",
+        "그림의 무늬가 누구 것인지 먼저 알아내자.",
+        "쪽지에 적힌 이름 순서를 그 사람들의 무늬 순서로 바꾸자."
+       ],
+       "wrong": "“철컥, 다이얼이 제자리로 돌아간다.”"
+      },
+      "inside": "“열렸다! 도윤 선생님 편지와 교장실 열쇠가 들어 있다.”",
+      "hidden_in": null,
+      "item": "principal_office_key"
+     },
+     {
+      "id": "wash_basin",
+      "name": "세면대",
+      "art": "white porcelain basin, chrome faucet, blue soap dish, water stained rim",
+      "spot": "floor",
+      "face": null,
+      "look": "“비누가 새것이다. 폐교인데 손 씻기는 포기 못 하셨구나.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "skeleton_model",
+      "name": "해골 모형",
+      "art": "ivory plastic skeleton, metal stand, loose jaw, faded red ribbon",
+      "spot": "floor",
+      "face": null,
+      "look": "“해골도 리본을 했다. 나보다 졸업 준비를 잘했네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "principal_office": {
+    "intro": "교장실은 생각보다 작다. 책상 위 선물 상자만 새것처럼 반짝인다. “무서운 건 교장 선생님보다 저 상자다.”",
+    "things": [
+     {
+      "id": "principal_portrait",
+      "name": "교장 선생님 사진",
+      "art": "formal portrait in dark walnut frame, smiling old man, gold corner trim, dusty glass",
+      "spot": "wall",
+      "face": null,
+      "look": "“교장 선생님은 사진에서도 넥타이가 반듯하다. 칭찬할 땐 꼭 사탕을 주셨지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "school_flag",
+      "name": "학교 깃발",
+      "art": "folded navy school flag, brass wall hook, frayed gold trim, faded white emblem",
+      "spot": "wall",
+      "face": null,
+      "look": "“학교 깃발이다. 이제 이걸 흔들 운동회도 없겠지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "yu_na_letter",
+      "name": "유나의 편지",
+      "art": "small white envelope, pink seal, blue ink handwriting, bent corner",
+      "spot": "wall",
+      "face": null,
+      "look": "“유나 편지다. ‘교장실 화분 낙서를 보면 네 별명이 생각날 거야.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "flower_pot",
+      "name": "교장 선생님 화분",
+      "art": "terracotta flower pot, broad green leaves, white saucer, chipped painted rim",
+      "spot": "floor",
+      "face": null,
+      "look": "“화분에 낙서가 있다. ‘비 오는 날, 집을 등에 지고 느릿느릿 오는 손님.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "gift_box",
+      "name": "선물 상자",
+      "art": "navy gift box, silver word lock, white ribbon, small paper tag",
+      "spot": "floor",
+      "face": null,
+      "look": "“선물 상자가 낱말 자물쇠로 잠겼다. 내 별명을 묻는 모양이다.”",
+      "lock": {
+       "kind": "word",
+       "question": "“교장 선생님이 부른 내 별명을 넣자.”",
+       "options": [],
+       "clues": [
+        "yu_na_letter",
+        "flower_pot"
+       ],
+       "how": "유나의 편지에서 주인공의 별명은 교장실 화분 낙서와 관련 있음을 읽는다. 화분 낙서의 비 오는 날 집을 등에 지고 느릿느릿 오는 손님은 달팽이를 뜻한다. 따라서 별명으로 달팽이를 넣는다.",
+       "answer": [
+        "달팽이"
+       ],
+       "hints": [
+        "유나의 편지와 교장 선생님 화분을 보자.",
+        "편지가 가리킨 낙서는 무엇을 말할까?",
+        "집을 등에 지고 비 오는 날 나오는 동물 이름을 넣자."
+       ],
+       "wrong": "“찰칵, 자물쇠가 고개를 젓는다.”"
+      },
+      "inside": "“열렸다! 정문 열쇠와 편지가 있다. 교장 선생님도 날 못 붙잡았구나.”",
+      "hidden_in": null,
+      "item": "front_gate_key"
+     },
+     {
+      "id": "old_umbrella",
+      "name": "낡은 우산",
+      "art": "black umbrella, curved wooden handle, patched navy fabric, bent tip",
+      "spot": "floor",
+      "face": null,
+      "look": "“내 우산보다 구멍이 적다. 그건 벌써 우산이 아니라 체였다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "desk_globe",
+      "name": "책상 지구본",
+      "art": "small blue globe, brass stand, scratched wooden base, faded continents",
+      "spot": "floor",
+      "face": null,
+      "look": "“지구는 둥근데 출구는 왜 이렇게 멀지?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  }
+ },
+ "result": {
+  "escapable": true,
+  "steps": 25,
+  "errors": {}
+ },
+ "log": [
+  {
+   "at": 30.0,
+   "do": "뼈대",
+   "got": "통과했다.",
+   "content": {
+    "pitches": [
+     "처음에는 폐교의 누군가가 나를 벌주려고 가뒀다고 믿는다. 방송실·과학실·교장실의 물건을 따라가면, 늘 혼자였다고 생각한 내 졸업식 날 친구와 선생님이 몰래 준비한 작별 인사가 드러나 뭉클해진다.",
+     "처음에는 새벽마다 울린 방송이 귀신의 장난이라고 믿는다. 진실은 밤 경비를 서던 전직 교사가 아이들의 마지막 목소리를 지키려 했다는 것이고, 그 다정함이 오히려 서늘하게 느껴진다.",
+     "처음에는 교장이 숨긴 비싼 물건을 찾는 줄 안다. 진실은 교장과 학생들이 서로 떠넘기던 낡은 우승컵 하나를 마지막까지 학교에 남겨 둔 것이어서 허무하게 웃게 된다."
+    ],
+    "chosen": "첫 번째 이야기. 무서운 폐교라는 첫인상을, 주인공이 잊었던 다정한 작별 인사로 뒤집어 친구에게 꼭 들려주고 싶다.",
+    "title": "새벽 방송의 마지막 손님",
+    "story": "폐교 방송실에 들어오자 문이 철컥 잠겼다. 새벽이면 건물이 철거되니 정문으로 나가야 한다. 방송부 친구 유나와 과학 선생님 도윤 선생님이 남긴 물건을 찾아 열쇠를 모아 보자. “귀신이면 제발 쉬운 문제로 내 줘.”",
+    "goal": "방송실, 과학실, 교장실의 열쇠를 모두 모아 철거 전 정문으로 나간다.",
+    "items": [
+     {
+      "id": "science_room_key",
+      "name": "과학실 열쇠"
+     },
+     {
+      "id": "principal_office_key",
+      "name": "교장실 열쇠"
+     },
+     {
+      "id": "front_gate_key",
+      "name": "정문 열쇠"
+     }
+    ],
+    "rooms": [
+     {
+      "id": "broadcast_room",
+      "name": "방송실",
+      "brief": "① 먼지 쌓인 폐교 방송실처럼 보이지만 유나가 마지막 방송을 준비하던 곳이다.\n② 유나의 메모와 멈춘 벽시계를 견주어, 주인공에게 남긴 방송 시각을 알아내는 number 자물쇠를 푼다.\n③ 열고 나면 유나가 혼자 가는 주인공을 위해 작별 방송을 녹음했다는 사실과 과학실 열쇠가 다시 보인다.",
+      "needs": [],
+      "gives": "science_room_key",
+      "locks": 1,
+      "reveals": "유나는 전학 가는 나를 위해 밤 열한 시 십 분에 작별 방송을 녹음했다.",
+      "scene": "A dusty pale green wall, cracked gray tile floor, a narrow high window, and cold moonlight."
+     },
+     {
+      "id": "science_lab",
+      "name": "과학실",
+      "brief": "① 깨진 것 없는 조용한 과학실처럼 보이지만 도윤 선생님이 유나의 방송을 들으려 기다린 곳이다.\n② 사진 속 학생들의 무늬와 실험 노트의 도착 순서를 견주어, 마지막 모임의 순서를 marks 자물쇠로 맞춘다.\n③ 열고 나면 도윤 선생님이 교장에게 부탁해 내 전학을 막을 방법을 찾았다는 편지와 교장실 열쇠가 다시 보인다.",
+      "needs": [
+       "science_room_key"
+      ],
+      "gives": "principal_office_key",
+      "locks": 1,
+      "reveals": "도윤 선생님은 유나와 나를 먼저 보내고, 교장 선생님을 마지막 모임에 부르려 했다.",
+      "scene": "A faded cream wall, dark blue linoleum floor, tall frosted windows, and thin moonlight."
+     },
+     {
+      "id": "principal_office",
+      "name": "교장실",
+      "brief": "① 엄한 교장실처럼 보이지만 교장 선생님이 전학 통지서를 붙잡고 있던 곳이다.\n② 교장 선생님의 화분 낙서와 유나의 편지를 견주어, 교장이 끝내 부르지 못한 내 별명을 word 자물쇠로 푼다.\n③ 열고 나면 교장 선생님이 내 가족의 사정 때문에 전학을 막지 못했고, 정문 열쇠와 작별 선물을 남겼다는 사실이 다시 보인다.",
+      "needs": [
+       "principal_office_key"
+      ],
+      "gives": "front_gate_key",
+      "locks": 1,
+      "reveals": "교장 선생님은 내 집 사정을 알고도 붙잡지 못해, 내 별명으로 마지막 선물을 남겼다.",
+      "scene": "A worn brown wood-paneled wall, dark oak floor, a curtained side window, and a small pool of moonlight."
+     }
+    ],
+    "exit_needs": [
+     "science_room_key",
+     "principal_office_key",
+     "front_gate_key"
+    ],
+    "final": {
+     "question": "“나를 이 학교에 부른 사람은 누구였을까?”",
+     "options": [
+      "유나가 작별 인사를 하려고",
+      "도윤 선생님이 벌을 주려고",
+      "교장 선생님이 전학을 막으려고"
+     ],
+     "why": "방송실 조각에서 유나는 전학 가는 주인공을 위한 작별 방송을 녹음했다. 과학실 조각에서 도윤 선생님은 유나와 주인공을 먼저 보내려 했고, 교장실 조각에서 교장은 가족 사정 때문에 붙잡지 못했다. 따라서 현재의 초대와 작별 인사의 주체로 남는 답은 유나다.",
+     "answer": "유나가 작별 인사를 하려고",
+     "wrong_ending": "정문이 꿈쩍도 하지 않는다. “아직 내가 놓친 사람이 있나 봐.”"
+    },
+    "ending": "정문이 열리자 유나가 운동장에 서 있다. 유나는 녹음한 방송을 틀며 웃었다. “이번엔 네가 작별 인사해.” 나는 울다가 “아침밥부터 먹자”고 말했다."
+   }
+  },
+  {
+   "at": 51.3,
+   "do": "방 broadcast_room",
+   "got": "걸렸다.\n- 카세트 보관함: 정답이 '벽시계'의 글에 그대로 적혀 있다",
+   "content": {
+    "intro": "먼지뿐인 방송실인데 전기는 살아 있다. 책상 위 빨간 불이 깜빡인다. “폐교가 나보다 부지런하네.”",
+    "things": [
+     {
+      "id": "wall_clock",
+      "name": "벽시계",
+      "art": "round plastic clock, yellowed ivory face, black rim, small crack near the edge",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "11:10"
+       ]
+      },
+      "look": "“벽시계가 멈췄다. 유나가 녹음하던 때에도 이랬을까?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "broadcast_script",
+      "name": "방송 대본",
+      "art": "cream paper sheets, blue folder, curled corners, small music note sticker",
+      "spot": "wall",
+      "face": null,
+      "look": "“유나 글씨다. ‘작별 방송은 열한 시에 시작해서 십 분만 할게.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "class_photo",
+      "name": "졸업 사진",
+      "art": "wooden photo frame, faded group photo, silver corner clips, dusty glass",
+      "spot": "wall",
+      "face": null,
+      "look": "“유나는 맨 앞에서 브이 했다. 사진 찍을 땐 제일 용감했지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "tape_cabinet",
+      "name": "카세트 보관함",
+      "art": "gray metal cabinet, black keypad, red handle, peeling label corner",
+      "spot": "floor",
+      "face": null,
+      "look": "“카세트 보관함이다. 숫자판이 막고 있다.”",
+      "lock": {
+       "kind": "number",
+       "question": "“유나 방송이 끝난 시각을 네 자리로 넣자.”",
+       "options": [],
+       "clues": [
+        "wall_clock",
+        "broadcast_script"
+       ],
+       "how": "방송 대본에서 유나의 작별 방송은 열한 시에 시작해 십 분 동안 했음을 읽는다. 벽시계가 11:10에 멈춘 모습을 보고, 그 시각이 방송이 끝난 때임을 확인한다. 시각 네 자리는 1110으로 넣는다.",
+       "answer": [
+        "1110"
+       ],
+       "hints": [
+        "벽시계와 방송 대본을 다시 보자.",
+        "대본의 시작 시각과 방송 길이를 견줘 보자.",
+        "열한 시에서 십 분 뒤의 시각을 네 자리로 넣자."
+       ],
+       "wrong": "“삐익! 보관함이 삐친 소리를 낸다.”"
+      },
+      "inside": "“열렸다! 유나 목소리가 든 테이프와 과학실 열쇠가 있다.”",
+      "hidden_in": null,
+      "item": "science_room_key"
+     },
+     {
+      "id": "desk_microphone",
+      "name": "책상 마이크",
+      "art": "silver desk microphone, black mesh head, bent stand, red button",
+      "spot": "floor",
+      "face": null,
+      "look": "“내 목소리는 여기서 늘 개미만 했다. 유나는 왜 그렇게 컸지?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "rolling_chair",
+      "name": "바퀴 의자",
+      "art": "brown vinyl chair, five black wheels, torn seat edge, crooked backrest",
+      "spot": "floor",
+      "face": null,
+      "look": "“앉으면 삐걱댄다. 귀신보다 관절이 먼저 놀랄 의자다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 75.8,
+   "do": "방 broadcast_room",
+   "got": "걸렸다.\n- 카세트 보관함: 정답이 '마이크 걸이'의 글에 그대로 적혀 있다",
+   "content": {
+    "intro": "먼지뿐인 방송실인데 전기는 살아 있다. 책상 위 빨간 불이 깜빡인다. “폐교가 나보다 부지런하네.”",
+    "things": [
+     {
+      "id": "wall_clock",
+      "name": "벽시계",
+      "art": "round plastic clock, yellowed ivory face, black rim, small crack near the edge",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "11:10"
+       ]
+      },
+      "look": "“벽시계가 멈췄다. 유나가 녹음하던 때에도 이랬을까?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "broadcast_script",
+      "name": "방송 대본",
+      "art": "cream paper sheets, blue folder, curled corners, small music note sticker",
+      "spot": "wall",
+      "face": null,
+      "look": "“유나 글씨다. ‘나는 늘 세 마이크 중 가운데 걸 썼지.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "class_photo",
+      "name": "졸업 사진",
+      "art": "wooden photo frame, faded group photo, silver corner clips, dusty glass",
+      "spot": "wall",
+      "face": null,
+      "look": "“유나는 맨 앞에서 브이 했다. 사진 찍을 땐 제일 용감했지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "tape_cabinet",
+      "name": "카세트 보관함",
+      "art": "gray metal cabinet, black keypad, red handle, peeling label corner",
+      "spot": "floor",
+      "face": null,
+      "look": "“카세트 보관함이다. 숫자판이 막고 있다.”",
+      "lock": {
+       "kind": "number",
+       "question": "“유나가 쓴 마이크 번호 두 자리를 넣자.”",
+       "options": [],
+       "clues": [
+        "broadcast_script",
+        "microphone_rack"
+       ],
+       "how": "방송 대본에서 유나는 세 마이크 중 가운데 것을 썼음을 읽는다. 마이크 걸이의 글에서 작은 것부터 번호가 02, 05, 08임을 확인한다. 가운데 마이크의 번호 05를 두 자리로 넣는다.",
+       "answer": [
+        "05"
+       ],
+       "hints": [
+        "방송 대본과 마이크 걸이를 보자.",
+        "유나는 마이크 셋 중 어느 것을 썼지?",
+        "작은 것부터 적힌 세 번호 중 가운데 번호를 두 자리로 넣자."
+       ],
+       "wrong": "“삐익! 보관함이 삐친 소리를 낸다.”"
+      },
+      "inside": "“열렸다! 유나 목소리가 든 테이프와 과학실 열쇠가 있다.”",
+      "hidden_in": null,
+      "item": "science_room_key"
+     },
+     {
+      "id": "microphone_rack",
+      "name": "마이크 걸이",
+      "art": "wooden microphone rack, three black microphones, brass hooks, chipped base",
+      "spot": "floor",
+      "face": null,
+      "look": "“작은 마이크부터 02, 05, 08번이다. 크기가 딱 계단 같다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "desk_microphone",
+      "name": "책상 마이크",
+      "art": "silver desk microphone, black mesh head, bent stand, red button",
+      "spot": "floor",
+      "face": null,
+      "look": "“내 목소리는 여기서 늘 개미만 했다. 유나는 왜 그렇게 컸지?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "rolling_chair",
+      "name": "바퀴 의자",
+      "art": "brown vinyl chair, five black wheels, torn seat edge, crooked backrest",
+      "spot": "floor",
+      "face": null,
+      "look": "“앉으면 삐걱댄다. 귀신보다 관절이 먼저 놀랄 의자다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 93.8,
+   "do": "방 broadcast_room",
+   "got": "통과했다.",
+   "content": {
+    "intro": "먼지뿐인 방송실인데 전기는 살아 있다. 책상 위 빨간 불이 깜빡인다. “폐교가 나보다 부지런하네.”",
+    "things": [
+     {
+      "id": "wall_clock",
+      "name": "벽시계",
+      "art": "round plastic clock, yellowed ivory face, black rim, small crack near the edge",
+      "spot": "wall",
+      "face": null,
+      "look": "“벽시계는 멈췄다. 시간을 모르는 척하는 데는 나보다 낫다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "broadcast_script",
+      "name": "방송 대본",
+      "art": "cream paper sheets, blue folder, curled corners, small music note sticker",
+      "spot": "wall",
+      "face": null,
+      "look": "“유나 글씨다. ‘작별 방송은 열한 시에 시작할게.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "class_photo",
+      "name": "졸업 사진",
+      "art": "wooden photo frame, faded group photo, silver corner clips, dusty glass",
+      "spot": "wall",
+      "face": null,
+      "look": "“유나는 맨 앞에서 브이 했다. 사진 찍을 땐 제일 용감했지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "tape_cabinet",
+      "name": "카세트 보관함",
+      "art": "gray metal cabinet, black keypad, red handle, peeling label corner",
+      "spot": "floor",
+      "face": null,
+      "look": "“카세트 보관함이다. 숫자판이 막고 있다.”",
+      "lock": {
+       "kind": "number",
+       "question": "“유나 방송이 끝난 시각을 네 자리로 넣자.”",
+       "options": [],
+       "clues": [
+        "broadcast_script",
+        "tape_timer"
+       ],
+       "how": "방송 대본에서 작별 방송이 열한 시에 시작함을 읽는다. 테이프 타이머에서 유나의 작별 방송은 십 분짜리였음을 확인한다. 열한 시에서 십 분 뒤인 11:10을 네 자리 1110으로 넣는다.",
+       "answer": [
+        "1110"
+       ],
+       "hints": [
+        "방송 대본과 테이프 타이머를 보자.",
+        "시작 시각과 방송 길이를 견줘 보자.",
+        "열한 시에서 십 분 뒤의 시각을 네 자리로 넣자."
+       ],
+       "wrong": "“삐익! 보관함이 삐친 소리를 낸다.”"
+      },
+      "inside": "“열렸다! 유나 목소리가 든 테이프와 과학실 열쇠가 있다.”",
+      "hidden_in": null,
+      "item": "science_room_key"
+     },
+     {
+      "id": "tape_timer",
+      "name": "테이프 타이머",
+      "art": "small black tape timer, silver dial, red switch, scratched plastic case",
+      "spot": "floor",
+      "face": null,
+      "look": "“옆에 붙은 메모다. ‘유나의 작별 방송은 십 분짜리.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "desk_microphone",
+      "name": "책상 마이크",
+      "art": "silver desk microphone, black mesh head, bent stand, red button",
+      "spot": "floor",
+      "face": null,
+      "look": "“내 목소리는 여기서 늘 개미만 했다. 유나는 왜 그렇게 컸지?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "rolling_chair",
+      "name": "바퀴 의자",
+      "art": "brown vinyl chair, five black wheels, torn seat edge, crooked backrest",
+      "spot": "floor",
+      "face": null,
+      "look": "“앉으면 삐걱댄다. 귀신보다 관절이 먼저 놀랄 의자다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 113.3,
+   "do": "방 science_lab",
+   "got": "걸렸다.\n- 방의 intro 가 80자다. 75자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다",
+   "content": {
+    "intro": "과학실 문을 여니 약품 냄새 대신 비누 냄새가 난다. 누군가 여기서 오래 기다린 모양이다. “도윤 선생님, 실험보다 청소를 더 열심히 하셨네.”",
+    "things": [
+     {
+      "id": "student_drawing",
+      "name": "학생 그림",
+      "art": "white drawing paper, four simple child figures, green crayon border, taped corners",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 별",
+        "파랑 달",
+        "노랑 해",
+        "초록 잎"
+       ]
+      },
+      "look": "“그림 아래 이름이 있다. ‘유나는 빨강 별, 나는 파랑 달, 도윤 선생님은 노랑 해, 교장 선생님은 초록 잎.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "periodic_poster",
+      "name": "주기율표 포스터",
+      "art": "faded science poster, blue border, curled lower edge, torn corner",
+      "spot": "wall",
+      "face": null,
+      "look": "“외울 때마다 도망치고 싶던 표다. 오늘은 내가 먼저 도망쳐야 한다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lab_photo",
+      "name": "실험 사진",
+      "art": "black and white photo, cardboard frame, silver paper clip, faded edges",
+      "spot": "wall",
+      "face": null,
+      "look": "“도윤 선생님은 사진에서도 장갑을 꼈다. 손이 차가운 건 싫다셨지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "meeting_note",
+      "name": "모임 쪽지",
+      "art": "folded yellow note, blue ink, taped fold, smudged edge",
+      "spot": "floor",
+      "face": null,
+      "look": "“유나 쪽지다. ‘유나 먼저, 너 다음, 교장 선생님 마지막. 선생님은 모셔 올게.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "specimen_case",
+      "name": "표본 상자",
+      "art": "dark wooden specimen case, brass latch, four round pattern dials, glass lid",
+      "spot": "floor",
+      "face": null,
+      "look": "“표본 상자에 무늬 다이얼이 달렸다. 벌레보다 이게 더 무섭다.”",
+      "lock": {
+       "kind": "marks",
+       "question": "“마지막 모임의 도착 순서로 맞추자.”",
+       "options": [
+        "노랑 해",
+        "빨강 별",
+        "초록 잎",
+        "파랑 달"
+       ],
+       "clues": [
+        "student_drawing",
+        "meeting_note"
+       ],
+       "how": "학생 그림 아래 이름으로 유나는 빨강 별, 주인공은 파랑 달, 교장 선생님은 초록 잎임을 확인한다. 모임 쪽지에서 유나, 주인공, 교장 선생님 순으로 도착했음을 읽는다. 그 순서대로 빨강 별, 파랑 달, 초록 잎을 맞춘다.",
+       "answer": [
+        "빨강 별",
+        "파랑 달",
+        "초록 잎"
+       ],
+       "hints": [
+        "학생 그림과 모임 쪽지를 보자.",
+        "그림의 무늬가 누구 것인지 먼저 알아내자.",
+        "쪽지에 적힌 이름 순서를 그 사람들의 무늬 순서로 바꾸자."
+       ],
+       "wrong": "“철컥, 다이얼이 제자리로 돌아간다.”"
+      },
+      "inside": "“열렸다! 도윤 선생님 편지와 교장실 열쇠가 들어 있다.”",
+      "hidden_in": null,
+      "item": "principal_office_key"
+     },
+     {
+      "id": "wash_basin",
+      "name": "세면대",
+      "art": "white porcelain basin, chrome faucet, blue soap dish, water stained rim",
+      "spot": "floor",
+      "face": null,
+      "look": "“비누가 새것이다. 폐교인데 손 씻기는 포기 못 하셨구나.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "skeleton_model",
+      "name": "해골 모형",
+      "art": "ivory plastic skeleton, metal stand, loose jaw, faded red ribbon",
+      "spot": "floor",
+      "face": null,
+      "look": "“해골도 리본을 했다. 나보다 졸업 준비를 잘했네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 123.1,
+   "do": "방 science_lab",
+   "got": "통과했다.",
+   "content": {
+    "intro": "과학실 문을 여니 약품 냄새 대신 비누 냄새가 난다. 누군가 오래 기다린 모양이다. “도윤 선생님, 청소는 정말 열심이셨네.”",
+    "things": [
+     {
+      "id": "student_drawing",
+      "name": "학생 그림",
+      "art": "white drawing paper, four simple child figures, green crayon border, taped corners",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 별",
+        "파랑 달",
+        "노랑 해",
+        "초록 잎"
+       ]
+      },
+      "look": "“그림 아래 이름이 있다. ‘유나는 빨강 별, 나는 파랑 달, 도윤 선생님은 노랑 해, 교장 선생님은 초록 잎.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "periodic_poster",
+      "name": "주기율표 포스터",
+      "art": "faded science poster, blue border, curled lower edge, torn corner",
+      "spot": "wall",
+      "face": null,
+      "look": "“외울 때마다 도망치고 싶던 표다. 오늘은 내가 먼저 도망쳐야 한다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lab_photo",
+      "name": "실험 사진",
+      "art": "black and white photo, cardboard frame, silver paper clip, faded edges",
+      "spot": "wall",
+      "face": null,
+      "look": "“도윤 선생님은 사진에서도 장갑을 꼈다. 손이 차가운 건 싫다셨지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "meeting_note",
+      "name": "모임 쪽지",
+      "art": "folded yellow note, blue ink, taped fold, smudged edge",
+      "spot": "floor",
+      "face": null,
+      "look": "“유나 쪽지다. ‘유나 먼저, 너 다음, 교장 선생님 마지막. 선생님은 모셔 올게.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "specimen_case",
+      "name": "표본 상자",
+      "art": "dark wooden specimen case, brass latch, four round pattern dials, glass lid",
+      "spot": "floor",
+      "face": null,
+      "look": "“표본 상자에 무늬 다이얼이 달렸다. 벌레보다 이게 더 무섭다.”",
+      "lock": {
+       "kind": "marks",
+       "question": "“마지막 모임의 도착 순서로 맞추자.”",
+       "options": [
+        "노랑 해",
+        "빨강 별",
+        "초록 잎",
+        "파랑 달"
+       ],
+       "clues": [
+        "student_drawing",
+        "meeting_note"
+       ],
+       "how": "학생 그림 아래 이름으로 유나는 빨강 별, 주인공은 파랑 달, 교장 선생님은 초록 잎임을 확인한다. 모임 쪽지에서 유나, 주인공, 교장 선생님 순으로 도착했음을 읽는다. 그 순서대로 빨강 별, 파랑 달, 초록 잎을 맞춘다.",
+       "answer": [
+        "빨강 별",
+        "파랑 달",
+        "초록 잎"
+       ],
+       "hints": [
+        "학생 그림과 모임 쪽지를 보자.",
+        "그림의 무늬가 누구 것인지 먼저 알아내자.",
+        "쪽지에 적힌 이름 순서를 그 사람들의 무늬 순서로 바꾸자."
+       ],
+       "wrong": "“철컥, 다이얼이 제자리로 돌아간다.”"
+      },
+      "inside": "“열렸다! 도윤 선생님 편지와 교장실 열쇠가 들어 있다.”",
+      "hidden_in": null,
+      "item": "principal_office_key"
+     },
+     {
+      "id": "wash_basin",
+      "name": "세면대",
+      "art": "white porcelain basin, chrome faucet, blue soap dish, water stained rim",
+      "spot": "floor",
+      "face": null,
+      "look": "“비누가 새것이다. 폐교인데 손 씻기는 포기 못 하셨구나.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "skeleton_model",
+      "name": "해골 모형",
+      "art": "ivory plastic skeleton, metal stand, loose jaw, faded red ribbon",
+      "spot": "floor",
+      "face": null,
+      "look": "“해골도 리본을 했다. 나보다 졸업 준비를 잘했네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 143.9,
+   "do": "방 principal_office",
+   "got": "통과했다.",
+   "content": {
+    "intro": "교장실은 생각보다 작다. 책상 위 선물 상자만 새것처럼 반짝인다. “무서운 건 교장 선생님보다 저 상자다.”",
+    "things": [
+     {
+      "id": "principal_portrait",
+      "name": "교장 선생님 사진",
+      "art": "formal portrait in dark walnut frame, smiling old man, gold corner trim, dusty glass",
+      "spot": "wall",
+      "face": null,
+      "look": "“교장 선생님은 사진에서도 넥타이가 반듯하다. 칭찬할 땐 꼭 사탕을 주셨지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "school_flag",
+      "name": "학교 깃발",
+      "art": "folded navy school flag, brass wall hook, frayed gold trim, faded white emblem",
+      "spot": "wall",
+      "face": null,
+      "look": "“학교 깃발이다. 이제 이걸 흔들 운동회도 없겠지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "yu_na_letter",
+      "name": "유나의 편지",
+      "art": "small white envelope, pink seal, blue ink handwriting, bent corner",
+      "spot": "wall",
+      "face": null,
+      "look": "“유나 편지다. ‘교장실 화분 낙서를 보면 네 별명이 생각날 거야.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "flower_pot",
+      "name": "교장 선생님 화분",
+      "art": "terracotta flower pot, broad green leaves, white saucer, chipped painted rim",
+      "spot": "floor",
+      "face": null,
+      "look": "“화분에 낙서가 있다. ‘비 오는 날, 집을 등에 지고 느릿느릿 오는 손님.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "gift_box",
+      "name": "선물 상자",
+      "art": "navy gift box, silver word lock, white ribbon, small paper tag",
+      "spot": "floor",
+      "face": null,
+      "look": "“선물 상자가 낱말 자물쇠로 잠겼다. 내 별명을 묻는 모양이다.”",
+      "lock": {
+       "kind": "word",
+       "question": "“교장 선생님이 부른 내 별명을 넣자.”",
+       "options": [],
+       "clues": [
+        "yu_na_letter",
+        "flower_pot"
+       ],
+       "how": "유나의 편지에서 주인공의 별명은 교장실 화분 낙서와 관련 있음을 읽는다. 화분 낙서의 비 오는 날 집을 등에 지고 느릿느릿 오는 손님은 달팽이를 뜻한다. 따라서 별명으로 달팽이를 넣는다.",
+       "answer": [
+        "달팽이"
+       ],
+       "hints": [
+        "유나의 편지와 교장 선생님 화분을 보자.",
+        "편지가 가리킨 낙서는 무엇을 말할까?",
+        "집을 등에 지고 비 오는 날 나오는 동물 이름을 넣자."
+       ],
+       "wrong": "“찰칵, 자물쇠가 고개를 젓는다.”"
+      },
+      "inside": "“열렸다! 정문 열쇠와 편지가 있다. 교장 선생님도 날 못 붙잡았구나.”",
+      "hidden_in": null,
+      "item": "front_gate_key"
+     },
+     {
+      "id": "old_umbrella",
+      "name": "낡은 우산",
+      "art": "black umbrella, curved wooden handle, patched navy fabric, bent tip",
+      "spot": "floor",
+      "face": null,
+      "look": "“내 우산보다 구멍이 적다. 그건 벌써 우산이 아니라 체였다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "desk_globe",
+      "name": "책상 지구본",
+      "art": "small blue globe, brass stand, scratched wooden base, faded continents",
+      "spot": "floor",
+      "face": null,
+      "look": "“지구는 둥근데 출구는 왜 이렇게 멀지?”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 152.7,
+   "do": "시험 broadcast_room",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: wall_clock → “벽시계는 멈췄다. 시간을 모르는 척하는 데는 나보다 낫다.”\n살펴봄: class_photo → “유나는 맨 앞에서 브이 했다. 사진 찍을 땐 제일 용감했지.”\n살펴봄: broadcast_script → “유나 글씨다. ‘작별 방송은 열한 시에 시작할게.’”\n살펴봄: tape_cabinet → “카세트 보관함이다. 숫자판이 막고 있다.”\n[잠김] “유나 방송이 끝난 시각을 네 자리로 넣자.”\n(숫자 4개)\n살펴봄: desk_microphone → “내 목소리는 여기서 늘 개미만 했다. 유나는 왜 그렇게 컸지?”\n살펴봄: tape_timer → “옆에 붙은 메모다. ‘유나의 작별 방송은 십 분짜리.’”\n살펴봄: rolling_chair → “앉으면 삐걱댄다. 귀신보다 관절이 먼저 놀랄 의자다.”\n답을 넣음: tape_cabinet ← 1110 → 열렸습니다!\n“열렸다! 유나 목소리가 든 테이프와 과학실 열쇠가 있다.”\n[얻음] 과학실 열쇠\n마지막 말: [클리어]\n\n[플레이어 2] 풀었음\n살펴봄: wall_clock → “벽시계는 멈췄다. 시간을 모르는 척하는 데는 나보다 낫다.”\n살펴봄: class_photo → “유나는 맨 앞에서 브이 했다. 사진 찍을 땐 제일 용감했지.”\n살펴봄: broadcast_script → “유나 글씨다. ‘작별 방송은 열한 시에 시작할게.’”\n살펴봄: tape_cabinet → “카세트 보관함이다. 숫자판이 막고 있다.”\n[잠김] “유나 방송이 끝난 시각을 네 자리로 넣자.”\n(숫자 4개)\n살펴봄: tape_timer → “옆에 붙은 메모다. ‘유나의 작별 방송은 십 분짜리.’”\n살펴봄: desk_microphone → “내 목소리는 여기서 늘 개미만 했다. 유나는 왜 그렇게 컸지?”\n살펴봄: rolling_chair → “앉으면 삐걱댄다. 귀신보다 관절이 먼저 놀랄 의자다.”\n답을 넣음: tape_cabinet ← 1110 → 열렸습니다!\n“열렸다! 유나 목소리가 든 테이프와 과학실 열쇠가 있다.”\n[얻음] 과학실 열쇠\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: wall_clock → “벽시계는 멈췄다. 시간을 모르는 척하는 데는 나보다 낫다.”\n살펴봄: class_photo → “유나는 맨 앞에서 브이 했다. 사진 찍을 땐 제일 용감했지.”\n살펴봄: broadcast_script → “유나 글씨다. ‘작별 방송은 열한 시에 시작할게.’”\n살펴봄: tape_cabinet → “카세트 보관함이다. 숫자판이 막고 있다.”\n[잠김] “유나 방송이 끝난 시각을 네 자리로 넣자.”\n(숫자 4개)\n살펴봄: tape_timer → “옆에 붙은 메모다. ‘유나의 작별 방송은 십 분짜리.’”\n살펴봄: rolling_chair → “앉으면 삐걱댄다. 귀신보다 관절이 먼저 놀랄 의자다.”\n살펴봄: desk_microphone → “내 목소리는 여기서 늘 개미만 했다. 유나는 왜 그렇게 컸지?”\n답을 넣음: tape_cabinet ← 1110 → 열렸습니다!\n“열렸다! 유나 목소리가 든 테이프와 과학실 열쇠가 있다.”\n[얻음] 과학실 열쇠\n마지막 말: ",
+   "solved": 3
+  },
+  {
+   "at": 158.8,
+   "do": "시험 principal_office",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: principal_portrait → “교장 선생님은 사진에서도 넥타이가 반듯하다. 칭찬할 땐 꼭 사탕을 주셨지.”\n살펴봄: yu_na_letter → “유나 편지다. ‘교장실 화분 낙서를 보면 네 별명이 생각날 거야.’”\n살펴봄: school_flag → “학교 깃발이다. 이제 이걸 흔들 운동회도 없겠지.”\n살펴봄: flower_pot → “화분에 낙서가 있다. ‘비 오는 날, 집을 등에 지고 느릿느릿 오는 손님.’”\n살펴봄: old_umbrella → “내 우산보다 구멍이 적다. 그건 벌써 우산이 아니라 체였다.”\n살펴봄: desk_globe → “지구는 둥근데 출구는 왜 이렇게 멀지?”\n살펴봄: gift_box → “선물 상자가 낱말 자물쇠로 잠겼다. 내 별명을 묻는 모양이다.”\n[잠김] “교장 선생님이 부른 내 별명을 넣자.”\n(글자 3개)\n답을 넣음: gift_box ← 달팽이 → 열렸습니다!\n“열렸다! 정문 열쇠와 편지가 있다. 교장 선생님도 날 못 붙잡았구나.”\n[얻음] 정문 열쇠\n마지막 말: \n\n[플레이어 2] 풀었음\n살펴봄: principal_portrait → “교장 선생님은 사진에서도 넥타이가 반듯하다. 칭찬할 땐 꼭 사탕을 주셨지.”\n살펴봄: yu_na_letter → “유나 편지다. ‘교장실 화분 낙서를 보면 네 별명이 생각날 거야.’”\n살펴봄: school_flag → “학교 깃발이다. 이제 이걸 흔들 운동회도 없겠지.”\n살펴봄: flower_pot → “화분에 낙서가 있다. ‘비 오는 날, 집을 등에 지고 느릿느릿 오는 손님.’”\n살펴봄: old_umbrella → “내 우산보다 구멍이 적다. 그건 벌써 우산이 아니라 체였다.”\n살펴봄: desk_globe → “지구는 둥근데 출구는 왜 이렇게 멀지?”\n살펴봄: gift_box → “선물 상자가 낱말 자물쇠로 잠겼다. 내 별명을 묻는 모양이다.”\n[잠김] “교장 선생님이 부른 내 별명을 넣자.”\n(글자 3개)\n답을 넣음: gift_box ← 달팽이 → 열렸습니다!\n“열렸다! 정문 열쇠와 편지가 있다. 교장 선생님도 날 못 붙잡았구나.”\n[얻음] 정문 열쇠\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: principal_portrait → “교장 선생님은 사진에서도 넥타이가 반듯하다. 칭찬할 땐 꼭 사탕을 주셨지.”\n살펴봄: yu_na_letter → “유나 편지다. ‘교장실 화분 낙서를 보면 네 별명이 생각날 거야.’”\n살펴봄: school_flag → “학교 깃발이다. 이제 이걸 흔들 운동회도 없겠지.”\n살펴봄: flower_pot → “화분에 낙서가 있다. ‘비 오는 날, 집을 등에 지고 느릿느릿 오는 손님.’”\n살펴봄: gift_box → “선물 상자가 낱말 자물쇠로 잠겼다. 내 별명을 묻는 모양이다.”\n[잠김] “교장 선생님이 부른 내 별명을 넣자.”\n(글자 3개)\n살펴봄: desk_globe → “지구는 둥근데 출구는 왜 이렇게 멀지?”\n살펴봄: old_umbrella → “내 우산보다 구멍이 적다. 그건 벌써 우산이 아니라 체였다.”\n답을 넣음: gift_box ← 달팽이 → 열렸습니다!\n“열렸다! 정문 열쇠와 편지가 있다. 교장 선생님도 날 못 붙잡았구나.”\n[얻음] 정문 열쇠\n마지막 말: ",
+   "solved": 3
+  },
+  {
+   "at": 166.0,
+   "do": "시험 science_lab",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: student_drawing → “그림 아래 이름이 있다. ‘유나는 빨강 별, 나는 파랑 달, 도윤 선생님은 노랑 해, 교장 선생님은 초록 잎.’”\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 달, 노랑 해, 초록 잎\n살펴봄: lab_photo → “도윤 선생님은 사진에서도 장갑을 꼈다. 손이 차가운 건 싫다셨지.”\n살펴봄: periodic_poster → “외울 때마다 도망치고 싶던 표다. 오늘은 내가 먼저 도망쳐야 한다.”\n살펴봄: meeting_note → “유나 쪽지다. ‘유나 먼저, 너 다음, 교장 선생님 마지막. 선생님은 모셔 올게.’”\n살펴봄: specimen_case → “표본 상자에 무늬 다이얼이 달렸다. 벌레보다 이게 더 무섭다.”\n[잠김] “마지막 모임의 도착 순서로 맞추자.”\n보기: 노랑 해 / 빨강 별 / 초록 잎 / 파랑 달\n(다이얼 3개)\n살펴봄: wash_basin → “비누가 새것이다. 폐교인데 손 씻기는 포기 못 하셨구나.”\n살펴봄: skeleton_model → “해골도 리본을 했다. 나보다 졸업 준비를 잘했네.”\n답을 넣음: specimen_case ← 빨강 별, 파랑 달, 초록 잎 → 열렸습니다!\n“열렸다! 도윤 선생님 편지와 교장실 열쇠가 들어 있다.”\n[얻음] 교장실 열쇠\n마지막 말: [클리어]\n\n[플레이어 2] 풀었음\n살펴봄: student_drawing → “그림 아래 이름이 있다. ‘유나는 빨강 별, 나는 파랑 달, 도윤 선생님은 노랑 해, 교장 선생님은 초록 잎.’”\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 달, 노랑 해, 초록 잎\n살펴봄: lab_photo → “도윤 선생님은 사진에서도 장갑을 꼈다. 손이 차가운 건 싫다셨지.”\n살펴봄: periodic_poster → “외울 때마다 도망치고 싶던 표다. 오늘은 내가 먼저 도망쳐야 한다.”\n살펴봄: meeting_note → “유나 쪽지다. ‘유나 먼저, 너 다음, 교장 선생님 마지막. 선생님은 모셔 올게.’”\n살펴봄: skeleton_model → “해골도 리본을 했다. 나보다 졸업 준비를 잘했네.”\n살펴봄: specimen_case → “표본 상자에 무늬 다이얼이 달렸다. 벌레보다 이게 더 무섭다.”\n[잠김] “마지막 모임의 도착 순서로 맞추자.”\n보기: 노랑 해 / 빨강 별 / 초록 잎 / 파랑 달\n(다이얼 3개)\n살펴봄: wash_basin → “비누가 새것이다. 폐교인데 손 씻기는 포기 못 하셨구나.”\n답을 넣음: specimen_case ← 빨강 별, 파랑 달, 초록 잎 → 열렸습니다!\n“열렸다! 도윤 선생님 편지와 교장실 열쇠가 들어 있다.”\n[얻음] 교장실 열쇠\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: student_drawing → “그림 아래 이름이 있다. ‘유나는 빨강 별, 나는 파랑 달, 도윤 선생님은 노랑 해, 교장 선생님은 초록 잎.’”\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 달, 노랑 해, 초록 잎\n살펴봄: lab_photo → “도윤 선생님은 사진에서도 장갑을 꼈다. 손이 차가운 건 싫다셨지.”\n살펴봄: periodic_poster → “외울 때마다 도망치고 싶던 표다. 오늘은 내가 먼저 도망쳐야 한다.”\n살펴봄: meeting_note → “유나 쪽지다. ‘유나 먼저, 너 다음, 교장 선생님 마지막. 선생님은 모셔 올게.’”\n살펴봄: specimen_case → “표본 상자에 무늬 다이얼이 달렸다. 벌레보다 이게 더 무섭다.”\n[잠김] “마지막 모임의 도착 순서로 맞추자.”\n보기: 노랑 해 / 빨강 별 / 초록 잎 / 파랑 달\n(다이얼 3개)\n살펴봄: skeleton_model → “해골도 리본을 했다. 나보다 졸업 준비를 잘했네.”\n살펴봄: wash_basin → “비누가 새것이다. 폐교인데 손 씻기는 포기 못 하셨구나.”\n답을 넣음: specimen_case ← 빨강 별, 파랑 달, 초록 잎 → 열렸습니다!\n“열렸다! 도윤 선생님 편지와 교장실 열쇠가 들어 있다.”\n[얻음] 교장실 열쇠\n마지막 말: ",
+   "solved": 3
+  },
+  {
+   "at": 169.4,
+   "do": "마지막 질문 시험",
+   "got": "유나가 작별 인사를 하려고 (도윤 선생님은 벌을 주려 한 것이 아니고, 교장 선생님도 전학을 막지 못했다고 적혀 있다. 따라서 나를 부른 사람은 작별 인사를 하려던 유나이다.)\n유나가 작별 인사를 하려고 (수첩에는 유나가 전학 가는 나를 위해 작별 방송을 녹음했다고 적혀 있어, 나를 부른 이유와 가장 직접적으로 이어진다.)\n교장 선생님이 전학을 막으려고 (교장 선생님은 내 집 사정을 알고도 붙잡지 못했다고 했고, 내 별명으로 마지막 선물을 남겼다. 따라서 전학을 막고 싶어 나를 부른 사람은 교장 선생님으로 보인다.)"
+  },
+  {
+   "at": 190.2,
+   "do": "뼈대",
+   "got": "통과했다.",
+   "content": {
+    "pitches": [
+     "처음에는 폐교의 누군가가 나를 벌주려고 가뒀다고 믿는다. 방송실·과학실·교장실의 물건을 따라가면, 늘 혼자였다고 생각한 내 졸업식 날 친구와 선생님이 몰래 준비한 작별 인사가 드러나 뭉클해진다.",
+     "처음에는 새벽마다 울린 방송이 귀신의 장난이라고 믿는다. 진실은 밤 경비를 서던 전직 교사가 아이들의 마지막 목소리를 지키려 했다는 것이고, 그 다정함이 오히려 서늘하게 느껴진다.",
+     "처음에는 교장이 숨긴 비싼 물건을 찾는 줄 안다. 진실은 교장과 학생들이 서로 떠넘기던 낡은 우승컵 하나를 마지막까지 학교에 남겨 둔 것이어서 허무하게 웃게 된다."
+    ],
+    "chosen": "첫 번째 이야기. 무서운 폐교라는 첫인상을, 주인공이 잊었던 다정한 작별 인사로 뒤집어 친구에게 꼭 들려주고 싶다.",
+    "title": "새벽 방송의 마지막 손님",
+    "story": "폐교 방송실에 들어오자 문이 철컥 잠겼다. 새벽이면 건물이 철거되니 정문으로 나가야 한다. 방송부 친구 유나와 과학 선생님 도윤 선생님이 남긴 물건을 찾아 열쇠를 모아 보자. “귀신이면 제발 쉬운 문제로 내 줘.”",
+    "goal": "방송실, 과학실, 교장실의 열쇠를 모두 모아 철거 전 정문으로 나간다.",
+    "items": [
+     {
+      "id": "science_room_key",
+      "name": "과학실 열쇠"
+     },
+     {
+      "id": "principal_office_key",
+      "name": "교장실 열쇠"
+     },
+     {
+      "id": "front_gate_key",
+      "name": "정문 열쇠"
+     }
+    ],
+    "rooms": [
+     {
+      "id": "broadcast_room",
+      "name": "방송실",
+      "brief": "① 먼지 쌓인 폐교 방송실처럼 보이지만 유나가 마지막 방송을 준비하던 곳이다.\n② 유나의 대본과 테이프 타이머를 견주어, 주인공에게 남긴 방송이 끝난 시각을 알아내는 number 자물쇠를 푼다.\n③ 열고 나면 유나가 혼자 가는 주인공을 위해 작별 방송을 녹음했다는 사실과 과학실 열쇠가 다시 보인다.",
+      "needs": [],
+      "gives": "science_room_key",
+      "locks": 1,
+      "reveals": "유나는 전학 가는 나를 위해 밤 열한 시 십 분에 작별 방송을 녹음했다.",
+      "scene": "A dusty pale green wall, cracked gray tile floor, a narrow high window, and cold moonlight."
+     },
+     {
+      "id": "science_lab",
+      "name": "과학실",
+      "brief": "① 깨진 것 없는 조용한 과학실처럼 보이지만 도윤 선생님이 유나의 방송을 들으려 기다린 곳이다.\n② 그림 속 학생들의 무늬와 모임 쪽지의 도착 순서를 견주어, 마지막 모임 순서를 marks 자물쇠로 맞춘다.\n③ 열고 나면 도윤 선생님이 교장에게 부탁해 내 전학을 막을 방법을 찾았다는 편지와 교장실 열쇠가 다시 보인다.",
+      "needs": [
+       "science_room_key"
+      ],
+      "gives": "principal_office_key",
+      "locks": 1,
+      "reveals": "도윤 선생님은 유나와 나를 먼저 보내고, 교장 선생님을 마지막 모임에 부르려 했다.",
+      "scene": "A faded cream wall, dark blue linoleum floor, tall frosted windows, and thin moonlight."
+     },
+     {
+      "id": "principal_office",
+      "name": "교장실",
+      "brief": "① 엄한 교장실처럼 보이지만 교장 선생님이 전학 통지서를 붙잡고 있던 곳이다.\n② 교장 선생님의 화분 낙서와 유나의 편지를 견주어, 교장이 끝내 부르지 못한 내 별명을 word 자물쇠로 푼다.\n③ 열고 나면 교장 선생님이 내 가족의 사정 때문에 전학을 막지 못했고, 정문 열쇠와 작별 선물을 남겼다는 사실이 다시 보인다.",
+      "needs": [
+       "principal_office_key"
+      ],
+      "gives": "front_gate_key",
+      "locks": 1,
+      "reveals": "교장 선생님은 내 집 사정을 알고도 붙잡지 못해, 내 별명으로 마지막 선물을 남겼다.",
+      "scene": "A worn brown wood-paneled wall, dark oak floor, a curtained side window, and a small pool of moonlight."
+     }
+    ],
+    "exit_needs": [
+     "science_room_key",
+     "principal_office_key",
+     "front_gate_key"
+    ],
+    "final": {
+     "question": "“세 사람이 한 일 중 맞는 것은?”",
+     "options": [
+      "유나는 작별 방송을 준비했다",
+      "도윤 선생님은 나를 벌주려 했다",
+      "교장 선생님은 전학을 막았다"
+     ],
+     "why": "방송실 조각은 유나가 전학 가는 주인공을 위해 작별 방송을 녹음했다고 말한다. 과학실 조각은 도윤 선생님이 유나와 주인공을 먼저 보내려 했다고 말해 벌을 주려 했다는 선택을 지운다. 교장실 조각은 교장이 가족 사정 때문에 붙잡지 못했다고 말해 전학을 막았다는 선택도 지운다. 그러므로 유나가 작별 방송을 준비했다만 남는다.",
+     "answer": "유나는 작별 방송을 준비했다",
+     "wrong_ending": "정문이 꿈쩍도 하지 않는다. “아직 내가 놓친 사람이 있나 봐.”"
+    },
+    "ending": "정문이 열리자 유나가 운동장에 서 있다. 유나는 녹음한 방송을 틀며 웃었다. “이번엔 네가 작별 인사해.” 나는 울다가 “아침밥부터 먹자”고 말했다."
+   }
+  },
+  {
+   "at": 195.3,
+   "do": "마지막 질문 시험",
+   "got": "유나는 작별 방송을 준비했다 (수첩에 유나가 전학 가는 ‘나’를 위해 작별 방송을 녹음했다고 적혀 있으므로, 유나는 작별 방송을 준비했다.)\n유나는 작별 방송을 준비했다 (수첩에 유나가 전학 가는 나를 위해 작별 방송을 녹음했다고 적혀 있으므로 맞는 것은 첫 번째 보기다.)\n유나는 작별 방송을 준비했다 (수첩에 유나가 전학 가는 나를 위해 작별 방송을 녹음했다고 적혀 있으므로, 유나는 작별 방송을 준비했다.)"
+  }
+ ]
+}

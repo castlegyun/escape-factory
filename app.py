@@ -60,7 +60,8 @@ def make(a: Ask):
             tell({"type": "error", "text": str(e)})
         except Exception as e:
             print("제작 실패:", repr(e), flush=True)
-            tell({"type": "error", "text": "만드는 중에 문제가 생겼습니다. 한 번 더 눌러 주세요."})
+            limit = "spend limit" in str(e) or "insufficient_quota" in str(e)
+            tell({"type": "error", "text": "API 키의 사용 금액 한도에 닿아 멈췄습니다. 한도를 늘린 뒤에 다시 만들어 주세요." if limit else "만드는 중에 문제가 생겼습니다. 한 번 더 눌러 주세요."})
         finally:
             making.release()
 

@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from baseline import run_solo
-from game import Game
+from game import Game, same
 from llm import Meter
 from player import play_room
 from team import PlanFailed, pick_truth, run_team
@@ -37,7 +37,7 @@ def judge(o: dict) -> dict:
     rooms = {r.id: [] for r in g.plan.rooms}
     for (rid, _), r in zip(todo, runs):
         rooms[rid].append(r)
-    final = [x["choice"] == g.plan.final.answer for x in pick_truth(g.plan, JUDGE, m)] if g.plan.final else None
+    final = [same(x["choice"], g.plan.final.answer) for x in pick_truth(g.plan, JUDGE, m)] if g.plan.final else None
     return {"model": JUDGE, "rooms": rooms, "final": final, "usage": m.dict()}
 
 

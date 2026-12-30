@@ -135,3 +135,15 @@ def test_long_text_is_reported():
     r = next(iter(g.rooms.values()))
     r.things[0].look = "가" * (LONG["look"] + 1)
     assert any("자 안으로" in x for x in long_room(r))
+
+
+def test_empty_inside_is_reported():
+    from game import long_room
+    r = next(r for r in make(lambda d: None).rooms.values() if any(t.lock for t in r.things))
+    next(t for t in r.things if t.lock).inside = ""
+    assert any("비어 있다" in x for x in long_room(r))
+
+
+def test_same_ignores_quotes():
+    from game import same
+    assert same("내 탈출 훈련을 하려고", "“내 탈출 훈련을 하려고”") and not same("보물을 숨기려고", "나를 벌주려고")

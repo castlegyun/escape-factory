@@ -1,0 +1,2357 @@
+{
+ "prompt": "침몰하는 우주선. 의무 구역, 기관 구역, 항법 구역, 통신 구역, 도킹 구역을 지나 탈출해야 한다",
+ "level": "hard",
+ "maker": "gpt-5.6-terra",
+ "player": "gpt-5.6-luna",
+ "plan": {
+  "pitches": [
+   "동료들이 침몰하는 배를 버리고 달아났다고 믿게 된다 → 사실 동료들은 우주 고래 새끼를 어미가 있는 바다로 돌려보내려고 남았다 → 버림받은 줄 알았던 마음이 미안함과 고마움으로 바뀐다.",
+   "괴상한 고래 노래와 젖은 발자국 때문에 배에 괴물이 탔다고 믿게 된다 → 사실 주인공은 어린 시절 구조한 우주 고래를 잊고 있었고, 노래는 그 고래가 기억한 자장가다 → 무섭던 소리가 반가운 인사가 되어 뭉클하다.",
+   "선장이 귀한 보물을 찾으려고 배를 일부러 가라앉힌다고 믿게 된다 → 사실 보물 상자는 선원들이 숨긴 엄청 큰 생일 케이크 냉장고다 → 목숨 걸고 준비한 파티가 너무 과해서 어처구니없이 웃긴다."
+  ],
+  "chosen": "동료들이 위험 속에서도 남은 이유를 마지막에 다시 보게 하는 첫 번째 이야기다. 무섭고 급한 탈출의 끝에, 좋아하게 된 동료들의 다정한 선택이 남는다.",
+  "title": "물비늘호의 마지막 잠수",
+  "story": "행성 바다로 가라앉는 화물선 물비늘호의 의무 구역에 갇혔다. 복도는 물에 잠겨 문이 안 열린다. 도킹 구역의 탈출선 열쇠를 찾으려면 동료들이 남긴 다섯 물건을 모아야 한다. “이럴 때 수영장 등록했어야지.”",
+  "goal": "다섯 물건을 모아 도킹 구역의 탈출선을 열고 물비늘호에서 빠져나간다.",
+  "items": [
+   {
+    "id": "medical_tag",
+    "name": "루미의 진료 태그"
+   },
+   {
+    "id": "thrust_pin",
+    "name": "보리의 추진 핀"
+   },
+   {
+    "id": "star_chart",
+    "name": "아라의 별지도"
+   },
+   {
+    "id": "song_beacon",
+    "name": "고래 노래 비콘"
+   },
+   {
+    "id": "pod_key",
+    "name": "탈출선 열쇠"
+   }
+  ],
+  "rooms": [
+   {
+    "id": "medical_bay",
+    "name": "의무 구역",
+    "brief": "① 처음에는 물이 새는 진료실과 잠긴 약장으로 보인다. 박하 사탕만 먹는 수의사 루미가 여기서 아기 고래를 돌봤다. 자물쇠는 word형이다.\n② 아기 고래의 먹이 기록과 루미의 자장가 쪽지에서 같은 이름을 찾아 약장 낱말을 푼다.\n③ 약장을 열어 진료 태그를 얻으면, 사진 속 아기 고래가 바로 그 태그 모서리를 물고 있던 이유가 다시 보인다.",
+    "needs": [],
+    "gives": "medical_tag",
+    "locks": 1,
+    "reveals": "사진을 보니 아기 고래는 내 진료 태그를 물고 있었고, 루미가 웃고 있다.",
+    "scene": "Pale tiled walls, a grated floor, a narrow frosted window, and flickering ceiling lights fill the flooded room."
+   },
+   {
+    "id": "engine_section",
+    "name": "기관 구역",
+    "brief": "① 처음에는 뜨거운 증기가 새는 추진실과 잠긴 조절함으로 보인다. 금 간 머그컵을 아끼는 기관사 보리가 추진기를 손봤다. 자물쇠는 number형이다.\n② 세 압력계의 멈춘 바늘과 보리의 레몬사탕 포장지에 적힌 온도 순서를 견주어 조절함 숫자를 만든다.\n③ 조절함을 열어 추진 핀을 얻으면, 보리가 상승 장치를 빼고 하강 추진기를 달았다는 흔적이 다시 보인다.",
+    "needs": [
+     "medical_tag"
+    ],
+    "gives": "thrust_pin",
+    "locks": 1,
+    "reveals": "보리는 상승 장치를 빼고, 바다 쪽 하강 추진기를 새로 달아 놓았다.",
+    "scene": "Dark metal walls, a ribbed steel floor, a round porthole, and red emergency lights surround the humming chamber."
+   },
+   {
+    "id": "navigation_section",
+    "name": "항법 구역",
+    "brief": "① 처음에는 별이 보이는 조종실과 잠긴 항로함으로 보인다. 종이학을 접는 아라 선장은 낡은 황동 나침반을 늘 닦았다. 자물쇠는 order형이다.\n② 창밖 별자리의 위치와 아라가 접다 만 종이학의 점 표시를 차례로 견주어 항로함 보기를 배열한다.\n③ 항로함을 열어 별지도를 얻으면, 아라가 구조 정거장이 아닌 고래 둥지 만에 동그라미 친 것이 다시 보인다.",
+    "needs": [],
+    "gives": "star_chart",
+    "locks": 1,
+    "reveals": "아라의 별지도에는 구조 정거장 대신 고래 둥지 만이 동그라미 쳐져 있다.",
+    "scene": "Blue control-room walls, a smooth dark floor, a wide starlit window, and dim console glow light the silent space."
+   },
+   {
+    "id": "communications_section",
+    "name": "통신 구역",
+    "brief": "① 처음에는 잡음만 나는 송신실과 색 다이얼 상자로 보인다. 루미는 고래의 노래를 녹음했고, 아라는 그 소리를 매일 들었다. 자물쇠는 marks형이다.\n② 수신기 화면의 네 색 파형과 별지도 가장자리의 색 띠와 고래 그림의 점무늬를 견주어 다이얼 무늬를 맞춘다.\n③ 상자를 열어 고래 노래 비콘을 얻으면, 따라오던 소리가 우주가 아니라 바다 아래에서 올라온 것이 다시 보인다.",
+    "needs": [
+     "thrust_pin",
+     "star_chart"
+    ],
+    "gives": "song_beacon",
+    "locks": 1,
+    "reveals": "통신 녹음은 우리 배를 쫓아온 소리가 아니라, 바다 아래 고래의 노래다.",
+    "scene": "Narrow gray walls, a damp rubber floor, a blackened window, and green signal lights frame the cramped room."
+   },
+   {
+    "id": "docking_section",
+    "name": "도킹 구역",
+    "brief": "① 처음에는 탈출선 하나가 붙은 어두운 도킹 통로와 잠긴 발사함으로 보인다. 아라와 루미와 보리는 이곳에서 내 탈출선을 먼저 준비했다. 자물쇠는 word형이지만 앞 방과 다른 방식이다.\n② 비콘이 들려주는 짧은 고래 노래와 세 사람이 남긴 손그림 엽서와 탈출선 창의 낙서를 견주어 발사함 낱말을 찾는다.\n③ 발사함을 열어 탈출선 열쇠를 얻으면, 벽 사진에서 세 사람이 내 배를 가리키며 손을 흔든 이유가 다시 보인다.",
+    "needs": [
+     "song_beacon"
+    ],
+    "gives": "pod_key",
+    "locks": 1,
+    "reveals": "벽 사진에서 루미와 보리는 고래에게 손을 흔들고, 아라는 내 탈출선을 가리킨다.",
+    "scene": "White docking walls, a striped metal floor, a tall oval window, and a single amber launch light lead toward the airlock."
+   }
+  ],
+  "exit_needs": [
+   "medical_tag",
+   "thrust_pin",
+   "star_chart",
+   "song_beacon",
+   "pod_key"
+  ],
+  "final": {
+   "question": "아라 선장은 왜 물비늘호를 바다로 몰았을까?",
+   "options": [
+    "아기 고래를 어미에게 돌려주려고",
+    "고래 둥지의 보물을 찾으려고",
+    "구조 신호를 크게 보내려고",
+    "나를 혼자 시험하려고"
+   ],
+   "why": "루미는 아기 고래를 돌봤고, 보리는 하강 추진기를 달았다. 아라는 목적지를 고래 둥지 만으로 정했고, 통신 소리는 바다 아래의 큰 고래에게서 왔다. 마지막 사진은 동료들이 주인공을 먼저 탈출시키려 했음을 보여 준다. 그래서 보물을 찾거나 신호를 보내려던 일이 아니라, 새끼를 어미에게 돌려보내려는 계획만 남는다.",
+   "answer": "아기 고래를 어미에게 돌려주려고",
+   "wrong_ending": "아닌가 봐. 도킹 고리가 덜컹거려서 더는 못 누르겠다."
+  },
+  "ending": "탈출선 창으로 보니 물비늘호가 푸른 바다에 닿고, 아기 고래가 큰 고래 곁으로 헤엄친다. 아라와 루미와 보리는 다른 탈출선에서 손을 흔든다. “다음 휴가는 발 닿는 데로 가자.”"
+ },
+ "picks": [
+  {
+   "answer": "아기 고래를 어미에게 돌려주려고",
+   "picks": [
+    {
+     "reason": "모든 단서가 아기 고래를 고래 둥지 만으로 데려가 어미에게 돌려주려는 행동을 가리킨다.",
+     "choice": "아기 고래를 어미에게 돌려주려고"
+    },
+    {
+     "reason": "동료들이 남긴 기록은 아기 고래를 발견해 고래 둥지로 데려가고, 바다 아래 어미의 노래를 따라가려 했다는 뜻이다. 따라서 아라 선장은 아기 고래를 어미에게 돌려주려고 물비늘호를 바다로 몰았다.",
+     "choice": "아기 고래를 어미에게 돌려주려고"
+    },
+    {
+     "reason": "동료들은 고래 둥지로 내려가 아기 고래를 어미에게 돌려주려 했다.",
+     "choice": "아기 고래를 어미에게 돌려주려고"
+    }
+   ]
+  }
+ ],
+ "todo": [],
+ "drafts": [
+  {
+   "room": "medical_bay",
+   "turn": 1,
+   "order": "[세계관] 행성 바다로 가라앉는 화물선 물비늘호의 의무 구역에 갇혔다. 복도는 물에 잠겨 문이 안 열린다. 도킹 구역의 탈출선 열쇠를 찾으려면 동료들이 남긴 다섯 물건을 모아야 한다. “이럴 때 수영장 등록했어야지.”\n[맡은 방] 의무 구역\n[제작 지시] ① 처음에는 물이 새는 진료실과 잠긴 약장으로 보인다. 박하 사탕만 먹는 수의사 루미가 여기서 아기 고래를 돌봤다. 자물쇠는 word형이다.\n② 아기 고래의 먹이 기록과 루미의 자장가 쪽지에서 같은 이름을 찾아 약장 낱말을 푼다.\n③ 약장을 열어 진료 태그를 얻으면, 사진 속 아기 고래가 바로 그 태그 모서리를 물고 있던 이유가 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 없음\n[이 방이 줘야 하는 물건] 루미의 진료 태그 (item=medical_tag)\n[방을 풀면 수첩에 적히는 조각] 사진을 보니 아기 고래는 내 진료 태그를 물고 있었고, 루미가 웃고 있다.\n[다른 워커가 맡은 방] 기관 구역: ① 처음에는 뜨거운 증기가 새는 추진실과 잠긴 조절함으로 보인다. 금 간 머그컵을 아끼는 기관사 보리가 추진기를 손봤다. 자물쇠는 number형; 항법 구역: ① 처음에는 별이 보이는 조종실과 잠긴 항로함으로 보인다. 종이학을 접는 아라 선장은 낡은 황동 나침반을 늘 닦았다. 자물쇠는 order형이다.; 통신 구역: ① 처음에는 잡음만 나는 송신실과 색 다이얼 상자로 보인다. 루미는 고래의 노래를 녹음했고, 아라는 그 소리를 매일 들었다. 자물쇠는 marks; 도킹 구역: ① 처음에는 탈출선 하나가 붙은 어두운 도킹 통로와 잠긴 발사함으로 보인다. 아라와 루미와 보리는 이곳에서 내 탈출선을 먼저 준비했다. 자물쇠는",
+   "fix": "",
+   "content": {
+    "intro": "물이 새는 진료실 바닥이 축축하다. 복도는 물에 잠겨 문이 안 열린다. 루미가 아기 고래를 돌봤다더니 약장도 잠겼네.",
+    "things": [
+     {
+      "id": "medicine_cabinet",
+      "name": "잠긴 약장",
+      "art": "a dented white metal wall medicine cabinet with a round brass word lock, peeling paint, wet streaks, and a small red handle",
+      "spot": "wall",
+      "face": null,
+      "look": "“약병은 보이는데 문이 잠겼다. 루미는 박하 사탕만 먹더니 약장도 꽁꽁 챙겼네.”",
+      "lock": {
+       "kind": "word",
+       "question": "“아기가 먹고 루미가 부른 이름은?”",
+       "options": [],
+       "clues": [
+        "feeding_log",
+        "lullaby_note"
+       ],
+       "how": "먹이 기록에서 아기가 받아먹은 것은 초록 줄기를 간 퓌레였음을 본다. 자장가 쪽지에서 루미가 그 초록 줄기의 이름을 아기 이름으로 불렀음을 본다. 바다에서 자라는 풀을 뜻하는 두 글자 이름을 넣는다.",
+       "answer": [
+        "해초"
+       ],
+       "hints": [
+        "먹이 기록에서 아기가 받아먹은 퓌레를 다시 보자.",
+        "자장가에서 루미가 아기에게 붙인 이름의 뜻을 보자.",
+        "바다에서 자라는 풀을 뜻하는 두 글자를 넣으면 된다."
+       ],
+       "wrong": "“아니네. 아기 고래가 이걸 먹고 잠들었나?”"
+      },
+      "inside": "“열렸다! 내 진료 태그다. 사진을 보니 아기 고래는 이 태그 모서리를 물고 있었고, 루미가 웃고 있다.”",
+      "hidden_in": null,
+      "item": "medical_tag"
+     },
+     {
+      "id": "feeding_log",
+      "name": "먹이 기록판",
+      "art": "a wet plastic clipboard with a pale paper sheet, blue clip, green smears, and a tiny whale tail sticker",
+      "spot": "floor",
+      "face": null,
+      "look": "“루미의 먹이 기록이다.” ‘크릴 우유는 두 모금. 조개 육수는 고개 돌림. 초록 줄기를 간 퓌레는 한 그릇.’",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lullaby_note",
+      "name": "자장가 쪽지",
+      "art": "a folded cream paper note with wavy blue edges, a mint-green stain, and a small sleeping whale doodle",
+      "spot": "floor",
+      "face": null,
+      "look": "“박하 냄새가 나는 쪽지다.” ‘바다에서 자라는 풀이라는 뜻의 내 아가야, 이불 덮자.’ “루미는 이름도 먹이처럼 지었나 봐.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "whale_photo",
+      "name": "아기 고래 사진",
+      "art": "a faded glossy photograph in a bent silver wall frame, showing a baby whale, a smiling vet in a pale coat, and a small rectangular metal tag",
+      "spot": "wall",
+      "face": null,
+      "look": "“아기 고래가 은색 네모딱지 모서리를 물고 있다. 옆의 루미는 박하 사탕을 문 채 웃고 있네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "exam_stool",
+      "name": "진료 의자",
+      "art": "a short rolling vinyl stool with a teal cracked seat, three black caster wheels, and a crooked metal lever",
+      "spot": "floor",
+      "face": null,
+      "look": "“진료 의자다. 바퀴가 셋뿐인데도 굴러가려 한다. 나보다 탈출 의지가 세네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    [
+     "잠긴 약장: 정답이 '먹이 기록판'의 글에 그대로 적혀 있다",
+     "잠긴 약장: 정답이 '자장가 쪽지'의 글에 그대로 적혀 있다",
+     "방의 intro 가 77자다. 75자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다"
+    ],
+    []
+   ]
+  },
+  {
+   "room": "engine_section",
+   "turn": 1,
+   "order": "[세계관] 행성 바다로 가라앉는 화물선 물비늘호의 의무 구역에 갇혔다. 복도는 물에 잠겨 문이 안 열린다. 도킹 구역의 탈출선 열쇠를 찾으려면 동료들이 남긴 다섯 물건을 모아야 한다. “이럴 때 수영장 등록했어야지.”\n[맡은 방] 기관 구역\n[제작 지시] ① 처음에는 뜨거운 증기가 새는 추진실과 잠긴 조절함으로 보인다. 금 간 머그컵을 아끼는 기관사 보리가 추진기를 손봤다. 자물쇠는 number형이다.\n② 세 압력계의 멈춘 바늘과 보리의 레몬사탕 포장지에 적힌 온도 순서를 견주어 조절함 숫자를 만든다.\n③ 조절함을 열어 추진 핀을 얻으면, 보리가 상승 장치를 빼고 하강 추진기를 달았다는 흔적이 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 루미의 진료 태그\n[이 방이 줘야 하는 물건] 보리의 추진 핀 (item=thrust_pin)\n[방을 풀면 수첩에 적히는 조각] 보리는 상승 장치를 빼고, 바다 쪽 하강 추진기를 새로 달아 놓았다.\n[다른 워커가 맡은 방] 의무 구역: ① 처음에는 물이 새는 진료실과 잠긴 약장으로 보인다. 박하 사탕만 먹는 수의사 루미가 여기서 아기 고래를 돌봤다. 자물쇠는 word형이다.\n②; 항법 구역: ① 처음에는 별이 보이는 조종실과 잠긴 항로함으로 보인다. 종이학을 접는 아라 선장은 낡은 황동 나침반을 늘 닦았다. 자물쇠는 order형이다.; 통신 구역: ① 처음에는 잡음만 나는 송신실과 색 다이얼 상자로 보인다. 루미는 고래의 노래를 녹음했고, 아라는 그 소리를 매일 들었다. 자물쇠는 marks; 도킹 구역: ① 처음에는 탈출선 하나가 붙은 어두운 도킹 통로와 잠긴 발사함으로 보인다. 아라와 루미와 보리는 이곳에서 내 탈출선을 먼저 준비했다. 자물쇠는",
+   "fix": "",
+   "content": {
+    "intro": "기관 구역은 뜨거운 증기로 흐리다. 추진실 옆 조절함은 잠겼고, 복도 물이 차 다른 길은 없다. “이럴 때 수영장 등록했어야지.”",
+    "things": [
+     {
+      "id": "engine",
+      "name": "추진실",
+      "art": "a bulky steel propulsion engine, dark teal pipes, brass valves, white steam leaking from a side seam, a small lower-facing nozzle",
+      "spot": "floor",
+      "face": null,
+      "look": "“추진기가 기침하듯 증기를 뿜는다. 보리가 손본 자리인지 볼트들이 유난히 깨끗하다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "controlbox",
+      "name": "조절함",
+      "art": "a squat gray metal control box on a pedestal, round three-digit keypad, thick copper cable, damp corners, a sealed hatch",
+      "spot": "floor",
+      "face": null,
+      "look": "“두꺼운 조절함이다. 증기 속에서 이걸 만지는 건 손가락에게 너무 가혹하다.”",
+      "lock": {
+       "kind": "number",
+       "question": "“사탕을 다룬 순서의 압력은?” 세 자리.",
+       "options": [],
+       "clues": [
+        "pressurepanel",
+        "wrapper"
+       ],
+       "how": "포장지에서 보리가 사탕을 90도, 60도, 30도 순서로 다뤘음을 본다. 세 압력계에서 각 온도에 붙은 바늘 수를 찾는다. 90도는 4, 60도는 2, 30도는 8이므로 428을 넣는다.",
+       "answer": [
+        "428"
+       ],
+       "hints": [
+        "금 간 머그컵 안쪽을 다시 살펴보자.",
+        "레몬사탕 포장지의 온도와 세 압력계를 견줘 보자.",
+        "포장지에 적힌 온도 순서대로 해당 압력계 바늘 수를 읽자."
+       ],
+       "wrong": "“아니네. 조절함이 삐삐 웃는다. 기계한테 놀림받다니.”"
+      },
+      "inside": "“열렸다! 보리의 추진 핀이다. 뒤판 너머를 보니, 보리가 상승 장치를 빼고 바다 쪽 하강 추진기를 새로 달았네.”",
+      "hidden_in": null,
+      "item": "thrust_pin"
+     },
+     {
+      "id": "pressurepanel",
+      "name": "세 압력계",
+      "art": "a wall-mounted black iron panel holding three separate round pressure gauges, tarnished rims, colored pipe connectors, fixed needles",
+      "spot": "wall",
+      "face": null,
+      "look": "“바늘이 멈췄다. 90도 관은 4, 30도 관은 8, 60도 관은 2를 가리킨다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "mug",
+      "name": "금 간 머그컵",
+      "art": "a chipped cream ceramic mug on a workbench, long crack on the side, faded yellow lemon illustration, a few wrapped candies inside",
+      "spot": "floor",
+      "face": null,
+      "look": "“금은 갔지만 깨지진 않은 머그컵이다. 보리가 이걸 보면 내 손부터 꺾을 만큼 아꼈다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "wrapper",
+      "name": "레몬사탕 포장지",
+      "art": "a crumpled yellow candy wrapper, lemon slice drawing, silver foil edges, tiny oil smudge",
+      "spot": "floor",
+      "face": null,
+      "look": "“머그컵 안에 포장지가 있었다. ‘사탕은 90도 증기, 60도 물, 30도 냉각판 순으로 다룰 것.’ 보리답게 간식에도 정비 절차가 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "mug",
+      "item": null
+     },
+     {
+      "id": "safetyposter",
+      "name": "증기 안전 포스터",
+      "art": "a faded blue safety poster in a metal frame, cartoon worker wearing goggles, curling steam shapes, peeling lower corner",
+      "spot": "wall",
+      "face": null,
+      "look": "“고글을 쓰라는 포스터다. 지금은 고글보다 아가미가 더 필요하다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "mountplate",
+      "name": "추진기 결속판",
+      "art": "a heavy steel mounting plate, empty upper bolt holes, shiny new bolts along a lower bracket, salt stains on one edge",
+      "spot": "floor",
+      "face": null,
+      "look": "“조절함 뒤판이 열리자 보인다. 위쪽 상승 장치 고정구는 비었고, 바다 쪽 아래 추진기 볼트만 새것이다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "controlbox",
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    [
+     "방의 intro 가 76자다. 75자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다"
+    ],
+    []
+   ]
+  },
+  {
+   "room": "navigation_section",
+   "turn": 1,
+   "order": "[세계관] 행성 바다로 가라앉는 화물선 물비늘호의 의무 구역에 갇혔다. 복도는 물에 잠겨 문이 안 열린다. 도킹 구역의 탈출선 열쇠를 찾으려면 동료들이 남긴 다섯 물건을 모아야 한다. “이럴 때 수영장 등록했어야지.”\n[맡은 방] 항법 구역\n[제작 지시] ① 처음에는 별이 보이는 조종실과 잠긴 항로함으로 보인다. 종이학을 접는 아라 선장은 낡은 황동 나침반을 늘 닦았다. 자물쇠는 order형이다.\n② 창밖 별자리의 위치와 아라가 접다 만 종이학의 점 표시를 차례로 견주어 항로함 보기를 배열한다.\n③ 항로함을 열어 별지도를 얻으면, 아라가 구조 정거장이 아닌 고래 둥지 만에 동그라미 친 것이 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 없음\n[이 방이 줘야 하는 물건] 아라의 별지도 (item=star_chart)\n[방을 풀면 수첩에 적히는 조각] 아라의 별지도에는 구조 정거장 대신 고래 둥지 만이 동그라미 쳐져 있다.\n[다른 워커가 맡은 방] 의무 구역: ① 처음에는 물이 새는 진료실과 잠긴 약장으로 보인다. 박하 사탕만 먹는 수의사 루미가 여기서 아기 고래를 돌봤다. 자물쇠는 word형이다.\n②; 기관 구역: ① 처음에는 뜨거운 증기가 새는 추진실과 잠긴 조절함으로 보인다. 금 간 머그컵을 아끼는 기관사 보리가 추진기를 손봤다. 자물쇠는 number형; 통신 구역: ① 처음에는 잡음만 나는 송신실과 색 다이얼 상자로 보인다. 루미는 고래의 노래를 녹음했고, 아라는 그 소리를 매일 들었다. 자물쇠는 marks; 도킹 구역: ① 처음에는 탈출선 하나가 붙은 어두운 도킹 통로와 잠긴 발사함으로 보인다. 아라와 루미와 보리는 이곳에서 내 탈출선을 먼저 준비했다. 자물쇠는",
+   "fix": "",
+   "content": {
+    "intro": "별이 보이는 항법 조종실이다. 복도는 물에 잠겨 문이 안 열린다. 저 잠긴 항로함에서 아라 선장의 별지도를 찾아야 한다.",
+    "things": [
+     {
+      "id": "starglass",
+      "name": "별 관측창",
+      "art": "wide black glass viewport in a steel wall, brass rim, tiny frost specks, four glowing star points",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 별",
+        "파랑 별",
+        "초록 별",
+        "노랑 별"
+       ]
+      },
+      "look": "유리 가운데를 기준으로 별이 위, 오른쪽, 아래, 왼쪽에 하나씩 떠 있다. 숨은그림찾기는 싫은데 별까지 해야 하네.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "alarm",
+      "name": "비상 경보등",
+      "art": "red emergency alarm lamp on a wall, scratched metal cage, loose wire, faint blinking glow",
+      "spot": "wall",
+      "face": null,
+      "look": "경보등이 깜빡인다. 물비늘호가 조용한 날은 이제 없나 보다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cranes",
+      "name": "접다 만 종이학",
+      "art": "four half-folded white paper cranes on a navigation desk, creased wings, pencil smudge, one torn corner",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "초록 별",
+        "빨강 별",
+        "노랑 별",
+        "파랑 별"
+       ]
+      },
+      "look": "아라 선장이 접다 만 종이학 네 마리다. 날개마다 색 점이 있고, 왼쪽부터 접은 순서대로 놓였다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "compass",
+      "name": "황동 나침반",
+      "art": "old polished brass compass on a low console, cloudy glass, leather cord, small dent",
+      "spot": "floor",
+      "face": null,
+      "look": "아라 선장이 매일 닦던 황동 나침반이다. 이렇게 반짝이는데도 바다는 못 피했네.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "routebox",
+      "name": "항로함",
+      "art": "dark blue steel route case on a bolted pedestal, four rotating label slots, whale-shaped latch, salt stains",
+      "spot": "floor",
+      "face": null,
+      "look": "항로함에는 네 항로 이름을 놓는 칸이 있다. 아라 선장이 별을 보고 정한 순서가 필요하겠지.",
+      "lock": {
+       "kind": "order",
+       "question": "“종이학 순서대로 별이 있는 항로를 놓아.”",
+       "options": [
+        "동쪽 항로",
+        "남쪽 항로",
+        "서쪽 항로",
+        "북쪽 항로"
+       ],
+       "clues": [
+        "starglass",
+        "cranes"
+       ],
+       "how": "관측창의 별은 위, 오른쪽, 아래, 왼쪽 순서로 빨강, 파랑, 초록, 노랑이다. 따라서 빨강은 북쪽, 파랑은 동쪽, 초록은 남쪽, 노랑은 서쪽이다. 종이학의 점은 초록, 빨강, 노랑, 파랑 순서다. 그러므로 항로함에는 남쪽, 북쪽, 서쪽, 동쪽 항로를 차례로 놓는다.",
+       "answer": [
+        "남쪽 항로",
+        "북쪽 항로",
+        "서쪽 항로",
+        "동쪽 항로"
+       ],
+       "hints": [
+        "별 관측창에서 각 색 별이 어느 방향에 있는지 봐야겠다.",
+        "종이학 날개의 색 점과 관측창의 같은 색 별을 견줘 보자.",
+        "종이학의 왼쪽부터 순서를 따라, 그 색 별이 있는 방향의 항로를 놓으면 된다."
+       ],
+       "wrong": "항로함이 삐걱대며 항로판을 다시 흩트린다. “아라 선장, 이건 아닌가 봐요.”"
+      },
+      "inside": "열렸다! 아라의 별지도다. 구조 정거장 대신 고래 둥지 만에 동그라미가 쳐져 있다.",
+      "hidden_in": null,
+      "item": "star_chart"
+     },
+     {
+      "id": "pilot_chair",
+      "name": "조종 의자",
+      "art": "worn navy pilot chair bolted to the floor, cracked armrest, faded headrest, tangled safety belt",
+      "spot": "floor",
+      "face": null,
+      "look": "조종 의자가 내 쪽으로 기울어 있다. 앉으면 멋있겠지만, 지금은 멀미만 더 날 것 같다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    []
+   ]
+  },
+  {
+   "room": "communications_section",
+   "turn": 1,
+   "order": "[세계관] 행성 바다로 가라앉는 화물선 물비늘호의 의무 구역에 갇혔다. 복도는 물에 잠겨 문이 안 열린다. 도킹 구역의 탈출선 열쇠를 찾으려면 동료들이 남긴 다섯 물건을 모아야 한다. “이럴 때 수영장 등록했어야지.”\n[맡은 방] 통신 구역\n[제작 지시] ① 처음에는 잡음만 나는 송신실과 색 다이얼 상자로 보인다. 루미는 고래의 노래를 녹음했고, 아라는 그 소리를 매일 들었다. 자물쇠는 marks형이다.\n② 수신기 화면의 네 색 파형과 별지도 가장자리의 색 띠와 고래 그림의 점무늬를 견주어 다이얼 무늬를 맞춘다.\n③ 상자를 열어 고래 노래 비콘을 얻으면, 따라오던 소리가 우주가 아니라 바다 아래에서 올라온 것이 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 보리의 추진 핀, 아라의 별지도\n[이 방이 줘야 하는 물건] 고래 노래 비콘 (item=song_beacon)\n[방을 풀면 수첩에 적히는 조각] 통신 녹음은 우리 배를 쫓아온 소리가 아니라, 바다 아래 고래의 노래다.\n[다른 워커가 맡은 방] 의무 구역: ① 처음에는 물이 새는 진료실과 잠긴 약장으로 보인다. 박하 사탕만 먹는 수의사 루미가 여기서 아기 고래를 돌봤다. 자물쇠는 word형이다.\n②; 기관 구역: ① 처음에는 뜨거운 증기가 새는 추진실과 잠긴 조절함으로 보인다. 금 간 머그컵을 아끼는 기관사 보리가 추진기를 손봤다. 자물쇠는 number형; 항법 구역: ① 처음에는 별이 보이는 조종실과 잠긴 항로함으로 보인다. 종이학을 접는 아라 선장은 낡은 황동 나침반을 늘 닦았다. 자물쇠는 order형이다.; 도킹 구역: ① 처음에는 탈출선 하나가 붙은 어두운 도킹 통로와 잠긴 발사함으로 보인다. 아라와 루미와 보리는 이곳에서 내 탈출선을 먼저 준비했다. 자물쇠는",
+   "fix": "",
+   "content": {
+    "intro": "통신 구역 송신실에 들어왔다. 복도 물이 문을 막아서, 여기서 고래 노래 비콘을 찾아야 한다. “이럴 때 수영장 등록했어야지.”",
+    "things": [
+     {
+      "id": "receiver",
+      "name": "수신기",
+      "art": "A bolted steel radio receiver with a scratched dark screen, thick speaker grille, side knobs, and a dangling antenna cable.",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 해",
+        "파랑 달",
+        "노랑 잎",
+        "초록 물방울"
+       ]
+      },
+      "look": "수신기 화면에 네 색 파형이 왼쪽부터 줄 섰다. 루미가 녹음했고 아라가 매일 들은 소리다. 아라의 별지도 가장자리 띠와 같은 색이다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "whale_chart",
+      "name": "고래 그림",
+      "art": "A faded laminated whale illustration pinned to a wall, with curled corners, blue water stains, and a tiny submarine sketch in one corner.",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "초록 잎",
+        "노랑 해",
+        "보라 별",
+        "파랑 물방울"
+       ]
+      },
+      "look": "루미가 그린 고래다. 꼬리엔 노랑 해, 지느러미엔 파랑 물방울, 배엔 보라 별, 머리엔 초록 잎이 찍혔다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "starmap",
+      "name": "아라의 별지도",
+      "art": "A folded paper star map on a metal table, with hand-drawn constellations, creased edges, and a brass clip holding one corner.",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 잎",
+        "빨강 별",
+        "초록 달",
+        "파랑 물방울"
+       ]
+      },
+      "look": "아라의 별지도다. 가장자리 빨강 띠는 꼬리, 파랑 띠는 지느러미, 노랑 띠는 배, 초록 띠는 머리를 가리킨다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "dial_box",
+      "name": "색 다이얼 상자",
+      "art": "A compact waterproof alloy box with four round dial sockets, rubber seals, corner bolts, and a small whale-shaped handle.",
+      "spot": "floor",
+      "face": null,
+      "look": "손잡이가 고래 꼬리 모양이다. 안쪽에서 작은 기계가 달그락거린다.",
+      "lock": {
+       "kind": "marks",
+       "question": "루미가 녹음한 고래 노래 무늬 네 개를 차례로 맞춰라.",
+       "options": [
+        "노랑 잎",
+        "노랑 해",
+        "보라 별",
+        "초록 잎",
+        "파랑 물방울",
+        "파랑 별"
+       ],
+       "clues": [
+        "receiver",
+        "starmap",
+        "whale_chart"
+       ],
+       "how": "수신기 화면에서 파형의 색 순서를 왼쪽부터 읽는다. 별지도로 각 색이 고래의 어느 부분을 가리키는지 찾는다. 고래 그림에서 그 부분의 점무늬를 순서대로 골라 다이얼에 맞춘다.",
+       "answer": [
+        "노랑 해",
+        "파랑 물방울",
+        "보라 별",
+        "초록 잎"
+       ],
+       "hints": [
+        "수신기 화면의 파형은 왼쪽부터 읽어 봐야겠다.",
+        "별지도의 색 띠가 고래 그림의 어느 부분을 가리키는지 보자.",
+        "파형 색 순서에서 고래 부분을 찾고, 그곳의 점무늬를 다이얼에 넣으면 된다."
+       ],
+       "wrong": "다이얼이 삐익 울며 제자리로 돌아가고, 나는 “고래도 이건 싫대.”라고 중얼거린다."
+      },
+      "inside": "열렸다! 고래 노래 비콘이다. 비콘 화면이 따라오던 소리가 우주가 아니라 바다 아래에서 올라온다고 보여 준다.",
+      "hidden_in": null,
+      "item": "song_beacon"
+     },
+     {
+      "id": "mint_mug",
+      "name": "빈 머그컵",
+      "art": "A cracked ceramic mug on a low crate, with pale green residue, a chipped rim, and a bent little spoon beside it.",
+      "spot": "floor",
+      "face": null,
+      "look": "루미의 빈 머그컵이다. 박하 냄새가 너무 세다. “이건 차가 아니라 치약 국물인데.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    []
+   ]
+  },
+  {
+   "room": "docking_section",
+   "turn": 1,
+   "order": "[세계관] 행성 바다로 가라앉는 화물선 물비늘호의 의무 구역에 갇혔다. 복도는 물에 잠겨 문이 안 열린다. 도킹 구역의 탈출선 열쇠를 찾으려면 동료들이 남긴 다섯 물건을 모아야 한다. “이럴 때 수영장 등록했어야지.”\n[맡은 방] 도킹 구역\n[제작 지시] ① 처음에는 탈출선 하나가 붙은 어두운 도킹 통로와 잠긴 발사함으로 보인다. 아라와 루미와 보리는 이곳에서 내 탈출선을 먼저 준비했다. 자물쇠는 word형이지만 앞 방과 다른 방식이다.\n② 비콘이 들려주는 짧은 고래 노래와 세 사람이 남긴 손그림 엽서와 탈출선 창의 낙서를 견주어 발사함 낱말을 찾는다.\n③ 발사함을 열어 탈출선 열쇠를 얻으면, 벽 사진에서 세 사람이 내 배를 가리키며 손을 흔든 이유가 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 고래 노래 비콘\n[이 방이 줘야 하는 물건] 탈출선 열쇠 (item=pod_key)\n[방을 풀면 수첩에 적히는 조각] 벽 사진에서 루미와 보리는 고래에게 손을 흔들고, 아라는 내 탈출선을 가리킨다.\n[다른 워커가 맡은 방] 의무 구역: ① 처음에는 물이 새는 진료실과 잠긴 약장으로 보인다. 박하 사탕만 먹는 수의사 루미가 여기서 아기 고래를 돌봤다. 자물쇠는 word형이다.\n②; 기관 구역: ① 처음에는 뜨거운 증기가 새는 추진실과 잠긴 조절함으로 보인다. 금 간 머그컵을 아끼는 기관사 보리가 추진기를 손봤다. 자물쇠는 number형; 항법 구역: ① 처음에는 별이 보이는 조종실과 잠긴 항로함으로 보인다. 종이학을 접는 아라 선장은 낡은 황동 나침반을 늘 닦았다. 자물쇠는 order형이다.; 통신 구역: ① 처음에는 잡음만 나는 송신실과 색 다이얼 상자로 보인다. 루미는 고래의 노래를 녹음했고, 아라는 그 소리를 매일 들었다. 자물쇠는 marks",
+   "fix": "",
+   "content": {
+    "intro": "도킹 통로 끝에 내 탈출선이 붙어 있다. 복도는 물에 잠겨 문이 안 열린다. 발사함을 열어야 한다. “수영장 등록했어야지.”",
+    "things": [
+     {
+      "id": "whale_beacon",
+      "name": "고래 노래 비콘",
+      "art": "a squat waterproof metal beacon on a floor stand, scratched navy casing, round speaker grill, tiny blinking lens",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 물방울",
+        "빨강 물방울",
+        "초록 물방울"
+       ]
+      },
+      "look": "“비콘에서 짧은 고래 노래가 세 번 울린다. 불빛도 차례로 깜빡인다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "ara_postcard",
+      "name": "아라의 손그림 엽서",
+      "art": "a damp paper postcard on a low crate, folded paper-crane drawing, blue ink smudge, torn corner",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 별"
+       ]
+      },
+      "look": "“아라의 엽서다. ‘파란 신호를 들으면 꼬리에 별이 있는 고래가 온다.’ 종이학도 그렸다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lumi_postcard",
+      "name": "루미의 손그림 엽서",
+      "art": "a damp paper postcard on a low crate, mint-candy wrapper drawing, red crayon edge, curled corner",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 달"
+       ]
+      },
+      "look": "“루미의 엽서다. ‘빨간 신호를 들으면 이마에 달이 있는 고래가 온다.’ 민트 냄새가 난다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bori_postcard",
+      "name": "보리의 손그림 엽서",
+      "art": "a damp paper postcard on a low crate, cracked mug drawing, green pencil shading, water-stained edge",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "초록 잎"
+       ]
+      },
+      "look": "“보리의 엽서다. ‘초록 신호를 들으면 지느러미에 잎이 있는 고래가 온다.’ 머그컵은 또 금이 갔다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "pod_window",
+      "name": "탈출선 창 낙서",
+      "art": "a round escape-pod window with a chipped metal rim, fogged glass, finger-smudged outlines of two whales",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 별",
+        "빨강 달",
+        "초록 잎",
+        "파랑 달",
+        "빨강 잎",
+        "초록 별"
+       ]
+      },
+      "look": "“왼쪽 고래는 꼬리, 이마, 지느러미에 무늬가 하나씩 있다. 오른쪽 고래도 같은 곳에 다른 무늬가 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "launch_case",
+      "name": "잠긴 발사함",
+      "art": "a heavy orange emergency launch case on the floor, black latches, rubber seal, small recessed word lock",
+      "spot": "floor",
+      "face": null,
+      "look": "“발사함이다. 이 안에 내 탈출선 열쇠가 있겠지. 제발 물고기 사료만 아니어라.”",
+      "lock": {
+       "kind": "word",
+       "question": "“노래 고래를 부르는 이름은?”",
+       "options": [],
+       "clues": [
+        "whale_beacon",
+        "ara_postcard",
+        "lumi_postcard",
+        "bori_postcard",
+        "pod_window"
+       ],
+       "how": "비콘의 파랑, 빨강, 초록 불빛을 엽서와 견준다. 파랑은 별, 빨강은 달, 초록은 잎 무늬를 부른다. 창의 왼쪽 고래만 세 무늬를 모두 가졌고, 비콘 순서대로 읽으면 별달잎이다.",
+       "answer": [
+        "별달잎"
+       ],
+       "hints": [
+        "비콘이 깜빡인 색 순서를 다시 보자.",
+        "엽서마다 신호 색과 고래 무늬 하나를 짝지어 준다.",
+        "세 무늬가 모두 있는 고래를 창에서 찾고, 노래 순서로 읽자."
+       ],
+       "wrong": "“아니네. 고래가 내 발음을 싫어하나?”"
+      },
+      "inside": "“열렸다! 탈출선 열쇠다. 뚜껑 안쪽 핀이 빠지며 벽 사진도 펼쳐졌다.”",
+      "hidden_in": null,
+      "item": "pod_key"
+     },
+     {
+      "id": "wall_photo",
+      "name": "펼쳐진 벽 사진",
+      "art": "a folded waterproof crew photograph pinned to a wall panel, faded blue border, bent metal pin",
+      "spot": "wall",
+      "face": null,
+      "look": "“사진 속 아라는 내 탈출선을 가리킨다. 루미와 보리는 고래에게 손을 흔든다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "launch_case",
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    [
+     "잠긴 발사함: 정답이 '탈출선 창 낙서'의 글에 그대로 적혀 있다",
+     "방의 intro 가 82자다. 75자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다"
+    ],
+    []
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "room": "medical_bay",
+   "turn": 1,
+   "solved": 2,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [
+      {
+       "thing": "medicine_cabinet",
+       "value": "미역"
+      }
+     ],
+     "log": [
+      {
+       "do": "살펴봄: medicine_cabinet",
+       "got": "“약병은 보이는데 문이 잠겼다. 루미는 박하 사탕만 먹더니 약장도 꽁꽁 챙겼네.”\n[잠김] “아기가 먹고 루미가 부른 이름은?”\n(글자 2개)"
+      },
+      {
+       "do": "살펴봄: lullaby_note",
+       "got": "“박하 냄새가 나는 쪽지다.” ‘바다에서 자라는 풀이라는 뜻의 내 아가야, 이불 덮자.’ “루미는 이름도 먹이처럼 지었나 봐.”"
+      },
+      {
+       "do": "살펴봄: feeding_log",
+       "got": "“루미의 먹이 기록이다.” ‘크릴 우유는 두 모금. 조개 육수는 고개 돌림. 초록 줄기를 간 퓌레는 한 그릇.’"
+      },
+      {
+       "do": "살펴봄: whale_photo",
+       "got": "“아기 고래가 은색 네모딱지 모서리를 물고 있다. 옆의 루미는 박하 사탕을 문 채 웃고 있네.”"
+      },
+      {
+       "do": "살펴봄: exam_stool",
+       "got": "“진료 의자다. 바퀴가 셋뿐인데도 굴러가려 한다. 나보다 탈출 의지가 세네.”"
+      },
+      {
+       "do": "답을 넣음: medicine_cabinet ← 미역",
+       "got": "맞지 않습니다. “아니네. 아기 고래가 이걸 먹고 잠들었나?”"
+      },
+      {
+       "do": "답을 넣음: medicine_cabinet ← 해초",
+       "got": "열렸습니다!\n“열렸다! 내 진료 태그다. 사진을 보니 아기 고래는 이 태그 모서리를 물고 있었고, 루미가 웃고 있다.”\n[얻음] 루미의 진료 태그"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": false,
+     "locks": 1,
+     "opened": 0,
+     "acts": 7,
+     "wrong": [
+      {
+       "thing": "medicine_cabinet",
+       "value": "미역"
+      },
+      {
+       "thing": "medicine_cabinet",
+       "value": "파래"
+      }
+     ],
+     "log": [
+      {
+       "do": "살펴봄: medicine_cabinet",
+       "got": "“약병은 보이는데 문이 잠겼다. 루미는 박하 사탕만 먹더니 약장도 꽁꽁 챙겼네.”\n[잠김] “아기가 먹고 루미가 부른 이름은?”\n(글자 2개)"
+      },
+      {
+       "do": "살펴봄: feeding_log",
+       "got": "“루미의 먹이 기록이다.” ‘크릴 우유는 두 모금. 조개 육수는 고개 돌림. 초록 줄기를 간 퓌레는 한 그릇.’"
+      },
+      {
+       "do": "살펴봄: whale_photo",
+       "got": "“아기 고래가 은색 네모딱지 모서리를 물고 있다. 옆의 루미는 박하 사탕을 문 채 웃고 있네.”"
+      },
+      {
+       "do": "살펴봄: lullaby_note",
+       "got": "“박하 냄새가 나는 쪽지다.” ‘바다에서 자라는 풀이라는 뜻의 내 아가야, 이불 덮자.’ “루미는 이름도 먹이처럼 지었나 봐.”"
+      },
+      {
+       "do": "살펴봄: exam_stool",
+       "got": "“진료 의자다. 바퀴가 셋뿐인데도 굴러가려 한다. 나보다 탈출 의지가 세네.”"
+      },
+      {
+       "do": "답을 넣음: medicine_cabinet ← 미역",
+       "got": "맞지 않습니다. “아니네. 아기 고래가 이걸 먹고 잠들었나?”"
+      },
+      {
+       "do": "답을 넣음: medicine_cabinet ← 파래",
+       "got": "맞지 않습니다. “아니네. 아기 고래가 이걸 먹고 잠들었나?”"
+      }
+     ],
+     "said": "약장 자물쇠의 답이 무엇인지 헷갈렸습니다. ‘바다에서 자라는 풀’이라는 단서만으로는 미역·파래 등 여러 답이 가능해 풀지 못했습니다."
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [
+      {
+       "thing": "medicine_cabinet",
+       "value": "켈프"
+      }
+     ],
+     "log": [
+      {
+       "do": "살펴봄: feeding_log",
+       "got": "“루미의 먹이 기록이다.” ‘크릴 우유는 두 모금. 조개 육수는 고개 돌림. 초록 줄기를 간 퓌레는 한 그릇.’"
+      },
+      {
+       "do": "살펴봄: lullaby_note",
+       "got": "“박하 냄새가 나는 쪽지다.” ‘바다에서 자라는 풀이라는 뜻의 내 아가야, 이불 덮자.’ “루미는 이름도 먹이처럼 지었나 봐.”"
+      },
+      {
+       "do": "살펴봄: medicine_cabinet",
+       "got": "“약병은 보이는데 문이 잠겼다. 루미는 박하 사탕만 먹더니 약장도 꽁꽁 챙겼네.”\n[잠김] “아기가 먹고 루미가 부른 이름은?”\n(글자 2개)"
+      },
+      {
+       "do": "살펴봄: whale_photo",
+       "got": "“아기 고래가 은색 네모딱지 모서리를 물고 있다. 옆의 루미는 박하 사탕을 문 채 웃고 있네.”"
+      },
+      {
+       "do": "살펴봄: exam_stool",
+       "got": "“진료 의자다. 바퀴가 셋뿐인데도 굴러가려 한다. 나보다 탈출 의지가 세네.”"
+      },
+      {
+       "do": "답을 넣음: medicine_cabinet ← 켈프",
+       "got": "맞지 않습니다. “아니네. 아기 고래가 이걸 먹고 잠들었나?”"
+      },
+      {
+       "do": "답을 넣음: medicine_cabinet ← 해초",
+       "got": "열렸습니다!\n“열렸다! 내 진료 태그다. 사진을 보니 아기 고래는 이 태그 모서리를 물고 있었고, 루미가 웃고 있다.”\n[얻음] 루미의 진료 태그"
+      }
+     ],
+     "said": ""
+    }
+   ]
+  },
+  {
+   "room": "engine_section",
+   "turn": 1,
+   "solved": 3,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: controlbox",
+       "got": "“두꺼운 조절함이다. 증기 속에서 이걸 만지는 건 손가락에게 너무 가혹하다.”\n[잠김] “사탕을 다룬 순서의 압력은?” 세 자리.\n(숫자 3개)"
+      },
+      {
+       "do": "살펴봄: engine",
+       "got": "“추진기가 기침하듯 증기를 뿜는다. 보리가 손본 자리인지 볼트들이 유난히 깨끗하다.”"
+      },
+      {
+       "do": "살펴봄: pressurepanel",
+       "got": "“바늘이 멈췄다. 90도 관은 4, 30도 관은 8, 60도 관은 2를 가리킨다.”"
+      },
+      {
+       "do": "살펴봄: safetyposter",
+       "got": "“고글을 쓰라는 포스터다. 지금은 고글보다 아가미가 더 필요하다.”"
+      },
+      {
+       "do": "살펴봄: mug",
+       "got": "“금은 갔지만 깨지진 않은 머그컵이다. 보리가 이걸 보면 내 손부터 꺾을 만큼 아꼈다.”"
+      },
+      {
+       "do": "살펴봄: wrapper",
+       "got": "“머그컵 안에 포장지가 있었다. ‘사탕은 90도 증기, 60도 물, 30도 냉각판 순으로 다룰 것.’ 보리답게 간식에도 정비 절차가 있다.”"
+      },
+      {
+       "do": "답을 넣음: controlbox ← 428",
+       "got": "열렸습니다!\n“열렸다! 보리의 추진 핀이다. 뒤판 너머를 보니, 보리가 상승 장치를 빼고 바다 쪽 하강 추진기를 새로 달았네.”\n[얻음] 보리의 추진 핀"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: controlbox",
+       "got": "“두꺼운 조절함이다. 증기 속에서 이걸 만지는 건 손가락에게 너무 가혹하다.”\n[잠김] “사탕을 다룬 순서의 압력은?” 세 자리.\n(숫자 3개)"
+      },
+      {
+       "do": "살펴봄: engine",
+       "got": "“추진기가 기침하듯 증기를 뿜는다. 보리가 손본 자리인지 볼트들이 유난히 깨끗하다.”"
+      },
+      {
+       "do": "살펴봄: pressurepanel",
+       "got": "“바늘이 멈췄다. 90도 관은 4, 30도 관은 8, 60도 관은 2를 가리킨다.”"
+      },
+      {
+       "do": "살펴봄: safetyposter",
+       "got": "“고글을 쓰라는 포스터다. 지금은 고글보다 아가미가 더 필요하다.”"
+      },
+      {
+       "do": "살펴봄: mug",
+       "got": "“금은 갔지만 깨지진 않은 머그컵이다. 보리가 이걸 보면 내 손부터 꺾을 만큼 아꼈다.”"
+      },
+      {
+       "do": "살펴봄: wrapper",
+       "got": "“머그컵 안에 포장지가 있었다. ‘사탕은 90도 증기, 60도 물, 30도 냉각판 순으로 다룰 것.’ 보리답게 간식에도 정비 절차가 있다.”"
+      },
+      {
+       "do": "답을 넣음: controlbox ← 428",
+       "got": "열렸습니다!\n“열렸다! 보리의 추진 핀이다. 뒤판 너머를 보니, 보리가 상승 장치를 빼고 바다 쪽 하강 추진기를 새로 달았네.”\n[얻음] 보리의 추진 핀"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: engine",
+       "got": "“추진기가 기침하듯 증기를 뿜는다. 보리가 손본 자리인지 볼트들이 유난히 깨끗하다.”"
+      },
+      {
+       "do": "살펴봄: pressurepanel",
+       "got": "“바늘이 멈췄다. 90도 관은 4, 30도 관은 8, 60도 관은 2를 가리킨다.”"
+      },
+      {
+       "do": "살펴봄: controlbox",
+       "got": "“두꺼운 조절함이다. 증기 속에서 이걸 만지는 건 손가락에게 너무 가혹하다.”\n[잠김] “사탕을 다룬 순서의 압력은?” 세 자리.\n(숫자 3개)"
+      },
+      {
+       "do": "살펴봄: mug",
+       "got": "“금은 갔지만 깨지진 않은 머그컵이다. 보리가 이걸 보면 내 손부터 꺾을 만큼 아꼈다.”"
+      },
+      {
+       "do": "살펴봄: safetyposter",
+       "got": "“고글을 쓰라는 포스터다. 지금은 고글보다 아가미가 더 필요하다.”"
+      },
+      {
+       "do": "살펴봄: wrapper",
+       "got": "“머그컵 안에 포장지가 있었다. ‘사탕은 90도 증기, 60도 물, 30도 냉각판 순으로 다룰 것.’ 보리답게 간식에도 정비 절차가 있다.”"
+      },
+      {
+       "do": "답을 넣음: controlbox ← 428",
+       "got": "열렸습니다!\n“열렸다! 보리의 추진 핀이다. 뒤판 너머를 보니, 보리가 상승 장치를 빼고 바다 쪽 하강 추진기를 새로 달았네.”\n[얻음] 보리의 추진 핀"
+      }
+     ],
+     "said": ""
+    }
+   ]
+  },
+  {
+   "room": "navigation_section",
+   "turn": 1,
+   "solved": 3,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 8,
+     "wrong": [
+      {
+       "thing": "routebox",
+       "value": "남쪽 항로, 서쪽 항로, 북쪽 항로, 동쪽 항로"
+      }
+     ],
+     "log": [
+      {
+       "do": "살펴봄: starglass",
+       "got": "유리 가운데를 기준으로 별이 위, 오른쪽, 아래, 왼쪽에 하나씩 떠 있다. 숨은그림찾기는 싫은데 별까지 해야 하네.\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 별, 초록 별, 노랑 별"
+      },
+      {
+       "do": "살펴봄: cranes",
+       "got": "아라 선장이 접다 만 종이학 네 마리다. 날개마다 색 점이 있고, 왼쪽부터 접은 순서대로 놓였다.\n[그림] 무늬가 왼쪽부터 초록 별, 빨강 별, 노랑 별, 파랑 별"
+      },
+      {
+       "do": "살펴봄: alarm",
+       "got": "경보등이 깜빡인다. 물비늘호가 조용한 날은 이제 없나 보다."
+      },
+      {
+       "do": "살펴봄: compass",
+       "got": "아라 선장이 매일 닦던 황동 나침반이다. 이렇게 반짝이는데도 바다는 못 피했네."
+      },
+      {
+       "do": "살펴봄: pilot_chair",
+       "got": "조종 의자가 내 쪽으로 기울어 있다. 앉으면 멋있겠지만, 지금은 멀미만 더 날 것 같다."
+      },
+      {
+       "do": "살펴봄: routebox",
+       "got": "항로함에는 네 항로 이름을 놓는 칸이 있다. 아라 선장이 별을 보고 정한 순서가 필요하겠지.\n[잠김] “종이학 순서대로 별이 있는 항로를 놓아.”\n보기: 동쪽 항로 / 남쪽 항로 / 서쪽 항로 / 북쪽 항로"
+      },
+      {
+       "do": "답을 넣음: routebox ← 남쪽 항로, 서쪽 항로, 북쪽 항로, 동쪽 항로",
+       "got": "맞지 않습니다. 항로함이 삐걱대며 항로판을 다시 흩트린다. “아라 선장, 이건 아닌가 봐요.”"
+      },
+      {
+       "do": "답을 넣음: routebox ← 남쪽 항로, 북쪽 항로, 서쪽 항로, 동쪽 항로",
+       "got": "열렸습니다!\n열렸다! 아라의 별지도다. 구조 정거장 대신 고래 둥지 만에 동그라미가 쳐져 있다.\n[얻음] 아라의 별지도"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: starglass",
+       "got": "유리 가운데를 기준으로 별이 위, 오른쪽, 아래, 왼쪽에 하나씩 떠 있다. 숨은그림찾기는 싫은데 별까지 해야 하네.\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 별, 초록 별, 노랑 별"
+      },
+      {
+       "do": "살펴봄: cranes",
+       "got": "아라 선장이 접다 만 종이학 네 마리다. 날개마다 색 점이 있고, 왼쪽부터 접은 순서대로 놓였다.\n[그림] 무늬가 왼쪽부터 초록 별, 빨강 별, 노랑 별, 파랑 별"
+      },
+      {
+       "do": "살펴봄: alarm",
+       "got": "경보등이 깜빡인다. 물비늘호가 조용한 날은 이제 없나 보다."
+      },
+      {
+       "do": "살펴봄: compass",
+       "got": "아라 선장이 매일 닦던 황동 나침반이다. 이렇게 반짝이는데도 바다는 못 피했네."
+      },
+      {
+       "do": "살펴봄: pilot_chair",
+       "got": "조종 의자가 내 쪽으로 기울어 있다. 앉으면 멋있겠지만, 지금은 멀미만 더 날 것 같다."
+      },
+      {
+       "do": "살펴봄: routebox",
+       "got": "항로함에는 네 항로 이름을 놓는 칸이 있다. 아라 선장이 별을 보고 정한 순서가 필요하겠지.\n[잠김] “종이학 순서대로 별이 있는 항로를 놓아.”\n보기: 동쪽 항로 / 남쪽 항로 / 서쪽 항로 / 북쪽 항로"
+      },
+      {
+       "do": "답을 넣음: routebox ← 남쪽 항로, 북쪽 항로, 서쪽 항로, 동쪽 항로",
+       "got": "열렸습니다!\n열렸다! 아라의 별지도다. 구조 정거장 대신 고래 둥지 만에 동그라미가 쳐져 있다.\n[얻음] 아라의 별지도"
+      }
+     ],
+     "said": "[클리어]"
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: starglass",
+       "got": "유리 가운데를 기준으로 별이 위, 오른쪽, 아래, 왼쪽에 하나씩 떠 있다. 숨은그림찾기는 싫은데 별까지 해야 하네.\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 별, 초록 별, 노랑 별"
+      },
+      {
+       "do": "살펴봄: cranes",
+       "got": "아라 선장이 접다 만 종이학 네 마리다. 날개마다 색 점이 있고, 왼쪽부터 접은 순서대로 놓였다.\n[그림] 무늬가 왼쪽부터 초록 별, 빨강 별, 노랑 별, 파랑 별"
+      },
+      {
+       "do": "살펴봄: alarm",
+       "got": "경보등이 깜빡인다. 물비늘호가 조용한 날은 이제 없나 보다."
+      },
+      {
+       "do": "살펴봄: compass",
+       "got": "아라 선장이 매일 닦던 황동 나침반이다. 이렇게 반짝이는데도 바다는 못 피했네."
+      },
+      {
+       "do": "살펴봄: pilot_chair",
+       "got": "조종 의자가 내 쪽으로 기울어 있다. 앉으면 멋있겠지만, 지금은 멀미만 더 날 것 같다."
+      },
+      {
+       "do": "살펴봄: routebox",
+       "got": "항로함에는 네 항로 이름을 놓는 칸이 있다. 아라 선장이 별을 보고 정한 순서가 필요하겠지.\n[잠김] “종이학 순서대로 별이 있는 항로를 놓아.”\n보기: 동쪽 항로 / 남쪽 항로 / 서쪽 항로 / 북쪽 항로"
+      },
+      {
+       "do": "답을 넣음: routebox ← 남쪽 항로, 북쪽 항로, 서쪽 항로, 동쪽 항로",
+       "got": "열렸습니다!\n열렸다! 아라의 별지도다. 구조 정거장 대신 고래 둥지 만에 동그라미가 쳐져 있다.\n[얻음] 아라의 별지도"
+      }
+     ],
+     "said": ""
+    }
+   ]
+  },
+  {
+   "room": "communications_section",
+   "turn": 1,
+   "solved": 3,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 6,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: receiver",
+       "got": "수신기 화면에 네 색 파형이 왼쪽부터 줄 섰다. 루미가 녹음했고 아라가 매일 들은 소리다. 아라의 별지도 가장자리 띠와 같은 색이다.\n[그림] 무늬가 왼쪽부터 빨강 해, 파랑 달, 노랑 잎, 초록 물방울"
+      },
+      {
+       "do": "살펴봄: starmap",
+       "got": "아라의 별지도다. 가장자리 빨강 띠는 꼬리, 파랑 띠는 지느러미, 노랑 띠는 배, 초록 띠는 머리를 가리킨다.\n[그림] 무늬가 왼쪽부터 노랑 잎, 빨강 별, 초록 달, 파랑 물방울"
+      },
+      {
+       "do": "살펴봄: whale_chart",
+       "got": "루미가 그린 고래다. 꼬리엔 노랑 해, 지느러미엔 파랑 물방울, 배엔 보라 별, 머리엔 초록 잎이 찍혔다.\n[그림] 무늬가 왼쪽부터 초록 잎, 노랑 해, 보라 별, 파랑 물방울"
+      },
+      {
+       "do": "살펴봄: dial_box",
+       "got": "손잡이가 고래 꼬리 모양이다. 안쪽에서 작은 기계가 달그락거린다.\n[잠김] 루미가 녹음한 고래 노래 무늬 네 개를 차례로 맞춰라.\n보기: 노랑 잎 / 노랑 해 / 보라 별 / 초록 잎 / 파랑 물방울 / 파랑 별\n(다이얼 4개)"
+      },
+      {
+       "do": "살펴봄: mint_mug",
+       "got": "루미의 빈 머그컵이다. 박하 냄새가 너무 세다. “이건 차가 아니라 치약 국물인데.”"
+      },
+      {
+       "do": "답을 넣음: dial_box ← 노랑 해, 파랑 물방울, 보라 별, 초록 잎",
+       "got": "열렸습니다!\n열렸다! 고래 노래 비콘이다. 비콘 화면이 따라오던 소리가 우주가 아니라 바다 아래에서 올라온다고 보여 준다.\n[얻음] 고래 노래 비콘"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 6,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: starmap",
+       "got": "아라의 별지도다. 가장자리 빨강 띠는 꼬리, 파랑 띠는 지느러미, 노랑 띠는 배, 초록 띠는 머리를 가리킨다.\n[그림] 무늬가 왼쪽부터 노랑 잎, 빨강 별, 초록 달, 파랑 물방울"
+      },
+      {
+       "do": "살펴봄: receiver",
+       "got": "수신기 화면에 네 색 파형이 왼쪽부터 줄 섰다. 루미가 녹음했고 아라가 매일 들은 소리다. 아라의 별지도 가장자리 띠와 같은 색이다.\n[그림] 무늬가 왼쪽부터 빨강 해, 파랑 달, 노랑 잎, 초록 물방울"
+      },
+      {
+       "do": "살펴봄: dial_box",
+       "got": "손잡이가 고래 꼬리 모양이다. 안쪽에서 작은 기계가 달그락거린다.\n[잠김] 루미가 녹음한 고래 노래 무늬 네 개를 차례로 맞춰라.\n보기: 노랑 잎 / 노랑 해 / 보라 별 / 초록 잎 / 파랑 물방울 / 파랑 별\n(다이얼 4개)"
+      },
+      {
+       "do": "살펴봄: whale_chart",
+       "got": "루미가 그린 고래다. 꼬리엔 노랑 해, 지느러미엔 파랑 물방울, 배엔 보라 별, 머리엔 초록 잎이 찍혔다.\n[그림] 무늬가 왼쪽부터 초록 잎, 노랑 해, 보라 별, 파랑 물방울"
+      },
+      {
+       "do": "살펴봄: mint_mug",
+       "got": "루미의 빈 머그컵이다. 박하 냄새가 너무 세다. “이건 차가 아니라 치약 국물인데.”"
+      },
+      {
+       "do": "답을 넣음: dial_box ← 노랑 해, 파랑 물방울, 보라 별, 초록 잎",
+       "got": "열렸습니다!\n열렸다! 고래 노래 비콘이다. 비콘 화면이 따라오던 소리가 우주가 아니라 바다 아래에서 올라온다고 보여 준다.\n[얻음] 고래 노래 비콘"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 6,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: receiver",
+       "got": "수신기 화면에 네 색 파형이 왼쪽부터 줄 섰다. 루미가 녹음했고 아라가 매일 들은 소리다. 아라의 별지도 가장자리 띠와 같은 색이다.\n[그림] 무늬가 왼쪽부터 빨강 해, 파랑 달, 노랑 잎, 초록 물방울"
+      },
+      {
+       "do": "살펴봄: starmap",
+       "got": "아라의 별지도다. 가장자리 빨강 띠는 꼬리, 파랑 띠는 지느러미, 노랑 띠는 배, 초록 띠는 머리를 가리킨다.\n[그림] 무늬가 왼쪽부터 노랑 잎, 빨강 별, 초록 달, 파랑 물방울"
+      },
+      {
+       "do": "살펴봄: whale_chart",
+       "got": "루미가 그린 고래다. 꼬리엔 노랑 해, 지느러미엔 파랑 물방울, 배엔 보라 별, 머리엔 초록 잎이 찍혔다.\n[그림] 무늬가 왼쪽부터 초록 잎, 노랑 해, 보라 별, 파랑 물방울"
+      },
+      {
+       "do": "살펴봄: dial_box",
+       "got": "손잡이가 고래 꼬리 모양이다. 안쪽에서 작은 기계가 달그락거린다.\n[잠김] 루미가 녹음한 고래 노래 무늬 네 개를 차례로 맞춰라.\n보기: 노랑 잎 / 노랑 해 / 보라 별 / 초록 잎 / 파랑 물방울 / 파랑 별\n(다이얼 4개)"
+      },
+      {
+       "do": "살펴봄: mint_mug",
+       "got": "루미의 빈 머그컵이다. 박하 냄새가 너무 세다. “이건 차가 아니라 치약 국물인데.”"
+      },
+      {
+       "do": "답을 넣음: dial_box ← 노랑 해, 파랑 물방울, 보라 별, 초록 잎",
+       "got": "열렸습니다!\n열렸다! 고래 노래 비콘이다. 비콘 화면이 따라오던 소리가 우주가 아니라 바다 아래에서 올라온다고 보여 준다.\n[얻음] 고래 노래 비콘"
+      }
+     ],
+     "said": ""
+    }
+   ]
+  },
+  {
+   "room": "docking_section",
+   "turn": 1,
+   "solved": 3,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: whale_beacon",
+       "got": "“비콘에서 짧은 고래 노래가 세 번 울린다. 불빛도 차례로 깜빡인다.”\n[그림] 무늬가 왼쪽부터 파랑 물방울, 빨강 물방울, 초록 물방울"
+      },
+      {
+       "do": "살펴봄: lumi_postcard",
+       "got": "“루미의 엽서다. ‘빨간 신호를 들으면 이마에 달이 있는 고래가 온다.’ 민트 냄새가 난다.”\n[그림] 무늬가 왼쪽부터 빨강 달"
+      },
+      {
+       "do": "살펴봄: ara_postcard",
+       "got": "“아라의 엽서다. ‘파란 신호를 들으면 꼬리에 별이 있는 고래가 온다.’ 종이학도 그렸다.”\n[그림] 무늬가 왼쪽부터 파랑 별"
+      },
+      {
+       "do": "살펴봄: bori_postcard",
+       "got": "“보리의 엽서다. ‘초록 신호를 들으면 지느러미에 잎이 있는 고래가 온다.’ 머그컵은 또 금이 갔다.”\n[그림] 무늬가 왼쪽부터 초록 잎"
+      },
+      {
+       "do": "살펴봄: launch_case",
+       "got": "“발사함이다. 이 안에 내 탈출선 열쇠가 있겠지. 제발 물고기 사료만 아니어라.”\n[잠김] “노래 고래를 부르는 이름은?”\n(글자 3개)"
+      },
+      {
+       "do": "살펴봄: pod_window",
+       "got": "“왼쪽 고래는 꼬리, 이마, 지느러미에 무늬가 하나씩 있다. 오른쪽 고래도 같은 곳에 다른 무늬가 있다.”\n[그림] 무늬가 왼쪽부터 파랑 별, 빨강 달, 초록 잎, 파랑 달, 빨강 잎, 초록 별"
+      },
+      {
+       "do": "답을 넣음: launch_case ← 별달잎",
+       "got": "열렸습니다!\n“열렸다! 탈출선 열쇠다. 뚜껑 안쪽 핀이 빠지며 벽 사진도 펼쳐졌다.”\n[얻음] 탈출선 열쇠"
+      }
+     ],
+     "said": "[클리어]"
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: whale_beacon",
+       "got": "“비콘에서 짧은 고래 노래가 세 번 울린다. 불빛도 차례로 깜빡인다.”\n[그림] 무늬가 왼쪽부터 파랑 물방울, 빨강 물방울, 초록 물방울"
+      },
+      {
+       "do": "살펴봄: lumi_postcard",
+       "got": "“루미의 엽서다. ‘빨간 신호를 들으면 이마에 달이 있는 고래가 온다.’ 민트 냄새가 난다.”\n[그림] 무늬가 왼쪽부터 빨강 달"
+      },
+      {
+       "do": "살펴봄: ara_postcard",
+       "got": "“아라의 엽서다. ‘파란 신호를 들으면 꼬리에 별이 있는 고래가 온다.’ 종이학도 그렸다.”\n[그림] 무늬가 왼쪽부터 파랑 별"
+      },
+      {
+       "do": "살펴봄: bori_postcard",
+       "got": "“보리의 엽서다. ‘초록 신호를 들으면 지느러미에 잎이 있는 고래가 온다.’ 머그컵은 또 금이 갔다.”\n[그림] 무늬가 왼쪽부터 초록 잎"
+      },
+      {
+       "do": "살펴봄: pod_window",
+       "got": "“왼쪽 고래는 꼬리, 이마, 지느러미에 무늬가 하나씩 있다. 오른쪽 고래도 같은 곳에 다른 무늬가 있다.”\n[그림] 무늬가 왼쪽부터 파랑 별, 빨강 달, 초록 잎, 파랑 달, 빨강 잎, 초록 별"
+      },
+      {
+       "do": "살펴봄: launch_case",
+       "got": "“발사함이다. 이 안에 내 탈출선 열쇠가 있겠지. 제발 물고기 사료만 아니어라.”\n[잠김] “노래 고래를 부르는 이름은?”\n(글자 3개)"
+      },
+      {
+       "do": "답을 넣음: launch_case ← 별달잎",
+       "got": "열렸습니다!\n“열렸다! 탈출선 열쇠다. 뚜껑 안쪽 핀이 빠지며 벽 사진도 펼쳐졌다.”\n[얻음] 탈출선 열쇠"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 9,
+     "wrong": [
+      {
+       "thing": "launch_case",
+       "value": "ALB"
+      },
+      {
+       "thing": "launch_case",
+       "value": "아루보"
+      }
+     ],
+     "log": [
+      {
+       "do": "살펴봄: whale_beacon",
+       "got": "“비콘에서 짧은 고래 노래가 세 번 울린다. 불빛도 차례로 깜빡인다.”\n[그림] 무늬가 왼쪽부터 파랑 물방울, 빨강 물방울, 초록 물방울"
+      },
+      {
+       "do": "살펴봄: lumi_postcard",
+       "got": "“루미의 엽서다. ‘빨간 신호를 들으면 이마에 달이 있는 고래가 온다.’ 민트 냄새가 난다.”\n[그림] 무늬가 왼쪽부터 빨강 달"
+      },
+      {
+       "do": "살펴봄: ara_postcard",
+       "got": "“아라의 엽서다. ‘파란 신호를 들으면 꼬리에 별이 있는 고래가 온다.’ 종이학도 그렸다.”\n[그림] 무늬가 왼쪽부터 파랑 별"
+      },
+      {
+       "do": "살펴봄: bori_postcard",
+       "got": "“보리의 엽서다. ‘초록 신호를 들으면 지느러미에 잎이 있는 고래가 온다.’ 머그컵은 또 금이 갔다.”\n[그림] 무늬가 왼쪽부터 초록 잎"
+      },
+      {
+       "do": "살펴봄: launch_case",
+       "got": "“발사함이다. 이 안에 내 탈출선 열쇠가 있겠지. 제발 물고기 사료만 아니어라.”\n[잠김] “노래 고래를 부르는 이름은?”\n(글자 3개)"
+      },
+      {
+       "do": "살펴봄: pod_window",
+       "got": "“왼쪽 고래는 꼬리, 이마, 지느러미에 무늬가 하나씩 있다. 오른쪽 고래도 같은 곳에 다른 무늬가 있다.”\n[그림] 무늬가 왼쪽부터 파랑 별, 빨강 달, 초록 잎, 파랑 달, 빨강 잎, 초록 별"
+      },
+      {
+       "do": "답을 넣음: launch_case ← ALB",
+       "got": "맞지 않습니다. “아니네. 고래가 내 발음을 싫어하나?”"
+      },
+      {
+       "do": "답을 넣음: launch_case ← 아루보",
+       "got": "맞지 않습니다. “아니네. 고래가 내 발음을 싫어하나?”"
+      },
+      {
+       "do": "답을 넣음: launch_case ← 별달잎",
+       "got": "열렸습니다!\n“열렸다! 탈출선 열쇠다. 뚜껑 안쪽 핀이 빠지며 벽 사진도 펼쳐졌다.”\n[얻음] 탈출선 열쇠"
+      }
+     ],
+     "said": ""
+    }
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "room": "medical_bay",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 2명이 풀었다",
+   "fix": ""
+  },
+  {
+   "room": "engine_section",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 3명이 풀었다",
+   "fix": ""
+  },
+  {
+   "room": "navigation_section",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 3명이 풀었다",
+   "fix": ""
+  },
+  {
+   "room": "communications_section",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 3명이 풀었다",
+   "fix": ""
+  },
+  {
+   "room": "docking_section",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 3명이 풀었다",
+   "fix": ""
+  }
+ ],
+ "spans": [
+  {
+   "who": "기획",
+   "room": null,
+   "turn": 1,
+   "start": 1798600279.1943245,
+   "end": 1798600362.8112082,
+   "calls": 4,
+   "tokens_in": 5500,
+   "tokens_out": 5547
+  },
+  {
+   "who": "워커",
+   "room": "medical_bay",
+   "turn": 1,
+   "start": 1798600362.8124075,
+   "end": 1798600451.8104923,
+   "calls": 2,
+   "tokens_in": 11747,
+   "tokens_out": 5156
+  },
+  {
+   "who": "워커",
+   "room": "engine_section",
+   "turn": 1,
+   "start": 1798600362.8144348,
+   "end": 1798600434.7985768,
+   "calls": 2,
+   "tokens_in": 11923,
+   "tokens_out": 4741
+  },
+  {
+   "who": "워커",
+   "room": "navigation_section",
+   "turn": 1,
+   "start": 1798600362.8175995,
+   "end": 1798600420.9348884,
+   "calls": 1,
+   "tokens_in": 5413,
+   "tokens_out": 3062
+  },
+  {
+   "who": "워커",
+   "room": "communications_section",
+   "turn": 1,
+   "start": 1798600362.820292,
+   "end": 1798600452.3083837,
+   "calls": 1,
+   "tokens_in": 5433,
+   "tokens_out": 5375
+  },
+  {
+   "who": "워커",
+   "room": "docking_section",
+   "turn": 1,
+   "start": 1798600362.8226082,
+   "end": 1798600508.3795257,
+   "calls": 2,
+   "tokens_in": 12082,
+   "tokens_out": 8862
+  },
+  {
+   "who": "플레이어",
+   "room": "medical_bay",
+   "turn": 1,
+   "start": 1798600508.382127,
+   "end": 1798600521.6141684,
+   "calls": 12,
+   "tokens_in": 13857,
+   "tokens_out": 1537
+  },
+  {
+   "who": "플레이어",
+   "room": "engine_section",
+   "turn": 1,
+   "start": 1798600508.3817606,
+   "end": 1798600516.9593341,
+   "calls": 12,
+   "tokens_in": 12326,
+   "tokens_out": 653
+  },
+  {
+   "who": "플레이어",
+   "room": "navigation_section",
+   "turn": 1,
+   "start": 1798600508.3823605,
+   "end": 1798600518.743431,
+   "calls": 10,
+   "tokens_in": 11893,
+   "tokens_out": 1098
+  },
+  {
+   "who": "플레이어",
+   "room": "communications_section",
+   "turn": 1,
+   "start": 1798600508.382564,
+   "end": 1798600516.220742,
+   "calls": 9,
+   "tokens_in": 9641,
+   "tokens_out": 924
+  },
+  {
+   "who": "플레이어",
+   "room": "docking_section",
+   "turn": 1,
+   "start": 1798600508.383508,
+   "end": 1798600527.1177056,
+   "calls": 11,
+   "tokens_in": 17501,
+   "tokens_out": 1963
+  },
+  {
+   "who": "점검",
+   "room": null,
+   "turn": 1,
+   "start": 1798600527.1182833,
+   "end": 1798600527.1184614,
+   "calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "who": "종합",
+   "room": null,
+   "turn": 1,
+   "start": 1798600527.11904,
+   "end": 1798600536.08456,
+   "calls": 1,
+   "tokens_in": 2804,
+   "tokens_out": 448
+  }
+ ],
+ "usage": [
+  {
+   "calls": 4,
+   "tokens_in": 5500,
+   "tokens_out": 5547
+  },
+  {
+   "calls": 2,
+   "tokens_in": 11747,
+   "tokens_out": 5156
+  },
+  {
+   "calls": 2,
+   "tokens_in": 11923,
+   "tokens_out": 4741
+  },
+  {
+   "calls": 1,
+   "tokens_in": 5413,
+   "tokens_out": 3062
+  },
+  {
+   "calls": 1,
+   "tokens_in": 5433,
+   "tokens_out": 5375
+  },
+  {
+   "calls": 2,
+   "tokens_in": 12082,
+   "tokens_out": 8862
+  },
+  {
+   "calls": 12,
+   "tokens_in": 13857,
+   "tokens_out": 1537
+  },
+  {
+   "calls": 12,
+   "tokens_in": 12326,
+   "tokens_out": 653
+  },
+  {
+   "calls": 10,
+   "tokens_in": 11893,
+   "tokens_out": 1098
+  },
+  {
+   "calls": 9,
+   "tokens_in": 9641,
+   "tokens_out": 924
+  },
+  {
+   "calls": 11,
+   "tokens_in": 17501,
+   "tokens_out": 1963
+  },
+  {
+   "calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "calls": 1,
+   "tokens_in": 2804,
+   "tokens_out": 448
+  }
+ ],
+ "art_dir": "",
+ "arts": [],
+ "game": {
+  "plan": {
+   "pitches": [
+    "동료들이 침몰하는 배를 버리고 달아났다고 믿게 된다 → 사실 동료들은 우주 고래 새끼를 어미가 있는 바다로 돌려보내려고 남았다 → 버림받은 줄 알았던 마음이 미안함과 고마움으로 바뀐다.",
+    "괴상한 고래 노래와 젖은 발자국 때문에 배에 괴물이 탔다고 믿게 된다 → 사실 주인공은 어린 시절 구조한 우주 고래를 잊고 있었고, 노래는 그 고래가 기억한 자장가다 → 무섭던 소리가 반가운 인사가 되어 뭉클하다.",
+    "선장이 귀한 보물을 찾으려고 배를 일부러 가라앉힌다고 믿게 된다 → 사실 보물 상자는 선원들이 숨긴 엄청 큰 생일 케이크 냉장고다 → 목숨 걸고 준비한 파티가 너무 과해서 어처구니없이 웃긴다."
+   ],
+   "chosen": "동료들이 위험 속에서도 남은 이유를 마지막에 다시 보게 하는 첫 번째 이야기다. 무섭고 급한 탈출의 끝에, 좋아하게 된 동료들의 다정한 선택이 남는다.",
+   "title": "물비늘호의 마지막 잠수",
+   "story": "가라앉는 물비늘호 의무 구역에 갇혔다. 복도 물이 문을 막아 나갈 수 없다. 도킹 구역 탈출선을 열 물건들을 찾아야 한다. “이럴 때 수영장 등록했어야지.”",
+   "goal": "다섯 물건을 모아 도킹 구역의 탈출선을 열고 물비늘호에서 빠져나간다.",
+   "items": [
+    {
+     "id": "medical_tag",
+     "name": "루미의 진료 태그"
+    },
+    {
+     "id": "thrust_pin",
+     "name": "보리의 추진 핀"
+    },
+    {
+     "id": "star_chart",
+     "name": "아라의 별지도"
+    },
+    {
+     "id": "song_beacon",
+     "name": "고래 노래 비콘"
+    },
+    {
+     "id": "pod_key",
+     "name": "탈출선 열쇠"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "medical_bay",
+     "name": "의무 구역",
+     "brief": "① 처음에는 물이 새는 진료실과 잠긴 약장으로 보인다. 박하 사탕만 먹는 수의사 루미가 여기서 아기 고래를 돌봤다. 자물쇠는 word형이다.\n② 아기 고래의 먹이 기록과 루미의 자장가 쪽지에서 같은 이름을 찾아 약장 낱말을 푼다.\n③ 약장을 열어 진료 태그를 얻으면, 사진 속 아기 고래가 바로 그 태그 모서리를 물고 있던 이유가 다시 보인다.",
+     "needs": [],
+     "gives": "medical_tag",
+     "locks": 1,
+     "reveals": "사진을 보니 아기 고래는 내 진료 태그를 물고 있었고, 루미가 웃고 있다.",
+     "scene": "Pale tiled walls, a grated floor, a narrow frosted window, and flickering ceiling lights fill the flooded room."
+    },
+    {
+     "id": "engine_section",
+     "name": "기관 구역",
+     "brief": "① 처음에는 뜨거운 증기가 새는 추진실과 잠긴 조절함으로 보인다. 금 간 머그컵을 아끼는 기관사 보리가 추진기를 손봤다. 자물쇠는 number형이다.\n② 세 압력계의 멈춘 바늘과 보리의 레몬사탕 포장지에 적힌 온도 순서를 견주어 조절함 숫자를 만든다.\n③ 조절함을 열어 추진 핀을 얻으면, 보리가 상승 장치를 빼고 하강 추진기를 달았다는 흔적이 다시 보인다.",
+     "needs": [
+      "medical_tag"
+     ],
+     "gives": "thrust_pin",
+     "locks": 1,
+     "reveals": "보리는 상승 장치를 빼고, 바다 쪽 하강 추진기를 새로 달아 놓았다.",
+     "scene": "Dark metal walls, a ribbed steel floor, a round porthole, and red emergency lights surround the humming chamber."
+    },
+    {
+     "id": "navigation_section",
+     "name": "항법 구역",
+     "brief": "① 처음에는 별이 보이는 조종실과 잠긴 항로함으로 보인다. 종이학을 접는 아라 선장은 낡은 황동 나침반을 늘 닦았다. 자물쇠는 order형이다.\n② 창밖 별자리의 위치와 아라가 접다 만 종이학의 점 표시를 차례로 견주어 항로함 보기를 배열한다.\n③ 항로함을 열어 별지도를 얻으면, 아라가 구조 정거장이 아닌 고래 둥지 만에 동그라미 친 것이 다시 보인다.",
+     "needs": [],
+     "gives": "star_chart",
+     "locks": 1,
+     "reveals": "아라의 별지도에는 구조 정거장 대신 고래 둥지 만이 동그라미 쳐져 있다.",
+     "scene": "Blue control-room walls, a smooth dark floor, a wide starlit window, and dim console glow light the silent space."
+    },
+    {
+     "id": "communications_section",
+     "name": "통신 구역",
+     "brief": "① 처음에는 잡음만 나는 송신실과 색 다이얼 상자로 보인다. 루미는 고래의 노래를 녹음했고, 아라는 그 소리를 매일 들었다. 자물쇠는 marks형이다.\n② 수신기 화면의 네 색 파형과 별지도 가장자리의 색 띠와 고래 그림의 점무늬를 견주어 다이얼 무늬를 맞춘다.\n③ 상자를 열어 고래 노래 비콘을 얻으면, 따라오던 소리가 우주가 아니라 바다 아래에서 올라온 것이 다시 보인다.",
+     "needs": [
+      "thrust_pin",
+      "star_chart"
+     ],
+     "gives": "song_beacon",
+     "locks": 1,
+     "reveals": "통신 녹음은 우리 배를 쫓아온 소리가 아니라, 바다 아래 고래의 노래다.",
+     "scene": "Narrow gray walls, a damp rubber floor, a blackened window, and green signal lights frame the cramped room."
+    },
+    {
+     "id": "docking_section",
+     "name": "도킹 구역",
+     "brief": "① 처음에는 탈출선 하나가 붙은 어두운 도킹 통로와 잠긴 발사함으로 보인다. 아라와 루미와 보리는 이곳에서 내 탈출선을 먼저 준비했다. 자물쇠는 word형이지만 앞 방과 다른 방식이다.\n② 비콘이 들려주는 짧은 고래 노래와 세 사람이 남긴 손그림 엽서와 탈출선 창의 낙서를 견주어 발사함 낱말을 찾는다.\n③ 발사함을 열어 탈출선 열쇠를 얻으면, 벽 사진에서 세 사람이 내 배를 가리키며 손을 흔든 이유가 다시 보인다.",
+     "needs": [
+      "song_beacon"
+     ],
+     "gives": "pod_key",
+     "locks": 1,
+     "reveals": "벽 사진에서 루미와 보리는 고래에게 손을 흔들고, 아라는 내 탈출선을 가리킨다.",
+     "scene": "White docking walls, a striped metal floor, a tall oval window, and a single amber launch light lead toward the airlock."
+    }
+   ],
+   "exit_needs": [
+    "medical_tag",
+    "thrust_pin",
+    "star_chart",
+    "song_beacon",
+    "pod_key"
+   ],
+   "final": {
+    "question": "아라 선장은 왜 물비늘호를 바다로 몰았을까?",
+    "options": [
+     "아기 고래를 어미에게 돌려주려고",
+     "고래 둥지의 보물을 찾으려고",
+     "구조 신호를 크게 보내려고",
+     "나를 혼자 시험하려고"
+    ],
+    "why": "루미는 아기 고래를 돌봤고, 보리는 하강 추진기를 달았다. 아라는 목적지를 고래 둥지 만으로 정했고, 통신 소리는 바다 아래의 큰 고래에게서 왔다. 마지막 사진은 동료들이 주인공을 먼저 탈출시키려 했음을 보여 준다. 그래서 보물을 찾거나 신호를 보내려던 일이 아니라, 새끼를 어미에게 돌려보내려는 계획만 남는다.",
+    "answer": "아기 고래를 어미에게 돌려주려고",
+    "wrong_ending": "아닌가 봐. 도킹 고리가 덜컹거려서 더는 못 누르겠다."
+   },
+   "ending": "아라는 아기 고래를 어미에게 돌려보내려고 배를 바다로 몰았다. 창밖에서 새끼가 큰 고래 곁으로 헤엄치고, 동료들은 다른 탈출선에서 손을 흔든다. “다음 휴가는 발 닿는 데로 가자.”"
+  },
+  "rooms": {
+   "medical_bay": {
+    "intro": "루미가 돌본 아기 고래 사진이 자꾸 마음에 걸린다. 잠긴 약장부터 열어 보자.",
+    "things": [
+     {
+      "id": "medicine_cabinet",
+      "name": "잠긴 약장",
+      "art": "a dented white metal wall medicine cabinet with a round brass word lock, peeling paint, wet streaks, and a small red handle",
+      "spot": "wall",
+      "face": null,
+      "look": "“약병은 보이는데 문이 잠겼다. 루미는 박하 사탕만 먹더니 약장도 꽁꽁 챙겼네.”",
+      "lock": {
+       "kind": "word",
+       "question": "“아기가 먹고 루미가 부른 이름은?”",
+       "options": [],
+       "clues": [
+        "feeding_log",
+        "lullaby_note"
+       ],
+       "how": "먹이 기록에서 아기가 받아먹은 것은 초록 줄기를 간 퓌레였음을 본다. 자장가 쪽지에서 루미가 그 초록 줄기의 이름을 아기 이름으로 불렀음을 본다. 바다에서 자라는 풀을 뜻하는 두 글자 이름을 넣는다.",
+       "answer": [
+        "해초"
+       ],
+       "hints": [
+        "먹이 기록에서 아기가 받아먹은 퓌레를 다시 보자.",
+        "자장가에서 루미가 아기에게 붙인 이름의 뜻을 보자.",
+        "바다에서 자라는 풀을 뜻하는 두 글자를 넣으면 된다."
+       ],
+       "wrong": "“아니네. 아기 고래가 이걸 먹고 잠들었나?”"
+      },
+      "inside": "“열렸다! 내 진료 태그다. 사진을 보니 아기 고래는 이 태그 모서리를 물고 있었고, 루미가 웃고 있다.”",
+      "hidden_in": null,
+      "item": "medical_tag"
+     },
+     {
+      "id": "feeding_log",
+      "name": "먹이 기록판",
+      "art": "a wet plastic clipboard with a pale paper sheet, blue clip, green smears, and a tiny whale tail sticker",
+      "spot": "floor",
+      "face": null,
+      "look": "“루미의 먹이 기록이다.” ‘크릴 우유는 두 모금. 조개 육수는 고개 돌림. 초록 줄기를 간 퓌레는 한 그릇.’",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lullaby_note",
+      "name": "자장가 쪽지",
+      "art": "a folded cream paper note with wavy blue edges, a mint-green stain, and a small sleeping whale doodle",
+      "spot": "floor",
+      "face": null,
+      "look": "“박하 냄새가 나는 쪽지다.” ‘바다에서 자라는 풀이라는 뜻의 내 아가야, 이불 덮자.’ “루미는 이름도 먹이처럼 지었나 봐.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "whale_photo",
+      "name": "아기 고래 사진",
+      "art": "a faded glossy photograph in a bent silver wall frame, showing a baby whale, a smiling vet in a pale coat, and a small rectangular metal tag",
+      "spot": "wall",
+      "face": null,
+      "look": "“아기 고래가 은색 네모딱지 모서리를 물고 있다. 옆의 루미는 박하 사탕을 문 채 웃고 있네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "exam_stool",
+      "name": "진료 의자",
+      "art": "a short rolling vinyl stool with a teal cracked seat, three black caster wheels, and a crooked metal lever",
+      "spot": "floor",
+      "face": null,
+      "look": "“진료 의자다. 바퀴가 셋뿐인데도 굴러가려 한다. 나보다 탈출 의지가 세네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "engine_section": {
+    "intro": "진료 태그를 쥐고 기관 구역에 왔다. 보리는 왜 배를 더 아래로 가게 손봤을까.",
+    "things": [
+     {
+      "id": "engine",
+      "name": "추진실",
+      "art": "a bulky steel propulsion engine, dark teal pipes, brass valves, white steam leaking from a side seam, a small lower-facing nozzle",
+      "spot": "floor",
+      "face": null,
+      "look": "“추진기가 기침하듯 증기를 뿜는다. 보리가 손본 자리인지 볼트들이 유난히 깨끗하다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "controlbox",
+      "name": "조절함",
+      "art": "a squat gray metal control box on a pedestal, round three-digit keypad, thick copper cable, damp corners, a sealed hatch",
+      "spot": "floor",
+      "face": null,
+      "look": "“두꺼운 조절함이다. 증기 속에서 이걸 만지는 건 손가락에게 너무 가혹하다.”",
+      "lock": {
+       "kind": "number",
+       "question": "“사탕을 다룬 순서의 압력은?” 세 자리.",
+       "options": [],
+       "clues": [
+        "pressurepanel",
+        "wrapper"
+       ],
+       "how": "포장지에서 보리가 사탕을 90도, 60도, 30도 순서로 다뤘음을 본다. 세 압력계에서 각 온도에 붙은 바늘 수를 찾는다. 90도는 4, 60도는 2, 30도는 8이므로 428을 넣는다.",
+       "answer": [
+        "428"
+       ],
+       "hints": [
+        "금 간 머그컵 안쪽을 다시 살펴보자.",
+        "레몬사탕 포장지의 온도와 세 압력계를 견줘 보자.",
+        "포장지에 적힌 온도 순서대로 해당 압력계 바늘 수를 읽자."
+       ],
+       "wrong": "“아니네. 조절함이 삐삐 웃는다. 기계한테 놀림받다니.”"
+      },
+      "inside": "“열렸다! 보리의 추진 핀이다. 뒤판 너머를 보니, 보리가 상승 장치를 빼고 바다 쪽 하강 추진기를 새로 달았네.”",
+      "hidden_in": null,
+      "item": "thrust_pin"
+     },
+     {
+      "id": "pressurepanel",
+      "name": "세 압력계",
+      "art": "a wall-mounted black iron panel holding three separate round pressure gauges, tarnished rims, colored pipe connectors, fixed needles",
+      "spot": "wall",
+      "face": null,
+      "look": "“바늘이 멈췄다. 90도 관은 4, 30도 관은 8, 60도 관은 2를 가리킨다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "mug",
+      "name": "금 간 머그컵",
+      "art": "a chipped cream ceramic mug on a workbench, long crack on the side, faded yellow lemon illustration, a few wrapped candies inside",
+      "spot": "floor",
+      "face": null,
+      "look": "“금은 갔지만 깨지진 않은 머그컵이다. 보리가 이걸 보면 내 손부터 꺾을 만큼 아꼈다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "wrapper",
+      "name": "레몬사탕 포장지",
+      "art": "a crumpled yellow candy wrapper, lemon slice drawing, silver foil edges, tiny oil smudge",
+      "spot": "floor",
+      "face": null,
+      "look": "“머그컵 안에 포장지가 있었다. ‘사탕은 90도 증기, 60도 물, 30도 냉각판 순으로 다룰 것.’ 보리답게 간식에도 정비 절차가 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "mug",
+      "item": null
+     },
+     {
+      "id": "safetyposter",
+      "name": "증기 안전 포스터",
+      "art": "a faded blue safety poster in a metal frame, cartoon worker wearing goggles, curling steam shapes, peeling lower corner",
+      "spot": "wall",
+      "face": null,
+      "look": "“고글을 쓰라는 포스터다. 지금은 고글보다 아가미가 더 필요하다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "mountplate",
+      "name": "추진기 결속판",
+      "art": "a heavy steel mounting plate, empty upper bolt holes, shiny new bolts along a lower bracket, salt stains on one edge",
+      "spot": "floor",
+      "face": null,
+      "look": "“조절함 뒤판이 열리자 보인다. 위쪽 상승 장치 고정구는 비었고, 바다 쪽 아래 추진기 볼트만 새것이다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "controlbox",
+      "item": null
+     }
+    ]
+   },
+   "navigation_section": {
+    "intro": "별빛 아래 항법 조종실은 너무 조용하다. 아라 선장이 남긴 길을 찾아야 한다.",
+    "things": [
+     {
+      "id": "starglass",
+      "name": "별 관측창",
+      "art": "wide black glass viewport in a steel wall, brass rim, tiny frost specks, four glowing star points",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 별",
+        "파랑 별",
+        "초록 별",
+        "노랑 별"
+       ]
+      },
+      "look": "유리 가운데를 기준으로 별이 위, 오른쪽, 아래, 왼쪽에 하나씩 떠 있다. 숨은그림찾기는 싫은데 별까지 해야 하네.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "alarm",
+      "name": "비상 경보등",
+      "art": "red emergency alarm lamp on a wall, scratched metal cage, loose wire, faint blinking glow",
+      "spot": "wall",
+      "face": null,
+      "look": "경보등이 깜빡인다. 물비늘호가 조용한 날은 이제 없나 보다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cranes",
+      "name": "접다 만 종이학",
+      "art": "four half-folded white paper cranes on a navigation desk, creased wings, pencil smudge, one torn corner",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "초록 별",
+        "빨강 별",
+        "노랑 별",
+        "파랑 별"
+       ]
+      },
+      "look": "아라 선장이 접다 만 종이학 네 마리다. 날개마다 색 점이 있고, 왼쪽부터 접은 순서대로 놓였다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "compass",
+      "name": "황동 나침반",
+      "art": "old polished brass compass on a low console, cloudy glass, leather cord, small dent",
+      "spot": "floor",
+      "face": null,
+      "look": "아라 선장이 매일 닦던 황동 나침반이다. 이렇게 반짝이는데도 바다는 못 피했네.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "routebox",
+      "name": "항로함",
+      "art": "dark blue steel route case on a bolted pedestal, four rotating label slots, whale-shaped latch, salt stains",
+      "spot": "floor",
+      "face": null,
+      "look": "항로함에는 네 항로 이름을 놓는 칸이 있다. 아라 선장이 별을 보고 정한 순서가 필요하겠지.",
+      "lock": {
+       "kind": "order",
+       "question": "“종이학 순서대로 별이 있는 항로를 놓아.”",
+       "options": [
+        "동쪽 항로",
+        "남쪽 항로",
+        "서쪽 항로",
+        "북쪽 항로"
+       ],
+       "clues": [
+        "starglass",
+        "cranes"
+       ],
+       "how": "관측창의 별은 위, 오른쪽, 아래, 왼쪽 순서로 빨강, 파랑, 초록, 노랑이다. 따라서 빨강은 북쪽, 파랑은 동쪽, 초록은 남쪽, 노랑은 서쪽이다. 종이학의 점은 초록, 빨강, 노랑, 파랑 순서다. 그러므로 항로함에는 남쪽, 북쪽, 서쪽, 동쪽 항로를 차례로 놓는다.",
+       "answer": [
+        "남쪽 항로",
+        "북쪽 항로",
+        "서쪽 항로",
+        "동쪽 항로"
+       ],
+       "hints": [
+        "별 관측창에서 각 색 별이 어느 방향에 있는지 봐야겠다.",
+        "종이학 날개의 색 점과 관측창의 같은 색 별을 견줘 보자.",
+        "종이학의 왼쪽부터 순서를 따라, 그 색 별이 있는 방향의 항로를 놓으면 된다."
+       ],
+       "wrong": "항로함이 삐걱대며 항로판을 다시 흩트린다. “아라 선장, 이건 아닌가 봐요.”"
+      },
+      "inside": "열렸다! 아라의 별지도다. 구조 정거장 대신 고래 둥지 만에 동그라미가 쳐져 있다.",
+      "hidden_in": null,
+      "item": "star_chart"
+     },
+     {
+      "id": "pilot_chair",
+      "name": "조종 의자",
+      "art": "worn navy pilot chair bolted to the floor, cracked armrest, faded headrest, tangled safety belt",
+      "spot": "floor",
+      "face": null,
+      "look": "조종 의자가 내 쪽으로 기울어 있다. 앉으면 멋있겠지만, 지금은 멀미만 더 날 것 같다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "communications_section": {
+    "intro": "별지도와 추진 핀을 들고 송신실로 왔다. 그 무서운 노래가 어디서 나는지 알아보자.",
+    "things": [
+     {
+      "id": "receiver",
+      "name": "수신기",
+      "art": "A bolted steel radio receiver with a scratched dark screen, thick speaker grille, side knobs, and a dangling antenna cable.",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 해",
+        "파랑 달",
+        "노랑 잎",
+        "초록 물방울"
+       ]
+      },
+      "look": "수신기 화면에 네 색 파형이 왼쪽부터 줄 섰다. 루미가 녹음했고 아라가 매일 들은 소리다. 아라의 별지도 가장자리 띠와 같은 색이다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "whale_chart",
+      "name": "고래 그림",
+      "art": "A faded laminated whale illustration pinned to a wall, with curled corners, blue water stains, and a tiny submarine sketch in one corner.",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "초록 잎",
+        "노랑 해",
+        "보라 별",
+        "파랑 물방울"
+       ]
+      },
+      "look": "루미가 그린 고래다. 꼬리엔 노랑 해, 지느러미엔 파랑 물방울, 배엔 보라 별, 머리엔 초록 잎이 찍혔다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "starmap",
+      "name": "아라의 별지도",
+      "art": "A folded paper star map on a metal table, with hand-drawn constellations, creased edges, and a brass clip holding one corner.",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 잎",
+        "빨강 별",
+        "초록 달",
+        "파랑 물방울"
+       ]
+      },
+      "look": "아라의 별지도다. 가장자리 빨강 띠는 꼬리, 파랑 띠는 지느러미, 노랑 띠는 배, 초록 띠는 머리를 가리킨다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "dial_box",
+      "name": "색 다이얼 상자",
+      "art": "A compact waterproof alloy box with four round dial sockets, rubber seals, corner bolts, and a small whale-shaped handle.",
+      "spot": "floor",
+      "face": null,
+      "look": "손잡이가 고래 꼬리 모양이다. 안쪽에서 작은 기계가 달그락거린다.",
+      "lock": {
+       "kind": "marks",
+       "question": "루미가 녹음한 고래 노래 무늬 네 개를 차례로 맞춰라.",
+       "options": [
+        "노랑 잎",
+        "노랑 해",
+        "보라 별",
+        "초록 잎",
+        "파랑 물방울",
+        "파랑 별"
+       ],
+       "clues": [
+        "receiver",
+        "starmap",
+        "whale_chart"
+       ],
+       "how": "수신기 화면에서 파형의 색 순서를 왼쪽부터 읽는다. 별지도로 각 색이 고래의 어느 부분을 가리키는지 찾는다. 고래 그림에서 그 부분의 점무늬를 순서대로 골라 다이얼에 맞춘다.",
+       "answer": [
+        "노랑 해",
+        "파랑 물방울",
+        "보라 별",
+        "초록 잎"
+       ],
+       "hints": [
+        "수신기 화면의 파형은 왼쪽부터 읽어 봐야겠다.",
+        "별지도의 색 띠가 고래 그림의 어느 부분을 가리키는지 보자.",
+        "파형 색 순서에서 고래 부분을 찾고, 그곳의 점무늬를 다이얼에 넣으면 된다."
+       ],
+       "wrong": "다이얼이 삐익 울며 제자리로 돌아가고, 나는 “고래도 이건 싫대.”라고 중얼거린다."
+      },
+      "inside": "열렸다! 고래 노래 비콘이다. 비콘 화면이 따라오던 소리가 우주가 아니라 바다 아래에서 올라온다고 보여 준다.",
+      "hidden_in": null,
+      "item": "song_beacon"
+     },
+     {
+      "id": "mint_mug",
+      "name": "빈 머그컵",
+      "art": "A cracked ceramic mug on a low crate, with pale green residue, a chipped rim, and a bent little spoon beside it.",
+      "spot": "floor",
+      "face": null,
+      "look": "루미의 빈 머그컵이다. 박하 냄새가 너무 세다. “이건 차가 아니라 치약 국물인데.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "docking_section": {
+    "intro": "동료들이 내 탈출선부터 준비했다니 이상하다. 발사함을 열고, 남은 뜻을 확인하자.",
+    "things": [
+     {
+      "id": "whale_beacon",
+      "name": "고래 노래 비콘",
+      "art": "a squat waterproof metal beacon on a floor stand, scratched navy casing, round speaker grill, tiny blinking lens",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 물방울",
+        "빨강 물방울",
+        "초록 물방울"
+       ]
+      },
+      "look": "“비콘에서 짧은 고래 노래가 세 번 울린다. 불빛도 차례로 깜빡인다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "ara_postcard",
+      "name": "아라의 손그림 엽서",
+      "art": "a damp paper postcard on a low crate, folded paper-crane drawing, blue ink smudge, torn corner",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 별"
+       ]
+      },
+      "look": "“아라의 엽서다. ‘파란 신호를 들으면 꼬리에 별이 있는 고래가 온다.’ 종이학도 그렸다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lumi_postcard",
+      "name": "루미의 손그림 엽서",
+      "art": "a damp paper postcard on a low crate, mint-candy wrapper drawing, red crayon edge, curled corner",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 달"
+       ]
+      },
+      "look": "“루미의 엽서다. ‘빨간 신호를 들으면 이마에 달이 있는 고래가 온다.’ 민트 냄새가 난다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bori_postcard",
+      "name": "보리의 손그림 엽서",
+      "art": "a damp paper postcard on a low crate, cracked mug drawing, green pencil shading, water-stained edge",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "초록 잎"
+       ]
+      },
+      "look": "“보리의 엽서다. ‘초록 신호를 들으면 지느러미에 잎이 있는 고래가 온다.’ 머그컵은 또 금이 갔다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "pod_window",
+      "name": "탈출선 창 낙서",
+      "art": "a round escape-pod window with a chipped metal rim, fogged glass, finger-smudged outlines of two whales",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 별",
+        "빨강 달",
+        "초록 잎",
+        "파랑 달",
+        "빨강 잎",
+        "초록 별"
+       ]
+      },
+      "look": "“왼쪽 고래는 꼬리, 이마, 지느러미에 무늬가 하나씩 있다. 오른쪽 고래도 같은 곳에 다른 무늬가 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "launch_case",
+      "name": "잠긴 발사함",
+      "art": "a heavy orange emergency launch case on the floor, black latches, rubber seal, small recessed word lock",
+      "spot": "floor",
+      "face": null,
+      "look": "“발사함이다. 이 안에 내 탈출선 열쇠가 있겠지. 제발 물고기 사료만 아니어라.”",
+      "lock": {
+       "kind": "word",
+       "question": "“노래 고래를 부르는 이름은?”",
+       "options": [],
+       "clues": [
+        "whale_beacon",
+        "ara_postcard",
+        "lumi_postcard",
+        "bori_postcard",
+        "pod_window"
+       ],
+       "how": "비콘의 파랑, 빨강, 초록 불빛을 엽서와 견준다. 파랑은 별, 빨강은 달, 초록은 잎 무늬를 부른다. 창의 왼쪽 고래만 세 무늬를 모두 가졌고, 비콘 순서대로 읽으면 별달잎이다.",
+       "answer": [
+        "별달잎"
+       ],
+       "hints": [
+        "비콘이 깜빡인 색 순서를 다시 보자.",
+        "엽서마다 신호 색과 고래 무늬 하나를 짝지어 준다.",
+        "세 무늬가 모두 있는 고래를 창에서 찾고, 노래 순서로 읽자."
+       ],
+       "wrong": "“아니네. 고래가 내 발음을 싫어하나?”"
+      },
+      "inside": "“열렸다! 탈출선 열쇠다. 뚜껑 안쪽 핀이 빠지며 벽 사진도 펼쳐졌다.”",
+      "hidden_in": null,
+      "item": "pod_key"
+     },
+     {
+      "id": "wall_photo",
+      "name": "펼쳐진 벽 사진",
+      "art": "a folded waterproof crew photograph pinned to a wall panel, faded blue border, bent metal pin",
+      "spot": "wall",
+      "face": null,
+      "look": "“사진 속 아라는 내 탈출선을 가리킨다. 루미와 보리는 고래에게 손을 흔든다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "launch_case",
+      "item": null
+     }
+    ]
+   }
+  }
+ },
+ "result": {
+  "escapable": true,
+  "steps": 36,
+  "errors": {},
+  "synth": "묶은 글을 씀",
+  "stuck": []
+ },
+ "seconds": 256.9,
+ "total": {
+  "calls": 67,
+  "tokens_in": 120120,
+  "tokens_out": 39366
+ }
+}

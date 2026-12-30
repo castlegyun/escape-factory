@@ -1,0 +1,2637 @@
+{
+ "prompt": "침몰하는 우주선. 의무 구역, 기관 구역, 항법 구역, 통신 구역, 도킹 구역을 지나 탈출해야 한다",
+ "level": "hard",
+ "maker": "gpt-5.6-terra",
+ "player": "gpt-5.6-luna",
+ "plan": {
+  "pitches": [
+   "뭉클한 이야기: 나는 선장 도윤 아저씨가 폭발 직후 혼자 탈출하려고 구역을 잠갔다고 믿는다. 그러나 도윤과 동료들은 견습 항해사인 나를 살리려고 각자 돌아갈 수 없는 자리에 남았고, 그 사실을 알면 버려졌다는 서운함이 미안함과 용기로 바뀐다.",
+   "오싹한 이야기: 나는 무인 우주선에 혼자 갇혔다고 믿고, 곳곳의 낙서가 나를 부르는 것을 귀신 탓으로 여긴다. 하지만 나는 오래전 사고로 죽은 아이의 기억을 옮긴 항법 인공지능이고, 낙서는 나를 깨우려 한 부모의 흔적이었다는 사실이 드러난다.",
+   "어처구니없이 웃긴 이야기: 나는 우주선이 테러 때문에 침몰한다고 믿는다. 사실 승무원들이 숨긴 은하 요리대회용 거대 젤리가 냉각 장치를 막았고, 모두가 젤리를 버리지 못해 사태를 키웠다는 사실이 밝혀진다."
+  ],
+  "chosen": "뭉클한 이야기. 침몰하는 배와 잠긴 문은 처음에는 배신처럼 보이지만, 손때 묻은 물건들이 모두 주인공을 살리려 한 선택이었다고 뒤집히면 방을 열 때마다 감정이 바뀐다.",
+  "title": "별비의 마지막 항로",
+  "story": "화물선 별비가 푸른 행성 바다로 떨어진다. 폭발 때 선장 도윤 아저씨가 구역 문을 닫아, 견습 항해사인 나는 의무 구역에 갇혔다. 도킹 구역 탈출정을 열 물건을 찾아야 한다. “도윤 아저씨, 혼자 가신 건 아니죠?”",
+  "goal": "다섯 구역의 물건을 모아 도킹 구역 탈출정을 열고, 도윤 아저씨가 남긴 선택의 뜻을 맞혀야 한다.",
+  "items": [
+   {
+    "id": "crew_pin",
+    "name": "승무원 핀"
+   },
+   {
+    "id": "coolant_cartridge",
+    "name": "냉각 카트리지"
+   },
+   {
+    "id": "route_chip",
+    "name": "구명 항로칩"
+   },
+   {
+    "id": "rescue_frequency_card",
+    "name": "구조 주파수 카드"
+   },
+   {
+    "id": "escape_latch_key",
+    "name": "탈출정 레버 키"
+   }
+  ],
+  "rooms": [
+   {
+    "id": "medical_bay",
+    "name": "의무 구역",
+    "brief": "① 흰 벽과 희미한 비상등 때문에 치료실이라기보다 텅 빈 병실처럼 보인다. 의무관 재이 언니는 쓴 사탕을 좋아했고, 폭발 직전에 누군가의 우주복 산소를 챙겼다.\n② 재이의 사탕 포장지에 적힌 별자리 낱말과 어린이용 호흡 그림책의 빈칸을 견주어 word 자물쇠를 푼다.\n③ 열린 보관함에서는 승무원 핀과 함께, 재이의 빨간 목도리가 내 헬멧에 묶였던 사진이 다시 보인다.",
+    "needs": [],
+    "gives": "crew_pin",
+    "locks": 1,
+    "reveals": "수첩: 의무관 재이 언니는 자기 산소통을 비우고 내 헬멧에 산소줄을 묶었다.",
+    "scene": "Pale tiled walls, a low metal floor, and a narrow frosted window glow under flickering emergency light."
+   },
+   {
+    "id": "engineering_bay",
+    "name": "기관 구역",
+    "brief": "① 뜨거운 배관과 주황 경고등 때문에 엔진이 곧 터질 것처럼 보인다. 선장 도윤 아저씨는 금 간 찻잔을 늘 닦았고, 기관실에서 직접 출력을 붙잡았다.\n② 멈춘 압력계 바늘 세 개와 찻잔 받침에 새긴 끓이는 시간 그림을 견주어 number 자물쇠를 푼다.\n③ 열린 냉각함에서는 냉각 카트리지와 함께, 도윤의 찻잔이 조절판 틈에 단단히 끼워진 까닭이 다시 보인다.",
+    "needs": [
+     "crew_pin"
+    ],
+    "gives": "coolant_cartridge",
+    "locks": 1,
+    "reveals": "수첩: 선장 도윤 아저씨는 엔진 출력을 줄여 탈출정 쪽 선체가 먼저 타지 않게 붙잡았다.",
+    "scene": "Dark ribbed walls, a grated floor, and a thin high window are washed in pulsing orange light."
+   },
+   {
+    "id": "navigation_bay",
+    "name": "항법 구역",
+    "brief": "① 둥근 창 너머 푸른 바다가 가까워 보여, 항로가 완전히 틀어진 조종실처럼 보인다. 항법사 미라 언니는 종이별을 접었고, 내 첫 비행을 위해 별자리 지도를 그려 줬다.\n② 창가의 색 별자리 스티커, 미라의 종이별 무늬, 지도 가장자리의 색 점을 견주어 marks 자물쇠를 푼다.\n③ 열린 지도통에서는 구명 항로칩과 함께, 내가 연습하던 항로가 왜 구조선 쪽을 가리키는지 다시 보인다.",
+    "needs": [
+     "crew_pin"
+    ],
+    "gives": "route_chip",
+    "locks": 1,
+    "reveals": "수첩: 항법사 미라 언니는 내 연습 항로를 구조선으로 바꾸고 자기 자리에는 아무 항로도 남기지 않았다.",
+    "scene": "Curved navy walls, a slanted floor, and a wide round window reveal blue clouds below."
+   },
+   {
+    "id": "communications_bay",
+    "name": "통신 구역",
+    "brief": "① 삐걱대는 안테나와 꺼진 화면 때문에 아무도 구조 신호를 못 보낸 곳처럼 보인다. 통신 담당인 도윤 아저씨는 말보다 손편지를 믿었고, 재이 언니에게는 늘 사탕을 숨겨 줬다.\n② 벽에 붙은 사탕 봉지의 별 그림 순서와 도윤이 미리 써 둔 짧은 편지 조각을 견주어 order 자물쇠를 푼다.\n③ 열린 송신함에서는 구조 주파수 카드와 함께, 도윤이 내 이름을 맨 위에 적은 작은 구조 표지가 다시 보인다.",
+    "needs": [
+     "coolant_cartridge",
+     "route_chip"
+    ],
+    "gives": "rescue_frequency_card",
+    "locks": 1,
+    "reveals": "수첩: 도윤 아저씨는 구조선에 보낼 표지 맨 위에 내 이름을 쓰고, 다른 이름들은 접어 두었다.",
+    "scene": "Tall gray walls, a vibrating steel floor, and a small rain-streaked porthole sit in cold blue light."
+   },
+   {
+    "id": "docking_bay",
+    "name": "도킹 구역",
+    "brief": "① 둥근 탈출정 문과 검은 우주복 자국 때문에 누군가 이미 떠난 자리처럼 보인다. 도윤 아저씨는 낡은 장갑을 기워 썼고, 마지막까지 수동 레버를 믿었다.\n② 우주복 장갑의 손가락 수선 자국, 좌석 아래의 점검 그림, 문틀의 찍힌 표시를 견주어 number 자물쇠를 푼다.\n③ 열린 레버함에서는 탈출정 레버 키와 함께, 도윤의 장갑 한 짝이 문 바깥 수동 장치에 남은 까닭이 다시 보인다.",
+    "needs": [
+     "rescue_frequency_card"
+    ],
+    "gives": "escape_latch_key",
+    "locks": 1,
+    "reveals": "수첩: 도윤 아저씨는 탈출정 문을 밖에서 붙잡고 있었고, 자기 좌석 끈은 풀어 놓았다.",
+    "scene": "Round steel walls, a bolted dark floor, and a large oval hatch reflect a single white emergency lamp."
+   }
+  ],
+  "exit_needs": [
+   "crew_pin",
+   "coolant_cartridge",
+   "route_chip",
+   "rescue_frequency_card",
+   "escape_latch_key"
+  ],
+  "final": {
+   "question": "도윤 아저씨는 왜 날 탈출정에 태웠을까?",
+   "options": [
+    "내가 살아남아야 해서.",
+    "내가 선체를 고쳐야 해서.",
+    "내가 화물을 지켜야 해서.",
+    "내가 벌을 받아야 해서."
+   ],
+   "why": "재이는 주인공에게 산소를 넘겼고, 미라는 주인공만 쓸 구조 항로를 만들었다. 도윤은 구조 표지에 주인공 이름을 적고 엔진과 문을 밖에서 붙잡았다. 모두가 주인공의 생존을 위해 자기 몫을 포기한 사실만 남는다.",
+   "answer": "내가 살아남아야 해서.",
+   "wrong_ending": "레버가 움직이지 않고 다시 잠긴다. “아니야, 도윤 아저씨는 그런 사람 아니었어.”"
+  },
+  "ending": "탈출정이 별비에서 떨어져 나가자, 도윤 아저씨의 찻잔만 창가에서 작아졌다. 나는 재이 언니의 빨간 목도리를 꼭 쥐었다. “돌아가면 따뜻한 차부터 끓일게요. 두 잔으로요.”"
+ },
+ "picks": [
+  {
+   "answer": "내가 살아남아야 해서.",
+   "picks": [
+    {
+     "reason": "도윤 아저씨와 다른 승무원들은 자신의 산소·자리·안전을 포기하면서까지 나를 구조 대상으로 삼았다. 모든 기록이 내가 살아남도록 돕는 행동을 가리킨다.",
+     "choice": "내가 살아남아야 해서."
+    },
+    {
+     "reason": "수첩의 모든 기록에서 도윤 아저씨와 동료들이 자신을 희생해 ‘나’를 구조하려 한 것이 드러난다. 탈출정 문까지 밖에서 붙잡고 있었으므로, 나를 살리기 위해 태운 것이다.",
+     "choice": "내가 살아남아야 해서."
+    },
+    {
+     "reason": "수첩의 모든 기록에서 도윤 아저씨와 동료들이 자신의 자리·산소·항로·안전을 희생해 ‘나’를 살리려 한 것이 드러난다.",
+     "choice": "내가 살아남아야 해서."
+    }
+   ]
+  }
+ ],
+ "todo": [],
+ "drafts": [
+  {
+   "room": "medical_bay",
+   "turn": 1,
+   "order": "[세계관] 화물선 별비가 푸른 행성 바다로 떨어진다. 폭발 때 선장 도윤 아저씨가 구역 문을 닫아, 견습 항해사인 나는 의무 구역에 갇혔다. 도킹 구역 탈출정을 열 물건을 찾아야 한다. “도윤 아저씨, 혼자 가신 건 아니죠?”\n[맡은 방] 의무 구역\n[제작 지시] ① 흰 벽과 희미한 비상등 때문에 치료실이라기보다 텅 빈 병실처럼 보인다. 의무관 재이 언니는 쓴 사탕을 좋아했고, 폭발 직전에 누군가의 우주복 산소를 챙겼다.\n② 재이의 사탕 포장지에 적힌 별자리 낱말과 어린이용 호흡 그림책의 빈칸을 견주어 word 자물쇠를 푼다.\n③ 열린 보관함에서는 승무원 핀과 함께, 재이의 빨간 목도리가 내 헬멧에 묶였던 사진이 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 없음\n[이 방이 줘야 하는 물건] 승무원 핀 (item=crew_pin)\n[방을 풀면 수첩에 적히는 조각] 수첩: 의무관 재이 언니는 자기 산소통을 비우고 내 헬멧에 산소줄을 묶었다.\n[다른 워커가 맡은 방] 기관 구역: ① 뜨거운 배관과 주황 경고등 때문에 엔진이 곧 터질 것처럼 보인다. 선장 도윤 아저씨는 금 간 찻잔을 늘 닦았고, 기관실에서 직접 출력을 붙잡; 항법 구역: ① 둥근 창 너머 푸른 바다가 가까워 보여, 항로가 완전히 틀어진 조종실처럼 보인다. 항법사 미라 언니는 종이별을 접었고, 내 첫 비행을 위해 ; 통신 구역: ① 삐걱대는 안테나와 꺼진 화면 때문에 아무도 구조 신호를 못 보낸 곳처럼 보인다. 통신 담당인 도윤 아저씨는 말보다 손편지를 믿었고, 재이 언; 도킹 구역: ① 둥근 탈출정 문과 검은 우주복 자국 때문에 누군가 이미 떠난 자리처럼 보인다. 도윤 아저씨는 낡은 장갑을 기워 썼고, 마지막까지 수동 레버를",
+   "fix": "",
+   "content": {
+    "intro": "흰 벽과 비상등뿐이라 치료실보다 빈 병실 같다. 폭발 때 문이 잠겼다. 도킹 구역 탈출정을 열 승무원 핀을 찾아야 한다.",
+    "things": [
+     {
+      "id": "locker",
+      "name": "의무 보관함",
+      "art": "tall white metal wall cabinet, scratched sliding door, tiny recessed handle, pale blue medical cross badge, dust in the door seam",
+      "spot": "wall",
+      "face": null,
+      "look": "하얀 보관함이다. 문틈에 사탕 가루가 끼었네. 의무관도 야근하면 당이 떨어지지.",
+      "lock": {
+       "kind": "word",
+       "question": "보관함 쪽지다. ‘재이가 좋아한 별자리 낱말을 완성해.’",
+       "options": [],
+       "clues": [
+        "candy_wrapper",
+        "breathing_book"
+       ],
+       "how": "사탕 포장지는 재이가 좋아한 별자리 낱말의 앞부분이 물병이라고 알려 준다. 호흡 그림책은 물병과 산소통을 제자리에 둔다는 문장으로 빈칸에 들어갈 말이 자리임을 알려 준다. 물병 뒤에 자리를 붙여 별자리 낱말을 완성한다.",
+       "answer": [
+        "물병자리"
+       ],
+       "hints": [
+        "쓴 사탕 포장지에서 별자리 낱말의 앞부분을 찾는다.",
+        "호흡 그림책의 빈칸에 자연스럽게 들어갈 말을 생각한다.",
+        "포장지의 말 뒤에 그림책에서 찾은 말을 붙인다."
+       ],
+       "wrong": "아니네. 재이 언니는 쓴 사탕도 고르는 기준이 있었지."
+      },
+      "inside": "열렸다! 승무원 핀과 빈 산소통 기록이다. 재이 언니가 자기 산소통을 비우고 내 헬멧에 산소줄을 묶었다.",
+      "hidden_in": null,
+      "item": "crew_pin"
+     },
+     {
+      "id": "emergency_lamp",
+      "name": "비상등",
+      "art": "small oval emergency wall lamp, dim red cover, loose side screw, dusty white bracket",
+      "spot": "wall",
+      "face": null,
+      "look": "비상등이 힘없이 깜빡인다. 나보다 먼저 지치면 안 되는데.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "candy_wrapper",
+      "name": "쓴 사탕 포장지",
+      "art": "crumpled silver candy wrapper on a shallow tray, dark green edge, tiny star shapes, torn corner",
+      "spot": "floor",
+      "face": null,
+      "look": "재이 언니의 쓴 사탕 포장지다. ‘내가 좋아하는 별자리 낱말은 물병___.’ 뒤가 찢겨 나갔다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "breathing_book",
+      "name": "어린이용 호흡 그림책",
+      "art": "thin picture book on a low stool, pale blue cover, cartoon child in a helmet, simple blue bottle picture beside an empty speech bubble",
+      "spot": "floor",
+      "face": null,
+      "look": "어린이용 호흡 그림책이다. ‘물병과 산소통은 제 ___에 둬.’ 빈칸 옆엔 제자리에 놓인 물병 그림이다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "exam_cot",
+      "name": "접이식 진료 침대",
+      "art": "narrow folded medical cot, gray vinyl cushion, silver legs, one wrinkled white blanket corner",
+      "spot": "floor",
+      "face": null,
+      "look": "접이식 진료 침대다. 여기 누우면 아픈 척하다가 진짜 울 것 같다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "scarf_photo",
+      "name": "빨간 목도리 사진",
+      "art": "creased glossy photograph on the opened cabinet shelf, astronaut helmet, bright red scarf tied around the helmet rim, clear hose beside it",
+      "spot": "floor",
+      "face": null,
+      "look": "내 헬멧에 재이 언니의 빨간 목도리가 묶인 사진이다. 목도리 아래로 산소줄도 보인다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "locker",
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    [
+     "의무 보관함: 정답이 '쓴 사탕 포장지'의 글에 그대로 적혀 있다"
+    ],
+    []
+   ]
+  },
+  {
+   "room": "engineering_bay",
+   "turn": 1,
+   "order": "[세계관] 화물선 별비가 푸른 행성 바다로 떨어진다. 폭발 때 선장 도윤 아저씨가 구역 문을 닫아, 견습 항해사인 나는 의무 구역에 갇혔다. 도킹 구역 탈출정을 열 물건을 찾아야 한다. “도윤 아저씨, 혼자 가신 건 아니죠?”\n[맡은 방] 기관 구역\n[제작 지시] ① 뜨거운 배관과 주황 경고등 때문에 엔진이 곧 터질 것처럼 보인다. 선장 도윤 아저씨는 금 간 찻잔을 늘 닦았고, 기관실에서 직접 출력을 붙잡았다.\n② 멈춘 압력계 바늘 세 개와 찻잔 받침에 새긴 끓이는 시간 그림을 견주어 number 자물쇠를 푼다.\n③ 열린 냉각함에서는 냉각 카트리지와 함께, 도윤의 찻잔이 조절판 틈에 단단히 끼워진 까닭이 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 승무원 핀\n[이 방이 줘야 하는 물건] 냉각 카트리지 (item=coolant_cartridge)\n[방을 풀면 수첩에 적히는 조각] 수첩: 선장 도윤 아저씨는 엔진 출력을 줄여 탈출정 쪽 선체가 먼저 타지 않게 붙잡았다.\n[다른 워커가 맡은 방] 의무 구역: ① 흰 벽과 희미한 비상등 때문에 치료실이라기보다 텅 빈 병실처럼 보인다. 의무관 재이 언니는 쓴 사탕을 좋아했고, 폭발 직전에 누군가의 우주복; 항법 구역: ① 둥근 창 너머 푸른 바다가 가까워 보여, 항로가 완전히 틀어진 조종실처럼 보인다. 항법사 미라 언니는 종이별을 접었고, 내 첫 비행을 위해 ; 통신 구역: ① 삐걱대는 안테나와 꺼진 화면 때문에 아무도 구조 신호를 못 보낸 곳처럼 보인다. 통신 담당인 도윤 아저씨는 말보다 손편지를 믿었고, 재이 언; 도킹 구역: ① 둥근 탈출정 문과 검은 우주복 자국 때문에 누군가 이미 떠난 자리처럼 보인다. 도윤 아저씨는 낡은 장갑을 기워 썼고, 마지막까지 수동 레버를",
+   "fix": "",
+   "content": {
+    "intro": "기관 구역은 뜨거운 배관과 주황 경고등 때문에 곧 터질 것 같다. “도윤 아저씨가 여기서 엔진 출력을 붙잡았던 거야?”",
+    "things": [
+     {
+      "id": "sun_gauge",
+      "name": "해 표시 압력계",
+      "art": "round brass pressure gauge, cracked glass, rusty rim, soot-smudged casing",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "01:50"
+       ]
+      },
+      "look": "“노란 해 표지가 붙은 압력계다. 바늘이 이 시각에서 멈췄다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "droplet_gauge",
+      "name": "물방울 표시 압력계",
+      "art": "round brass pressure gauge, cracked glass, rusty rim, soot-smudged casing",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "03:15"
+       ]
+      },
+      "look": "“하얀 물방울 표지가 붙은 압력계다. 바늘은 꼼짝도 안 한다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "star_gauge",
+      "name": "별 표시 압력계",
+      "art": "round brass pressure gauge, cracked glass, rusty rim, soot-smudged casing",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "04:20"
+       ]
+      },
+      "look": "“파란 별 표지가 붙은 압력계다. 아저씨가 끝까지 지킨 계기 같아.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "tea_saucer",
+      "name": "찻잔 받침",
+      "art": "white porcelain saucer, blue rim, hairline crack, dried tea stain",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 해",
+        "하양 물방울",
+        "파랑 별"
+       ]
+      },
+      "look": "“금 간 찻잔 받침이다. 도윤 아저씨가 늘 닦던 찻잔과 한 쌍이겠지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cooling_case",
+      "name": "냉각함",
+      "art": "silver insulated case, frosted lid, black number keypad, blue coolant tubes",
+      "spot": "floor",
+      "face": null,
+      "look": "“냉각함이다. 안에 카트리지가 있겠지. 제발 아이스크림만 있지는 말자.”",
+      "lock": {
+       "kind": "number",
+       "question": "“도윤 아저씨 차는 몇 분 동안 끓였지? 세 자리로 넣자.”",
+       "options": [],
+       "clues": [
+        "tea_saucer",
+        "sun_gauge",
+        "droplet_gauge",
+        "star_gauge"
+       ],
+       "how": "찻잔 받침의 무늬는 해, 물방울, 별 순서다. 같은 표지가 붙은 압력계의 멈춘 시각을 그 순서로 읽는다. 01:50부터 03:15까지는 85분이고, 03:15부터 04:20까지는 65분이다. 두 구간을 합쳐 150분을 넣는다.",
+       "answer": [
+        "150"
+       ],
+       "hints": [
+        "찻잔 받침의 무늬 순서를 보자.",
+        "각 무늬와 같은 표지가 붙은 압력계를 차례로 찾자.",
+        "처음 시각부터 중간 시각, 중간 시각부터 마지막 시각까지 흐른 분을 더하자."
+       ],
+       "wrong": "“삐빅. 아니야. 아저씨 찻물보다 내 머리가 먼저 끓겠다.”"
+      },
+      "inside": "“냉각 카트리지다! 찻잔은 레버를 고정한 거였어. 선장 도윤 아저씨는 엔진 출력을 줄여 탈출정 쪽 선체가 먼저 타지 않게 붙잡았다.”",
+      "hidden_in": null,
+      "item": "coolant_cartridge"
+     },
+     {
+      "id": "doyun_cup",
+      "name": "도윤 아저씨의 찻잔",
+      "art": "cracked ceramic teacup, blue handle, brown tea ring, dented metal base",
+      "spot": "floor",
+      "face": null,
+      "look": "“금 간 찻잔이 조절판 틈에 단단히 끼었다. 아저씨는 이걸 닦아서 계속 쓰셨지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "errors": [
+    "냉각함: 정답이 '해 표시 압력계'의 글에 그대로 적혀 있다",
+    "냉각함의 inside 가 74자다. 70자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다"
+   ],
+   "history": [
+    [
+     "냉각함: 정답이 '압력 조절판'의 글에 그대로 적혀 있다"
+    ],
+    [
+     "찻잔 받침: 그림 단서의 값이 형식에 맞지 않는다(['yellow sun', 'white droplet', 'blue star'])",
+     "냉각함: 정답이 '별 표시 압력계'의 글에 그대로 적혀 있다",
+     "벽에는 3개, 바닥에는 5개까지만 놓을 수 있다(지금 벽 1개, 바닥 6개)",
+     "냉각함의 inside 가 78자다. 70자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다"
+    ],
+    [
+     "냉각함: 정답이 '해 표시 압력계'의 글에 그대로 적혀 있다",
+     "냉각함의 inside 가 74자다. 70자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다"
+    ]
+   ]
+  },
+  {
+   "room": "navigation_bay",
+   "turn": 1,
+   "order": "[세계관] 화물선 별비가 푸른 행성 바다로 떨어진다. 폭발 때 선장 도윤 아저씨가 구역 문을 닫아, 견습 항해사인 나는 의무 구역에 갇혔다. 도킹 구역 탈출정을 열 물건을 찾아야 한다. “도윤 아저씨, 혼자 가신 건 아니죠?”\n[맡은 방] 항법 구역\n[제작 지시] ① 둥근 창 너머 푸른 바다가 가까워 보여, 항로가 완전히 틀어진 조종실처럼 보인다. 항법사 미라 언니는 종이별을 접었고, 내 첫 비행을 위해 별자리 지도를 그려 줬다.\n② 창가의 색 별자리 스티커, 미라의 종이별 무늬, 지도 가장자리의 색 점을 견주어 marks 자물쇠를 푼다.\n③ 열린 지도통에서는 구명 항로칩과 함께, 내가 연습하던 항로가 왜 구조선 쪽을 가리키는지 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 승무원 핀\n[이 방이 줘야 하는 물건] 구명 항로칩 (item=route_chip)\n[방을 풀면 수첩에 적히는 조각] 수첩: 항법사 미라 언니는 내 연습 항로를 구조선으로 바꾸고 자기 자리에는 아무 항로도 남기지 않았다.\n[다른 워커가 맡은 방] 의무 구역: ① 흰 벽과 희미한 비상등 때문에 치료실이라기보다 텅 빈 병실처럼 보인다. 의무관 재이 언니는 쓴 사탕을 좋아했고, 폭발 직전에 누군가의 우주복; 기관 구역: ① 뜨거운 배관과 주황 경고등 때문에 엔진이 곧 터질 것처럼 보인다. 선장 도윤 아저씨는 금 간 찻잔을 늘 닦았고, 기관실에서 직접 출력을 붙잡; 통신 구역: ① 삐걱대는 안테나와 꺼진 화면 때문에 아무도 구조 신호를 못 보낸 곳처럼 보인다. 통신 담당인 도윤 아저씨는 말보다 손편지를 믿었고, 재이 언; 도킹 구역: ① 둥근 탈출정 문과 검은 우주복 자국 때문에 누군가 이미 떠난 자리처럼 보인다. 도윤 아저씨는 낡은 장갑을 기워 썼고, 마지막까지 수동 레버를",
+   "fix": "",
+   "content": {
+    "intro": "둥근 창 너머 푸른 바다가 코앞이다. 조종대는 엉뚱한 쪽을 향했고, 미라 언니의 지도통은 잠겨 있다. “항로칩은 저 안이겠지?”",
+    "things": [
+     {
+      "id": "porthole",
+      "name": "둥근 창",
+      "art": "thick brass porthole, deep blue ocean outside, four small sticker marks on the inner rim, loose bolts",
+      "spot": "wall",
+      "face": null,
+      "look": "“창 스티커 아래에 왼쪽부터 고래자리, 돛자리, 섬자리, 혜성자리라고 적혀 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "star_map",
+      "name": "첫 비행 별자리 지도",
+      "art": "aged navy paper star chart, brass wall clips, faded route lines, torn lower corner, small start notch",
+      "spot": "wall",
+      "face": null,
+      "look": "“내 첫 비행 때 미라 언니가 그려 준 지도다. 가장자리 점은 시작 표시부터 이어져 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "paper_stars",
+      "name": "미라의 종이별",
+      "art": "four folded white paper pieces on a steel console, crisp creases, pencil smudges, one loose corner",
+      "spot": "floor",
+      "face": null,
+      "look": "“미라 언니가 접던 종이별이다. 아래에는 왼쪽부터 고래, 돛, 섬, 혜성이라고 쓰여 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "map_tube",
+      "name": "지도통",
+      "art": "long silver map tube, dark blue cap, six-mark rotary dial, scratched carrying strap, small latch",
+      "spot": "floor",
+      "face": null,
+      "look": "“지도통이다. 미라 언니는 중요한 항로는 꼭 이 통에 넣었다.”",
+      "lock": {
+       "kind": "marks",
+       "question": "“첫 비행에 맞춘 종이별 순서는?”",
+       "options": [
+        "blue moon",
+        "blue snow",
+        "green leaf",
+        "red moon",
+        "red sun",
+        "yellow sun"
+       ],
+       "clues": [
+        "porthole",
+        "star_map",
+        "paper_stars"
+       ],
+       "how": "지도 가장자리 점은 노랑, 빨강, 초록, 파랑 순서다. 창에서 같은 색 별자리 이름을 찾으면 혜성, 고래, 섬, 돛이다. 종이별에서 그 이름의 무늬를 찾으면 해, 달, 잎, 눈이다. 따라서 노랑 해, 빨강 달, 초록 잎, 파랑 눈 순서다.",
+       "answer": [
+        "yellow sun",
+        "red moon",
+        "green leaf",
+        "blue snow"
+       ],
+       "hints": [
+        "별자리 지도의 가장자리 점을 시작 표시부터 다시 봐야겠다.",
+        "창 스티커의 색과 별자리 이름을 종이별 아래 이름에 이어 보자.",
+        "지도 색 순서에 맞는 종이별 무늬를 다이얼에 맞추면 되겠다."
+       ],
+       "wrong": "“아니네. 미라 언니라면 별자리 이름부터 맞춰 보라고 했겠지.”"
+      },
+      "inside": "“열렸다! 구명 항로칩이다. 내 연습 항로는 구조선을 가리킨다. 미라 언니는 자기 자리엔 아무 항로도 안 남겼다.”",
+      "hidden_in": null,
+      "item": "route_chip"
+     },
+     {
+      "id": "navigation_console",
+      "name": "항법 조종대",
+      "art": "steel navigation console, tilted black screen, worn joystick, blinking amber lamp, tangled cable",
+      "spot": "floor",
+      "face": null,
+      "look": "“조종대가 바다 쪽으로 고개를 돌렸다. 기계도 멀미를 하나 보다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "crew_pin",
+      "name": "승무원 핀",
+      "art": "small silver crew pin on a blue lanyard, scratched star emblem, bent clasp, faint red thread",
+      "spot": "floor",
+      "face": null,
+      "look": "“내 승무원 핀이다. 견습 딱지를 달고도 여기까지 왔네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "errors": [
+    "둥근 창: 그림 단서의 값이 형식에 맞지 않는다(['red star', 'blue star', 'green star', 'yellow star'])",
+    "첫 비행 별자리 지도: 그림 단서의 값이 형식에 맞지 않는다(['yellow star', 'red star', 'green star', 'blue star'])",
+    "미라의 종이별: 그림 단서의 값이 형식에 맞지 않는다(['white moon', 'white snow', 'white leaf', 'white sun'])",
+    "지도통: 무늬 다이얼은 정해진 무늬 4~6개를 보기로 두고 그 가운데 3~4개를 정답으로 해야 한다"
+   ],
+   "history": [
+    [
+     "둥근 창: 그림 단서의 값이 형식에 맞지 않는다(['red star', 'blue star', 'green star', 'yellow star'])",
+     "첫 비행 별자리 지도: 그림 단서의 값이 형식에 맞지 않는다(['yellow star', 'red star', 'green star', 'blue star'])",
+     "미라의 종이별: 그림 단서의 값이 형식에 맞지 않는다(['white moon', 'white snow', 'white leaf', 'white sun'])",
+     "지도통: 무늬 다이얼은 정해진 무늬 4~6개를 보기로 두고 그 가운데 3~4개를 정답으로 해야 한다",
+     "방의 intro 가 94자다. 75자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다"
+    ],
+    [
+     "둥근 창: 그림 단서의 값이 형식에 맞지 않는다(['red star', 'blue star', 'green star', 'yellow star'])",
+     "첫 비행 별자리 지도: 그림 단서의 값이 형식에 맞지 않는다(['yellow star', 'red star', 'green star', 'blue star'])",
+     "미라의 종이별: 그림 단서의 값이 형식에 맞지 않는다(['white moon', 'white snow', 'white leaf', 'white sun'])",
+     "지도통: 무늬 다이얼은 정해진 무늬 4~6개를 보기로 두고 그 가운데 3~4개를 정답으로 해야 한다"
+    ],
+    [
+     "둥근 창: 그림 단서의 값이 형식에 맞지 않는다(['red star', 'blue star', 'green star', 'yellow star'])",
+     "첫 비행 별자리 지도: 그림 단서의 값이 형식에 맞지 않는다(['yellow star', 'red star', 'green star', 'blue star'])",
+     "미라의 종이별: 그림 단서의 값이 형식에 맞지 않는다(['white moon', 'white snow', 'white leaf', 'white sun'])",
+     "지도통: 무늬 다이얼은 정해진 무늬 4~6개를 보기로 두고 그 가운데 3~4개를 정답으로 해야 한다"
+    ]
+   ]
+  },
+  {
+   "room": "communications_bay",
+   "turn": 1,
+   "order": "[세계관] 화물선 별비가 푸른 행성 바다로 떨어진다. 폭발 때 선장 도윤 아저씨가 구역 문을 닫아, 견습 항해사인 나는 의무 구역에 갇혔다. 도킹 구역 탈출정을 열 물건을 찾아야 한다. “도윤 아저씨, 혼자 가신 건 아니죠?”\n[맡은 방] 통신 구역\n[제작 지시] ① 삐걱대는 안테나와 꺼진 화면 때문에 아무도 구조 신호를 못 보낸 곳처럼 보인다. 통신 담당인 도윤 아저씨는 말보다 손편지를 믿었고, 재이 언니에게는 늘 사탕을 숨겨 줬다.\n② 벽에 붙은 사탕 봉지의 별 그림 순서와 도윤이 미리 써 둔 짧은 편지 조각을 견주어 order 자물쇠를 푼다.\n③ 열린 송신함에서는 구조 주파수 카드와 함께, 도윤이 내 이름을 맨 위에 적은 작은 구조 표지가 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 냉각 카트리지, 구명 항로칩\n[이 방이 줘야 하는 물건] 구조 주파수 카드 (item=rescue_frequency_card)\n[방을 풀면 수첩에 적히는 조각] 수첩: 도윤 아저씨는 구조선에 보낼 표지 맨 위에 내 이름을 쓰고, 다른 이름들은 접어 두었다.\n[다른 워커가 맡은 방] 의무 구역: ① 흰 벽과 희미한 비상등 때문에 치료실이라기보다 텅 빈 병실처럼 보인다. 의무관 재이 언니는 쓴 사탕을 좋아했고, 폭발 직전에 누군가의 우주복; 기관 구역: ① 뜨거운 배관과 주황 경고등 때문에 엔진이 곧 터질 것처럼 보인다. 선장 도윤 아저씨는 금 간 찻잔을 늘 닦았고, 기관실에서 직접 출력을 붙잡; 항법 구역: ① 둥근 창 너머 푸른 바다가 가까워 보여, 항로가 완전히 틀어진 조종실처럼 보인다. 항법사 미라 언니는 종이별을 접었고, 내 첫 비행을 위해 ; 도킹 구역: ① 둥근 탈출정 문과 검은 우주복 자국 때문에 누군가 이미 떠난 자리처럼 보인다. 도윤 아저씨는 낡은 장갑을 기워 썼고, 마지막까지 수동 레버를",
+   "fix": "",
+   "content": {
+    "intro": "통신 구역은 삐걱대는 안테나와 꺼진 화면뿐이다. 송신함만 열면 도킹 구역 탈출정에 쓸 물건을 찾을 수 있을 텐데.",
+    "things": [
+     {
+      "id": "bent_antenna",
+      "name": "삐걱대는 안테나",
+      "art": "bent steel antenna mast, dull gray joints, loose copper wire, small rust patches",
+      "spot": "wall",
+      "face": null,
+      "look": "안테나 관절이 덜컹거린다. 이 꼴로는 구조 신호를 보내도 바다 새만 들었겠다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "dead_monitor",
+      "name": "꺼진 통신 화면",
+      "art": "black glass monitor, dark navy metal frame, cracked lower corner, tiny unlit indicator lamp",
+      "spot": "wall",
+      "face": null,
+      "look": "구조 신호 창은 새까맣다. 도윤 아저씨가 여기서 얼마나 답답했을까.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "candy_bag",
+      "name": "벽의 사탕 봉지",
+      "art": "clear plastic candy bag, faded blue paper header, four wrapped candies, torn tape corners",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 별",
+        "파랑 별",
+        "노랑 별",
+        "초록 별"
+       ]
+      },
+      "look": "봉지 아래에 적혔다. ‘빨강=민트, 파랑=자두, 노랑=레몬, 초록=우유.’",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "letter_tray",
+      "name": "손편지 쟁반",
+      "art": "shallow aluminum tray, four cream paper slips, blue envelope, curled paper edges",
+      "spot": "floor",
+      "face": null,
+      "look": "도윤 아저씨가 미리 쓴 조각 넷이다. ‘민트는 재이에게.’ ‘자두는 미라에게.’ ‘레몬은 기관장에게.’ ‘우유는 견습에게.’",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "transmitter_box",
+      "name": "잠긴 송신함",
+      "art": "heavy navy transmitter case, silver latch, round selector buttons, scratched handle",
+      "spot": "floor",
+      "face": null,
+      "look": "송신함은 단단히 잠겼다. 도윤 아저씨는 중요한 말일수록 손으로 남겼다.",
+      "lock": {
+       "kind": "order",
+       "question": "송신함 쪽지다. ‘사탕 편지의 차례를 골라.’",
+       "options": [
+        "우유는 견습에게.",
+        "레몬은 기관장에게.",
+        "민트는 재이에게.",
+        "자두는 미라에게."
+       ],
+       "clues": [
+        "candy_bag",
+        "letter_tray"
+       ],
+       "how": "사탕 봉지의 별은 빨강, 파랑, 노랑, 초록 순서다. 봉지의 맛 표기로 각각 민트, 자두, 레몬, 우유임을 안다. 손편지 조각에서 각 맛이 든 문장을 찾아 그 순서로 놓는다.",
+       "answer": [
+        "민트는 재이에게.",
+        "자두는 미라에게.",
+        "레몬은 기관장에게.",
+        "우유는 견습에게."
+       ],
+       "hints": [
+        "벽의 사탕 봉지를 다시 보자.",
+        "별의 색마다 적힌 맛과 손편지의 사탕 이름을 견주자.",
+        "봉지의 별 순서대로 맞는 편지 조각을 놓자."
+       ],
+       "wrong": "철컥, 하고 멈췄다. 도윤 아저씨, 편지 순서까지 꼼꼼하셨네."
+      },
+      "inside": "철컥! 구조 주파수 카드가 나왔다. 밑에는 도윤 아저씨가 접어 둔 작은 표지도 있다.",
+      "hidden_in": null,
+      "item": "rescue_frequency_card"
+     },
+     {
+      "id": "crooked_stool",
+      "name": "기울어진 의자",
+      "art": "small folding stool, gray canvas seat, one bent aluminum leg, loose black bolt",
+      "spot": "floor",
+      "face": null,
+      "look": "의자 다리 하나가 휘었다. 앉았다간 구조 전에 내가 먼저 접히겠다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "rescue_marker",
+      "name": "접힌 구조 표지",
+      "art": "small white laminated marker, folded corners, red border, metal clip",
+      "spot": "floor",
+      "face": null,
+      "look": "펼친 표지 맨 위에 내 이름만 크게 있다. 다른 이름들은 안쪽으로 접어 두셨다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "transmitter_box",
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    []
+   ]
+  },
+  {
+   "room": "docking_bay",
+   "turn": 1,
+   "order": "[세계관] 화물선 별비가 푸른 행성 바다로 떨어진다. 폭발 때 선장 도윤 아저씨가 구역 문을 닫아, 견습 항해사인 나는 의무 구역에 갇혔다. 도킹 구역 탈출정을 열 물건을 찾아야 한다. “도윤 아저씨, 혼자 가신 건 아니죠?”\n[맡은 방] 도킹 구역\n[제작 지시] ① 둥근 탈출정 문과 검은 우주복 자국 때문에 누군가 이미 떠난 자리처럼 보인다. 도윤 아저씨는 낡은 장갑을 기워 썼고, 마지막까지 수동 레버를 믿었다.\n② 우주복 장갑의 손가락 수선 자국, 좌석 아래의 점검 그림, 문틀의 찍힌 표시를 견주어 number 자물쇠를 푼다.\n③ 열린 레버함에서는 탈출정 레버 키와 함께, 도윤의 장갑 한 짝이 문 바깥 수동 장치에 남은 까닭이 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 구조 주파수 카드\n[이 방이 줘야 하는 물건] 탈출정 레버 키 (item=escape_latch_key)\n[방을 풀면 수첩에 적히는 조각] 수첩: 도윤 아저씨는 탈출정 문을 밖에서 붙잡고 있었고, 자기 좌석 끈은 풀어 놓았다.\n[다른 워커가 맡은 방] 의무 구역: ① 흰 벽과 희미한 비상등 때문에 치료실이라기보다 텅 빈 병실처럼 보인다. 의무관 재이 언니는 쓴 사탕을 좋아했고, 폭발 직전에 누군가의 우주복; 기관 구역: ① 뜨거운 배관과 주황 경고등 때문에 엔진이 곧 터질 것처럼 보인다. 선장 도윤 아저씨는 금 간 찻잔을 늘 닦았고, 기관실에서 직접 출력을 붙잡; 항법 구역: ① 둥근 창 너머 푸른 바다가 가까워 보여, 항로가 완전히 틀어진 조종실처럼 보인다. 항법사 미라 언니는 종이별을 접었고, 내 첫 비행을 위해 ; 통신 구역: ① 삐걱대는 안테나와 꺼진 화면 때문에 아무도 구조 신호를 못 보낸 곳처럼 보인다. 통신 담당인 도윤 아저씨는 말보다 손편지를 믿었고, 재이 언",
+   "fix": "",
+   "content": {
+    "intro": "도킹 구역의 둥근 탈출정 문이 닫혀 있다. 검은 우주복 자국은 문 앞에서 끊긴다. “도윤 아저씨, 먼저 가신 건 아니죠?”",
+    "things": [
+     {
+      "id": "escape_pod_door",
+      "name": "둥근 탈출정 문",
+      "art": "a round steel escape-pod hatch, blue rim light, thick wheel handle, dark viewport",
+      "spot": "wall",
+      "face": null,
+      "look": "둥근 탈출정 문은 꼭 닫혀 있다. 문 앞의 검은 우주복 자국은 여기서 뚝 끊긴다. “누가 먼저 탔으면, 문이라도 열어 두지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "doyun_suit_rack",
+      "name": "우주복 걸이",
+      "art": "a metal suit rack, black pressure suit, one worn glove, gray repair thread",
+      "spot": "floor",
+      "face": null,
+      "look": "검은 우주복의 오른손 장갑이다. 엄지는 동그라미, 검지는 X, 중지는 세 줄, 새끼는 지그재그로 기웠다. “도윤 아저씨, 바느질도 참 못 숨기네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "folding_seat",
+      "name": "접이식 좌석",
+      "art": "an aluminum folding seat, torn gray cushion, bolted rails, underside service panel",
+      "spot": "floor",
+      "face": null,
+      "look": "좌석 아래 점검 그림이다. 엄지는 1, 검지는 2, 중지는 3, 새끼는 4라고 적혀 있다. “손가락도 번호표를 달았네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "outer_device_frame",
+      "name": "바깥 장치 쪽 문틀",
+      "art": "a thick steel doorway frame, chipped paint, rubber seal, recessed manual mechanism",
+      "spot": "wall",
+      "face": null,
+      "look": "바깥 수동 장치 쪽 문틀에 눌린 자국이 넷이다. 왼쪽부터 X, 세 줄, 동그라미, 지그재그다. “장갑 낀 손을 아주 세게 짚었네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "manual_lever_box",
+      "name": "수동 레버함",
+      "art": "a dented yellow emergency lever box, small keypad, red latch, exposed hinge",
+      "spot": "floor",
+      "face": null,
+      "look": "레버함은 비상용인데도 잠겨 있다. “이런 건 급할수록 더 안 열리지.”",
+      "lock": {
+       "kind": "number",
+       "question": "“문틀 수선 자국 순서를 네 자리로.”",
+       "options": [],
+       "clues": [
+        "doyun_suit_rack",
+        "folding_seat",
+        "outer_device_frame"
+       ],
+       "how": "우주복 장갑에서 수선 모양이 어느 손가락 것인지 확인한다. 좌석 아래 그림에서 그 손가락들의 번호를 찾는다. 문틀 자국을 왼쪽부터 대조하면 X는 검지 2, 세 줄은 중지 3, 동그라미는 엄지 1, 지그재그는 새끼 4이므로 2314를 넣는다.",
+       "answer": [
+        "2314"
+       ],
+       "hints": [
+        "도윤 아저씨가 기워 쓴 장갑을 다시 본다.",
+        "장갑의 수선 모양과 문틀의 눌린 자국을 견준다.",
+        "좌석 아래 그림의 손가락 번호를 문틀 자국 순서에 맞춘다."
+       ],
+       "wrong": "“아니네. 장갑 자국을 왼쪽부터 다시 봐야겠어.”"
+      },
+      "inside": "열렸다! 레버 키다. 화면엔 장치 틈의 장갑이 보인다. “도윤 아저씨가 문을 붙잡았어. 좌석 끈도 풀어 뒀네.”",
+      "hidden_in": null,
+      "item": "escape_latch_key"
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    [
+     "방의 intro 가 99자다. 75자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다"
+    ],
+    []
+   ]
+  },
+  {
+   "room": "engineering_bay",
+   "turn": 2,
+   "order": "[세계관] 화물선 별비가 푸른 행성 바다로 떨어진다. 폭발 때 선장 도윤 아저씨가 구역 문을 닫아, 견습 항해사인 나는 의무 구역에 갇혔다. 도킹 구역 탈출정을 열 물건을 찾아야 한다. “도윤 아저씨, 혼자 가신 건 아니죠?”\n[맡은 방] 기관 구역\n[제작 지시] ① 뜨거운 배관과 주황 경고등 때문에 엔진이 곧 터질 것처럼 보인다. 선장 도윤 아저씨는 금 간 찻잔을 늘 닦았고, 기관실에서 직접 출력을 붙잡았다.\n② 멈춘 압력계 바늘 세 개와 찻잔 받침에 새긴 끓이는 시간 그림을 견주어 number 자물쇠를 푼다.\n③ 열린 냉각함에서는 냉각 카트리지와 함께, 도윤의 찻잔이 조절판 틈에 단단히 끼워진 까닭이 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 승무원 핀\n[이 방이 줘야 하는 물건] 냉각 카트리지 (item=coolant_cartridge)\n[방을 풀면 수첩에 적히는 조각] 수첩: 선장 도윤 아저씨는 엔진 출력을 줄여 탈출정 쪽 선체가 먼저 타지 않게 붙잡았다.\n[다른 워커가 맡은 방] 의무 구역: ① 흰 벽과 희미한 비상등 때문에 치료실이라기보다 텅 빈 병실처럼 보인다. 의무관 재이 언니는 쓴 사탕을 좋아했고, 폭발 직전에 누군가의 우주복; 항법 구역: ① 둥근 창 너머 푸른 바다가 가까워 보여, 항로가 완전히 틀어진 조종실처럼 보인다. 항법사 미라 언니는 종이별을 접었고, 내 첫 비행을 위해 ; 통신 구역: ① 삐걱대는 안테나와 꺼진 화면 때문에 아무도 구조 신호를 못 보낸 곳처럼 보인다. 통신 담당인 도윤 아저씨는 말보다 손편지를 믿었고, 재이 언; 도킹 구역: ① 둥근 탈출정 문과 검은 우주복 자국 때문에 누군가 이미 떠난 자리처럼 보인다. 도윤 아저씨는 낡은 장갑을 기워 썼고, 마지막까지 수동 레버를",
+   "fix": "- 냉각함: 정답이 '해 표시 압력계'의 글에 그대로 적혀 있다\n- 냉각함의 inside 가 74자다. 70자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다",
+   "content": {
+    "intro": "기관 구역은 뜨거운 배관과 주황 경고등 때문에 곧 터질 것 같다. “도윤 아저씨가 여기서 엔진 출력을 붙잡았던 거야?”",
+    "things": [
+     {
+      "id": "sun_gauge",
+      "name": "해 표시 압력계",
+      "art": "round brass pressure gauge, cracked glass, rusty rim, soot-smudged casing",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "01:40"
+       ]
+      },
+      "look": "“노란 해 표지가 붙은 압력계다. 바늘이 이 시각에서 멈췄다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "droplet_gauge",
+      "name": "물방울 표시 압력계",
+      "art": "round brass pressure gauge, cracked glass, rusty rim, soot-smudged casing",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "03:00"
+       ]
+      },
+      "look": "“하얀 물방울 표지가 붙은 압력계다. 바늘은 꼼짝도 안 한다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "star_gauge",
+      "name": "별 표시 압력계",
+      "art": "round brass pressure gauge, cracked glass, rusty rim, soot-smudged casing",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "04:10"
+       ]
+      },
+      "look": "“파란 별 표지가 붙은 압력계다. 아저씨가 끝까지 지킨 계기 같아.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "tea_saucer",
+      "name": "찻잔 받침",
+      "art": "white porcelain saucer, blue rim, hairline crack, dried tea stain",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 해",
+        "하양 물방울",
+        "파랑 별"
+       ]
+      },
+      "look": "“금 간 찻잔 받침이다. 도윤 아저씨가 늘 닦던 찻잔과 한 쌍이겠지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cooling_case",
+      "name": "냉각함",
+      "art": "silver insulated case, frosted lid, black number keypad, blue coolant tubes",
+      "spot": "floor",
+      "face": null,
+      "look": "“냉각함이다. 안에 카트리지가 있겠지. 제발 아이스크림만 있지는 말자.”",
+      "lock": {
+       "kind": "number",
+       "question": "“도윤 아저씨 차는 몇 분 동안 끓였지? 세 자리로 넣자.”",
+       "options": [],
+       "clues": [
+        "tea_saucer",
+        "sun_gauge",
+        "droplet_gauge",
+        "star_gauge"
+       ],
+       "how": "찻잔 받침의 무늬는 해, 물방울, 별 순서다. 같은 표지가 붙은 압력계의 멈춘 시각을 그 순서로 읽는다. 01:40부터 03:00까지는 80분이고, 03:00부터 04:10까지는 70분이다. 두 구간을 합쳐 150분을 넣는다.",
+       "answer": [
+        "150"
+       ],
+       "hints": [
+        "찻잔 받침의 무늬 순서를 보자.",
+        "각 무늬와 같은 표지가 붙은 압력계를 차례로 찾자.",
+        "처음 시각부터 중간 시각, 중간 시각부터 마지막 시각까지 흐른 분을 더하자."
+       ],
+       "wrong": "“삐빅. 아니야. 아저씨 찻물보다 내 머리가 먼저 끓겠다.”"
+      },
+      "inside": "“냉각 카트리지다! 찻잔이 레버를 고정했다. 도윤 아저씨는 엔진 출력을 줄여 탈출정 쪽 선체가 타지 않게 붙잡았다.”",
+      "hidden_in": null,
+      "item": "coolant_cartridge"
+     },
+     {
+      "id": "doyun_cup",
+      "name": "도윤 아저씨의 찻잔",
+      "art": "cracked ceramic teacup, blue handle, brown tea ring, dented metal base",
+      "spot": "floor",
+      "face": null,
+      "look": "“금 간 찻잔이 조절판 틈에 단단히 끼었다. 아저씨는 이걸 닦아서 계속 쓰셨지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    [
+     "냉각함의 inside 가 71자다. 70자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다"
+    ],
+    []
+   ]
+  },
+  {
+   "room": "navigation_bay",
+   "turn": 2,
+   "order": "[세계관] 화물선 별비가 푸른 행성 바다로 떨어진다. 폭발 때 선장 도윤 아저씨가 구역 문을 닫아, 견습 항해사인 나는 의무 구역에 갇혔다. 도킹 구역 탈출정을 열 물건을 찾아야 한다. “도윤 아저씨, 혼자 가신 건 아니죠?”\n[맡은 방] 항법 구역\n[제작 지시] ① 둥근 창 너머 푸른 바다가 가까워 보여, 항로가 완전히 틀어진 조종실처럼 보인다. 항법사 미라 언니는 종이별을 접었고, 내 첫 비행을 위해 별자리 지도를 그려 줬다.\n② 창가의 색 별자리 스티커, 미라의 종이별 무늬, 지도 가장자리의 색 점을 견주어 marks 자물쇠를 푼다.\n③ 열린 지도통에서는 구명 항로칩과 함께, 내가 연습하던 항로가 왜 구조선 쪽을 가리키는지 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 승무원 핀\n[이 방이 줘야 하는 물건] 구명 항로칩 (item=route_chip)\n[방을 풀면 수첩에 적히는 조각] 수첩: 항법사 미라 언니는 내 연습 항로를 구조선으로 바꾸고 자기 자리에는 아무 항로도 남기지 않았다.\n[다른 워커가 맡은 방] 의무 구역: ① 흰 벽과 희미한 비상등 때문에 치료실이라기보다 텅 빈 병실처럼 보인다. 의무관 재이 언니는 쓴 사탕을 좋아했고, 폭발 직전에 누군가의 우주복; 기관 구역: ① 뜨거운 배관과 주황 경고등 때문에 엔진이 곧 터질 것처럼 보인다. 선장 도윤 아저씨는 금 간 찻잔을 늘 닦았고, 기관실에서 직접 출력을 붙잡; 통신 구역: ① 삐걱대는 안테나와 꺼진 화면 때문에 아무도 구조 신호를 못 보낸 곳처럼 보인다. 통신 담당인 도윤 아저씨는 말보다 손편지를 믿었고, 재이 언; 도킹 구역: ① 둥근 탈출정 문과 검은 우주복 자국 때문에 누군가 이미 떠난 자리처럼 보인다. 도윤 아저씨는 낡은 장갑을 기워 썼고, 마지막까지 수동 레버를",
+   "fix": "- 둥근 창: 그림 단서의 값이 형식에 맞지 않는다(['red star', 'blue star', 'green star', 'yellow star'])\n- 첫 비행 별자리 지도: 그림 단서의 값이 형식에 맞지 않는다(['yellow star', 'red star', 'green star', 'blue star'])\n- 미라의 종이별: 그림 단서의 값이 형식에 맞지 않는다(['white moon', 'white snow', 'white leaf', 'white sun'])\n- 지도통: 무늬 다이얼은 정해진 무늬 4~6개를 보기로 두고 그 가운데 3~4개를 정답으로 해야 한다",
+   "content": {
+    "intro": "둥근 창 너머 푸른 바다가 코앞이다. 조종대는 엉뚱한 쪽을 향했고, 미라 언니의 지도통은 잠겨 있다. “항로칩은 저 안이겠지?”",
+    "things": [
+     {
+      "id": "porthole",
+      "name": "둥근 창",
+      "art": "thick brass porthole, deep blue ocean outside, four small sticker marks on the inner rim, loose bolts",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 별",
+        "파랑 별",
+        "초록 별",
+        "노랑 별"
+       ]
+      },
+      "look": "“창 스티커 아래에 왼쪽부터 고래자리, 돛자리, 섬자리, 혜성자리라고 적혀 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "star_map",
+      "name": "첫 비행 별자리 지도",
+      "art": "aged navy paper star chart, brass wall clips, faded route lines, torn lower corner, small start notch",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 별",
+        "빨강 별",
+        "초록 별",
+        "파랑 별"
+       ]
+      },
+      "look": "“내 첫 비행 때 미라 언니가 그려 준 지도다. 가장자리 점은 시작 표시부터 이어져 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "paper_stars",
+      "name": "미라의 종이별",
+      "art": "four folded white paper pieces on a steel console, crisp creases, pencil smudges, one loose corner",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "하양 달",
+        "하양 눈",
+        "하양 잎",
+        "하양 해"
+       ]
+      },
+      "look": "“미라 언니가 접던 종이별이다. 아래에는 왼쪽부터 고래, 돛, 섬, 혜성이라고 쓰여 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "map_tube",
+      "name": "지도통",
+      "art": "long silver map tube, dark blue cap, six-mark rotary dial, scratched carrying strap, small latch",
+      "spot": "floor",
+      "face": null,
+      "look": "“지도통이다. 미라 언니는 중요한 항로는 꼭 이 통에 넣었다.”",
+      "lock": {
+       "kind": "marks",
+       "question": "“첫 비행에 맞춘 종이별 순서는?”",
+       "options": [
+        "노랑 해",
+        "빨강 달",
+        "빨강 해",
+        "초록 잎",
+        "파랑 눈",
+        "파랑 달"
+       ],
+       "clues": [
+        "porthole",
+        "star_map",
+        "paper_stars"
+       ],
+       "how": "지도 가장자리 점은 노랑, 빨강, 초록, 파랑 순서다. 창에서 같은 색 별자리 이름을 찾으면 혜성, 고래, 섬, 돛이다. 종이별에서 그 이름의 무늬를 찾으면 해, 달, 잎, 눈이다. 따라서 노랑 해, 빨강 달, 초록 잎, 파랑 눈 순서다.",
+       "answer": [
+        "노랑 해",
+        "빨강 달",
+        "초록 잎",
+        "파랑 눈"
+       ],
+       "hints": [
+        "별자리 지도의 가장자리 점을 시작 표시부터 다시 봐야겠다.",
+        "창 스티커의 색과 별자리 이름을 종이별 아래 이름에 이어 보자.",
+        "지도 색 순서에 맞는 종이별 무늬를 다이얼에 맞추면 되겠다."
+       ],
+       "wrong": "“아니네. 미라 언니라면 별자리 이름부터 맞춰 보라고 했겠지.”"
+      },
+      "inside": "“열렸다! 구명 항로칩이다. 내 연습 항로는 구조선을 가리킨다. 미라 언니는 자기 자리엔 아무 항로도 안 남겼다.”",
+      "hidden_in": null,
+      "item": "route_chip"
+     },
+     {
+      "id": "navigation_console",
+      "name": "항법 조종대",
+      "art": "steel navigation console, tilted black screen, worn joystick, blinking amber lamp, tangled cable",
+      "spot": "floor",
+      "face": null,
+      "look": "“조종대가 바다 쪽으로 고개를 돌렸다. 기계도 멀미를 하나 보다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "crew_pin",
+      "name": "승무원 핀",
+      "art": "small silver crew pin on a blue lanyard, scratched star emblem, bent clasp, faint red thread",
+      "spot": "floor",
+      "face": null,
+      "look": "“내 승무원 핀이다. 견습 딱지를 달고도 여기까지 왔네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    [
+     "둥근 창: 그림 단서의 값이 형식에 맞지 않는다(['red star', 'blue star', 'green star', 'yellow star'])",
+     "첫 비행 별자리 지도: 그림 단서의 값이 형식에 맞지 않는다(['yellow star', 'red star', 'green star', 'blue star'])",
+     "미라의 종이별: 그림 단서의 값이 형식에 맞지 않는다(['white moon', 'white snow', 'white leaf', 'white sun'])",
+     "지도통: 무늬 다이얼은 정해진 무늬 4~6개를 보기로 두고 그 가운데 3~4개를 정답으로 해야 한다"
+    ],
+    []
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "room": "medical_bay",
+   "turn": 1,
+   "solved": 3,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [
+      {
+       "thing": "locker",
+       "value": "자리"
+      }
+     ],
+     "log": [
+      {
+       "do": "살펴봄: locker",
+       "got": "하얀 보관함이다. 문틈에 사탕 가루가 끼었네. 의무관도 야근하면 당이 떨어지지.\n[잠김] 보관함 쪽지다. ‘재이가 좋아한 별자리 낱말을 완성해.’\n(글자 4개)"
+      },
+      {
+       "do": "살펴봄: candy_wrapper",
+       "got": "재이 언니의 쓴 사탕 포장지다. ‘내가 좋아하는 별자리 낱말은 물병___.’ 뒤가 찢겨 나갔다."
+      },
+      {
+       "do": "살펴봄: emergency_lamp",
+       "got": "비상등이 힘없이 깜빡인다. 나보다 먼저 지치면 안 되는데."
+      },
+      {
+       "do": "살펴봄: breathing_book",
+       "got": "어린이용 호흡 그림책이다. ‘물병과 산소통은 제 ___에 둬.’ 빈칸 옆엔 제자리에 놓인 물병 그림이다."
+      },
+      {
+       "do": "살펴봄: exam_cot",
+       "got": "접이식 진료 침대다. 여기 누우면 아픈 척하다가 진짜 울 것 같다."
+      },
+      {
+       "do": "답을 넣음: locker ← 자리",
+       "got": "맞지 않습니다. 아니네. 재이 언니는 쓴 사탕도 고르는 기준이 있었지."
+      },
+      {
+       "do": "답을 넣음: locker ← 물병자리",
+       "got": "열렸습니다!\n열렸다! 승무원 핀과 빈 산소통 기록이다. 재이 언니가 자기 산소통을 비우고 내 헬멧에 산소줄을 묶었다.\n[얻음] 승무원 핀"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 6,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: locker",
+       "got": "하얀 보관함이다. 문틈에 사탕 가루가 끼었네. 의무관도 야근하면 당이 떨어지지.\n[잠김] 보관함 쪽지다. ‘재이가 좋아한 별자리 낱말을 완성해.’\n(글자 4개)"
+      },
+      {
+       "do": "살펴봄: candy_wrapper",
+       "got": "재이 언니의 쓴 사탕 포장지다. ‘내가 좋아하는 별자리 낱말은 물병___.’ 뒤가 찢겨 나갔다."
+      },
+      {
+       "do": "살펴봄: emergency_lamp",
+       "got": "비상등이 힘없이 깜빡인다. 나보다 먼저 지치면 안 되는데."
+      },
+      {
+       "do": "살펴봄: breathing_book",
+       "got": "어린이용 호흡 그림책이다. ‘물병과 산소통은 제 ___에 둬.’ 빈칸 옆엔 제자리에 놓인 물병 그림이다."
+      },
+      {
+       "do": "살펴봄: exam_cot",
+       "got": "접이식 진료 침대다. 여기 누우면 아픈 척하다가 진짜 울 것 같다."
+      },
+      {
+       "do": "답을 넣음: locker ← 물병자리",
+       "got": "열렸습니다!\n열렸다! 승무원 핀과 빈 산소통 기록이다. 재이 언니가 자기 산소통을 비우고 내 헬멧에 산소줄을 묶었다.\n[얻음] 승무원 핀"
+      }
+     ],
+     "said": "[클리어]"
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [
+      {
+       "thing": "locker",
+       "value": "자리"
+      }
+     ],
+     "log": [
+      {
+       "do": "살펴봄: locker",
+       "got": "하얀 보관함이다. 문틈에 사탕 가루가 끼었네. 의무관도 야근하면 당이 떨어지지.\n[잠김] 보관함 쪽지다. ‘재이가 좋아한 별자리 낱말을 완성해.’\n(글자 4개)"
+      },
+      {
+       "do": "살펴봄: candy_wrapper",
+       "got": "재이 언니의 쓴 사탕 포장지다. ‘내가 좋아하는 별자리 낱말은 물병___.’ 뒤가 찢겨 나갔다."
+      },
+      {
+       "do": "살펴봄: emergency_lamp",
+       "got": "비상등이 힘없이 깜빡인다. 나보다 먼저 지치면 안 되는데."
+      },
+      {
+       "do": "살펴봄: breathing_book",
+       "got": "어린이용 호흡 그림책이다. ‘물병과 산소통은 제 ___에 둬.’ 빈칸 옆엔 제자리에 놓인 물병 그림이다."
+      },
+      {
+       "do": "살펴봄: exam_cot",
+       "got": "접이식 진료 침대다. 여기 누우면 아픈 척하다가 진짜 울 것 같다."
+      },
+      {
+       "do": "답을 넣음: locker ← 자리",
+       "got": "맞지 않습니다. 아니네. 재이 언니는 쓴 사탕도 고르는 기준이 있었지."
+      },
+      {
+       "do": "답을 넣음: locker ← 물병자리",
+       "got": "열렸습니다!\n열렸다! 승무원 핀과 빈 산소통 기록이다. 재이 언니가 자기 산소통을 비우고 내 헬멧에 산소줄을 묶었다.\n[얻음] 승무원 핀"
+      }
+     ],
+     "said": ""
+    }
+   ]
+  },
+  {
+   "room": "communications_bay",
+   "turn": 1,
+   "solved": 3,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: bent_antenna",
+       "got": "안테나 관절이 덜컹거린다. 이 꼴로는 구조 신호를 보내도 바다 새만 들었겠다."
+      },
+      {
+       "do": "살펴봄: candy_bag",
+       "got": "봉지 아래에 적혔다. ‘빨강=민트, 파랑=자두, 노랑=레몬, 초록=우유.’\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 별, 노랑 별, 초록 별"
+      },
+      {
+       "do": "살펴봄: dead_monitor",
+       "got": "구조 신호 창은 새까맣다. 도윤 아저씨가 여기서 얼마나 답답했을까."
+      },
+      {
+       "do": "살펴봄: letter_tray",
+       "got": "도윤 아저씨가 미리 쓴 조각 넷이다. ‘민트는 재이에게.’ ‘자두는 미라에게.’ ‘레몬은 기관장에게.’ ‘우유는 견습에게.’"
+      },
+      {
+       "do": "살펴봄: transmitter_box",
+       "got": "송신함은 단단히 잠겼다. 도윤 아저씨는 중요한 말일수록 손으로 남겼다.\n[잠김] 송신함 쪽지다. ‘사탕 편지의 차례를 골라.’\n보기: 우유는 견습에게. / 레몬은 기관장에게. / 민트는 재이에게. / 자두는 미라에게."
+      },
+      {
+       "do": "살펴봄: crooked_stool",
+       "got": "의자 다리 하나가 휘었다. 앉았다간 구조 전에 내가 먼저 접히겠다."
+      },
+      {
+       "do": "답을 넣음: transmitter_box ← 민트는 재이에게., 자두는 미라에게., 레몬은 기관장에게., 우유는 견습에게.",
+       "got": "열렸습니다!\n철컥! 구조 주파수 카드가 나왔다. 밑에는 도윤 아저씨가 접어 둔 작은 표지도 있다.\n[얻음] 구조 주파수 카드"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: bent_antenna",
+       "got": "안테나 관절이 덜컹거린다. 이 꼴로는 구조 신호를 보내도 바다 새만 들었겠다."
+      },
+      {
+       "do": "살펴봄: candy_bag",
+       "got": "봉지 아래에 적혔다. ‘빨강=민트, 파랑=자두, 노랑=레몬, 초록=우유.’\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 별, 노랑 별, 초록 별"
+      },
+      {
+       "do": "살펴봄: dead_monitor",
+       "got": "구조 신호 창은 새까맣다. 도윤 아저씨가 여기서 얼마나 답답했을까."
+      },
+      {
+       "do": "살펴봄: letter_tray",
+       "got": "도윤 아저씨가 미리 쓴 조각 넷이다. ‘민트는 재이에게.’ ‘자두는 미라에게.’ ‘레몬은 기관장에게.’ ‘우유는 견습에게.’"
+      },
+      {
+       "do": "살펴봄: crooked_stool",
+       "got": "의자 다리 하나가 휘었다. 앉았다간 구조 전에 내가 먼저 접히겠다."
+      },
+      {
+       "do": "살펴봄: transmitter_box",
+       "got": "송신함은 단단히 잠겼다. 도윤 아저씨는 중요한 말일수록 손으로 남겼다.\n[잠김] 송신함 쪽지다. ‘사탕 편지의 차례를 골라.’\n보기: 우유는 견습에게. / 레몬은 기관장에게. / 민트는 재이에게. / 자두는 미라에게."
+      },
+      {
+       "do": "답을 넣음: transmitter_box ← 민트는 재이에게., 자두는 미라에게., 레몬은 기관장에게., 우유는 견습에게.",
+       "got": "열렸습니다!\n철컥! 구조 주파수 카드가 나왔다. 밑에는 도윤 아저씨가 접어 둔 작은 표지도 있다.\n[얻음] 구조 주파수 카드"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: bent_antenna",
+       "got": "안테나 관절이 덜컹거린다. 이 꼴로는 구조 신호를 보내도 바다 새만 들었겠다."
+      },
+      {
+       "do": "살펴봄: candy_bag",
+       "got": "봉지 아래에 적혔다. ‘빨강=민트, 파랑=자두, 노랑=레몬, 초록=우유.’\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 별, 노랑 별, 초록 별"
+      },
+      {
+       "do": "살펴봄: letter_tray",
+       "got": "도윤 아저씨가 미리 쓴 조각 넷이다. ‘민트는 재이에게.’ ‘자두는 미라에게.’ ‘레몬은 기관장에게.’ ‘우유는 견습에게.’"
+      },
+      {
+       "do": "살펴봄: dead_monitor",
+       "got": "구조 신호 창은 새까맣다. 도윤 아저씨가 여기서 얼마나 답답했을까."
+      },
+      {
+       "do": "살펴봄: transmitter_box",
+       "got": "송신함은 단단히 잠겼다. 도윤 아저씨는 중요한 말일수록 손으로 남겼다.\n[잠김] 송신함 쪽지다. ‘사탕 편지의 차례를 골라.’\n보기: 우유는 견습에게. / 레몬은 기관장에게. / 민트는 재이에게. / 자두는 미라에게."
+      },
+      {
+       "do": "살펴봄: crooked_stool",
+       "got": "의자 다리 하나가 휘었다. 앉았다간 구조 전에 내가 먼저 접히겠다."
+      },
+      {
+       "do": "답을 넣음: transmitter_box ← 민트는 재이에게., 자두는 미라에게., 레몬은 기관장에게., 우유는 견습에게.",
+       "got": "열렸습니다!\n철컥! 구조 주파수 카드가 나왔다. 밑에는 도윤 아저씨가 접어 둔 작은 표지도 있다.\n[얻음] 구조 주파수 카드"
+      }
+     ],
+     "said": ""
+    }
+   ]
+  },
+  {
+   "room": "docking_bay",
+   "turn": 1,
+   "solved": 3,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 6,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: escape_pod_door",
+       "got": "둥근 탈출정 문은 꼭 닫혀 있다. 문 앞의 검은 우주복 자국은 여기서 뚝 끊긴다. “누가 먼저 탔으면, 문이라도 열어 두지.”"
+      },
+      {
+       "do": "살펴봄: folding_seat",
+       "got": "좌석 아래 점검 그림이다. 엄지는 1, 검지는 2, 중지는 3, 새끼는 4라고 적혀 있다. “손가락도 번호표를 달았네.”"
+      },
+      {
+       "do": "살펴봄: doyun_suit_rack",
+       "got": "검은 우주복의 오른손 장갑이다. 엄지는 동그라미, 검지는 X, 중지는 세 줄, 새끼는 지그재그로 기웠다. “도윤 아저씨, 바느질도 참 못 숨기네.”"
+      },
+      {
+       "do": "살펴봄: outer_device_frame",
+       "got": "바깥 수동 장치 쪽 문틀에 눌린 자국이 넷이다. 왼쪽부터 X, 세 줄, 동그라미, 지그재그다. “장갑 낀 손을 아주 세게 짚었네.”"
+      },
+      {
+       "do": "살펴봄: manual_lever_box",
+       "got": "레버함은 비상용인데도 잠겨 있다. “이런 건 급할수록 더 안 열리지.”\n[잠김] “문틀 수선 자국 순서를 네 자리로.”\n(숫자 4개)"
+      },
+      {
+       "do": "답을 넣음: manual_lever_box ← 2314",
+       "got": "열렸습니다!\n열렸다! 레버 키다. 화면엔 장치 틈의 장갑이 보인다. “도윤 아저씨가 문을 붙잡았어. 좌석 끈도 풀어 뒀네.”\n[얻음] 탈출정 레버 키"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 6,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: escape_pod_door",
+       "got": "둥근 탈출정 문은 꼭 닫혀 있다. 문 앞의 검은 우주복 자국은 여기서 뚝 끊긴다. “누가 먼저 탔으면, 문이라도 열어 두지.”"
+      },
+      {
+       "do": "살펴봄: folding_seat",
+       "got": "좌석 아래 점검 그림이다. 엄지는 1, 검지는 2, 중지는 3, 새끼는 4라고 적혀 있다. “손가락도 번호표를 달았네.”"
+      },
+      {
+       "do": "살펴봄: doyun_suit_rack",
+       "got": "검은 우주복의 오른손 장갑이다. 엄지는 동그라미, 검지는 X, 중지는 세 줄, 새끼는 지그재그로 기웠다. “도윤 아저씨, 바느질도 참 못 숨기네.”"
+      },
+      {
+       "do": "살펴봄: outer_device_frame",
+       "got": "바깥 수동 장치 쪽 문틀에 눌린 자국이 넷이다. 왼쪽부터 X, 세 줄, 동그라미, 지그재그다. “장갑 낀 손을 아주 세게 짚었네.”"
+      },
+      {
+       "do": "살펴봄: manual_lever_box",
+       "got": "레버함은 비상용인데도 잠겨 있다. “이런 건 급할수록 더 안 열리지.”\n[잠김] “문틀 수선 자국 순서를 네 자리로.”\n(숫자 4개)"
+      },
+      {
+       "do": "답을 넣음: manual_lever_box ← 2314",
+       "got": "열렸습니다!\n열렸다! 레버 키다. 화면엔 장치 틈의 장갑이 보인다. “도윤 아저씨가 문을 붙잡았어. 좌석 끈도 풀어 뒀네.”\n[얻음] 탈출정 레버 키"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 6,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: escape_pod_door",
+       "got": "둥근 탈출정 문은 꼭 닫혀 있다. 문 앞의 검은 우주복 자국은 여기서 뚝 끊긴다. “누가 먼저 탔으면, 문이라도 열어 두지.”"
+      },
+      {
+       "do": "살펴봄: folding_seat",
+       "got": "좌석 아래 점검 그림이다. 엄지는 1, 검지는 2, 중지는 3, 새끼는 4라고 적혀 있다. “손가락도 번호표를 달았네.”"
+      },
+      {
+       "do": "살펴봄: doyun_suit_rack",
+       "got": "검은 우주복의 오른손 장갑이다. 엄지는 동그라미, 검지는 X, 중지는 세 줄, 새끼는 지그재그로 기웠다. “도윤 아저씨, 바느질도 참 못 숨기네.”"
+      },
+      {
+       "do": "살펴봄: outer_device_frame",
+       "got": "바깥 수동 장치 쪽 문틀에 눌린 자국이 넷이다. 왼쪽부터 X, 세 줄, 동그라미, 지그재그다. “장갑 낀 손을 아주 세게 짚었네.”"
+      },
+      {
+       "do": "살펴봄: manual_lever_box",
+       "got": "레버함은 비상용인데도 잠겨 있다. “이런 건 급할수록 더 안 열리지.”\n[잠김] “문틀 수선 자국 순서를 네 자리로.”\n(숫자 4개)"
+      },
+      {
+       "do": "답을 넣음: manual_lever_box ← 2314",
+       "got": "열렸습니다!\n열렸다! 레버 키다. 화면엔 장치 틈의 장갑이 보인다. “도윤 아저씨가 문을 붙잡았어. 좌석 끈도 풀어 뒀네.”\n[얻음] 탈출정 레버 키"
+      }
+     ],
+     "said": ""
+    }
+   ]
+  },
+  {
+   "room": "engineering_bay",
+   "turn": 2,
+   "solved": 1,
+   "of": 3,
+   "runs": [
+    {
+     "solved": false,
+     "locks": 1,
+     "opened": 0,
+     "acts": 6,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: sun_gauge",
+       "got": "“노란 해 표지가 붙은 압력계다. 바늘이 이 시각에서 멈췄다.”\n[그림] 시곗바늘이 01:40 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: droplet_gauge",
+       "got": "“하얀 물방울 표지가 붙은 압력계다. 바늘은 꼼짝도 안 한다.”\n[그림] 시곗바늘이 03:00 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: star_gauge",
+       "got": "“파란 별 표지가 붙은 압력계다. 아저씨가 끝까지 지킨 계기 같아.”\n[그림] 시곗바늘이 04:10 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: cooling_case",
+       "got": "“냉각함이다. 안에 카트리지가 있겠지. 제발 아이스크림만 있지는 말자.”\n[잠김] “도윤 아저씨 차는 몇 분 동안 끓였지? 세 자리로 넣자.”\n(숫자 3개)"
+      },
+      {
+       "do": "살펴봄: tea_saucer",
+       "got": "“금 간 찻잔 받침이다. 도윤 아저씨가 늘 닦던 찻잔과 한 쌍이겠지.”\n[그림] 무늬가 왼쪽부터 노랑 해, 하양 물방울, 파랑 별"
+      },
+      {
+       "do": "살펴봄: doyun_cup",
+       "got": "“금 간 찻잔이 조절판 틈에 단단히 끼었다. 아저씨는 이걸 닦아서 계속 쓰셨지.”"
+      }
+     ],
+     "said": "냉각함의 세 자리 자물쇠에서 답을 정할 수 없습니다. 해·물방울·별 압력계의 시각(01:40, 03:00, 04:10)을 어떤 방식으로 “끓인 시간”으로 변환해야 하는지 단서가 부족합니다."
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: sun_gauge",
+       "got": "“노란 해 표지가 붙은 압력계다. 바늘이 이 시각에서 멈췄다.”\n[그림] 시곗바늘이 01:40 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: star_gauge",
+       "got": "“파란 별 표지가 붙은 압력계다. 아저씨가 끝까지 지킨 계기 같아.”\n[그림] 시곗바늘이 04:10 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: droplet_gauge",
+       "got": "“하얀 물방울 표지가 붙은 압력계다. 바늘은 꼼짝도 안 한다.”\n[그림] 시곗바늘이 03:00 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: tea_saucer",
+       "got": "“금 간 찻잔 받침이다. 도윤 아저씨가 늘 닦던 찻잔과 한 쌍이겠지.”\n[그림] 무늬가 왼쪽부터 노랑 해, 하양 물방울, 파랑 별"
+      },
+      {
+       "do": "살펴봄: doyun_cup",
+       "got": "“금 간 찻잔이 조절판 틈에 단단히 끼었다. 아저씨는 이걸 닦아서 계속 쓰셨지.”"
+      },
+      {
+       "do": "살펴봄: cooling_case",
+       "got": "“냉각함이다. 안에 카트리지가 있겠지. 제발 아이스크림만 있지는 말자.”\n[잠김] “도윤 아저씨 차는 몇 분 동안 끓였지? 세 자리로 넣자.”\n(숫자 3개)"
+      },
+      {
+       "do": "답을 넣음: cooling_case ← 150",
+       "got": "열렸습니다!\n“냉각 카트리지다! 찻잔이 레버를 고정했다. 도윤 아저씨는 엔진 출력을 줄여 탈출정 쪽 선체가 타지 않게 붙잡았다.”\n[얻음] 냉각 카트리지"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": false,
+     "locks": 1,
+     "opened": 0,
+     "acts": 7,
+     "wrong": [
+      {
+       "thing": "cooling_case",
+       "value": "134"
+      }
+     ],
+     "log": [
+      {
+       "do": "살펴봄: sun_gauge",
+       "got": "“노란 해 표지가 붙은 압력계다. 바늘이 이 시각에서 멈췄다.”\n[그림] 시곗바늘이 01:40 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: droplet_gauge",
+       "got": "“하얀 물방울 표지가 붙은 압력계다. 바늘은 꼼짝도 안 한다.”\n[그림] 시곗바늘이 03:00 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: star_gauge",
+       "got": "“파란 별 표지가 붙은 압력계다. 아저씨가 끝까지 지킨 계기 같아.”\n[그림] 시곗바늘이 04:10 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: cooling_case",
+       "got": "“냉각함이다. 안에 카트리지가 있겠지. 제발 아이스크림만 있지는 말자.”\n[잠김] “도윤 아저씨 차는 몇 분 동안 끓였지? 세 자리로 넣자.”\n(숫자 3개)"
+      },
+      {
+       "do": "살펴봄: tea_saucer",
+       "got": "“금 간 찻잔 받침이다. 도윤 아저씨가 늘 닦던 찻잔과 한 쌍이겠지.”\n[그림] 무늬가 왼쪽부터 노랑 해, 하양 물방울, 파랑 별"
+      },
+      {
+       "do": "살펴봄: doyun_cup",
+       "got": "“금 간 찻잔이 조절판 틈에 단단히 끼었다. 아저씨는 이걸 닦아서 계속 쓰셨지.”"
+      },
+      {
+       "do": "답을 넣음: cooling_case ← 134",
+       "got": "맞지 않습니다. “삐빅. 아니야. 아저씨 찻물보다 내 머리가 먼저 끓겠다.”"
+      }
+     ],
+     "said": "냉각함 자물쇠의 정답을 판단하지 못했습니다. 압력계의 시각(01:40, 03:00, 04:10)과 찻잔 받침의 색 순서를 어떻게 세 자리 숫자로 변환하는지 헷갈렸습니다."
+    }
+   ]
+  },
+  {
+   "room": "navigation_bay",
+   "turn": 2,
+   "solved": 3,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: porthole",
+       "got": "“창 스티커 아래에 왼쪽부터 고래자리, 돛자리, 섬자리, 혜성자리라고 적혀 있다.”\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 별, 초록 별, 노랑 별"
+      },
+      {
+       "do": "살펴봄: paper_stars",
+       "got": "“미라 언니가 접던 종이별이다. 아래에는 왼쪽부터 고래, 돛, 섬, 혜성이라고 쓰여 있다.”\n[그림] 무늬가 왼쪽부터 하양 달, 하양 눈, 하양 잎, 하양 해"
+      },
+      {
+       "do": "살펴봄: star_map",
+       "got": "“내 첫 비행 때 미라 언니가 그려 준 지도다. 가장자리 점은 시작 표시부터 이어져 있다.”\n[그림] 무늬가 왼쪽부터 노랑 별, 빨강 별, 초록 별, 파랑 별"
+      },
+      {
+       "do": "살펴봄: map_tube",
+       "got": "“지도통이다. 미라 언니는 중요한 항로는 꼭 이 통에 넣었다.”\n[잠김] “첫 비행에 맞춘 종이별 순서는?”\n보기: 노랑 해 / 빨강 달 / 빨강 해 / 초록 잎 / 파랑 눈 / 파랑 달\n(다이얼 4개)"
+      },
+      {
+       "do": "살펴봄: crew_pin",
+       "got": "“내 승무원 핀이다. 견습 딱지를 달고도 여기까지 왔네.”"
+      },
+      {
+       "do": "살펴봄: navigation_console",
+       "got": "“조종대가 바다 쪽으로 고개를 돌렸다. 기계도 멀미를 하나 보다.”"
+      },
+      {
+       "do": "답을 넣음: map_tube ← 노랑 해, 빨강 달, 초록 잎, 파랑 눈",
+       "got": "열렸습니다!\n“열렸다! 구명 항로칩이다. 내 연습 항로는 구조선을 가리킨다. 미라 언니는 자기 자리엔 아무 항로도 안 남겼다.”\n[얻음] 구명 항로칩"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: porthole",
+       "got": "“창 스티커 아래에 왼쪽부터 고래자리, 돛자리, 섬자리, 혜성자리라고 적혀 있다.”\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 별, 초록 별, 노랑 별"
+      },
+      {
+       "do": "살펴봄: paper_stars",
+       "got": "“미라 언니가 접던 종이별이다. 아래에는 왼쪽부터 고래, 돛, 섬, 혜성이라고 쓰여 있다.”\n[그림] 무늬가 왼쪽부터 하양 달, 하양 눈, 하양 잎, 하양 해"
+      },
+      {
+       "do": "살펴봄: star_map",
+       "got": "“내 첫 비행 때 미라 언니가 그려 준 지도다. 가장자리 점은 시작 표시부터 이어져 있다.”\n[그림] 무늬가 왼쪽부터 노랑 별, 빨강 별, 초록 별, 파랑 별"
+      },
+      {
+       "do": "살펴봄: map_tube",
+       "got": "“지도통이다. 미라 언니는 중요한 항로는 꼭 이 통에 넣었다.”\n[잠김] “첫 비행에 맞춘 종이별 순서는?”\n보기: 노랑 해 / 빨강 달 / 빨강 해 / 초록 잎 / 파랑 눈 / 파랑 달\n(다이얼 4개)"
+      },
+      {
+       "do": "살펴봄: crew_pin",
+       "got": "“내 승무원 핀이다. 견습 딱지를 달고도 여기까지 왔네.”"
+      },
+      {
+       "do": "살펴봄: navigation_console",
+       "got": "“조종대가 바다 쪽으로 고개를 돌렸다. 기계도 멀미를 하나 보다.”"
+      },
+      {
+       "do": "답을 넣음: map_tube ← 노랑 해, 빨강 달, 초록 잎, 파랑 눈",
+       "got": "열렸습니다!\n“열렸다! 구명 항로칩이다. 내 연습 항로는 구조선을 가리킨다. 미라 언니는 자기 자리엔 아무 항로도 안 남겼다.”\n[얻음] 구명 항로칩"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: porthole",
+       "got": "“창 스티커 아래에 왼쪽부터 고래자리, 돛자리, 섬자리, 혜성자리라고 적혀 있다.”\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 별, 초록 별, 노랑 별"
+      },
+      {
+       "do": "살펴봄: paper_stars",
+       "got": "“미라 언니가 접던 종이별이다. 아래에는 왼쪽부터 고래, 돛, 섬, 혜성이라고 쓰여 있다.”\n[그림] 무늬가 왼쪽부터 하양 달, 하양 눈, 하양 잎, 하양 해"
+      },
+      {
+       "do": "살펴봄: star_map",
+       "got": "“내 첫 비행 때 미라 언니가 그려 준 지도다. 가장자리 점은 시작 표시부터 이어져 있다.”\n[그림] 무늬가 왼쪽부터 노랑 별, 빨강 별, 초록 별, 파랑 별"
+      },
+      {
+       "do": "살펴봄: map_tube",
+       "got": "“지도통이다. 미라 언니는 중요한 항로는 꼭 이 통에 넣었다.”\n[잠김] “첫 비행에 맞춘 종이별 순서는?”\n보기: 노랑 해 / 빨강 달 / 빨강 해 / 초록 잎 / 파랑 눈 / 파랑 달\n(다이얼 4개)"
+      },
+      {
+       "do": "살펴봄: navigation_console",
+       "got": "“조종대가 바다 쪽으로 고개를 돌렸다. 기계도 멀미를 하나 보다.”"
+      },
+      {
+       "do": "살펴봄: crew_pin",
+       "got": "“내 승무원 핀이다. 견습 딱지를 달고도 여기까지 왔네.”"
+      },
+      {
+       "do": "답을 넣음: map_tube ← 노랑 해, 빨강 달, 초록 잎, 파랑 눈",
+       "got": "열렸습니다!\n“열렸다! 구명 항로칩이다. 내 연습 항로는 구조선을 가리킨다. 미라 언니는 자기 자리엔 아무 항로도 안 남겼다.”\n[얻음] 구명 항로칩"
+      }
+     ],
+     "said": "[클리어]"
+    }
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "room": "medical_bay",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 3명이 풀었다",
+   "fix": ""
+  },
+  {
+   "room": "engineering_bay",
+   "turn": 1,
+   "by": "code",
+   "cause": "clue",
+   "reason": "냉각함: 정답이 '해 표시 압력계'의 글에 그대로 적혀 있다; 냉각함의 inside 가 74자다. 70자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다",
+   "fix": "- 냉각함: 정답이 '해 표시 압력계'의 글에 그대로 적혀 있다\n- 냉각함의 inside 가 74자다. 70자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다",
+   "redo": true
+  },
+  {
+   "room": "navigation_bay",
+   "turn": 1,
+   "by": "code",
+   "cause": "clue",
+   "reason": "둥근 창: 그림 단서의 값이 형식에 맞지 않는다(['red star', 'blue star', 'green star', 'yellow star']); 첫 비행 별자리 지도: 그림 단서의 값이 형식에 맞지 않는다(['yellow star', 'red star', 'green star', 'blue star']); 미라의 종이별: 그림 단서의 값이 형식에 맞지 않는다(['white moon', 'white snow', 'white leaf', 'white sun']); 지도통: 무늬 다이얼은 정해진 무늬 4~6개를 보기로 두고 그 가운데 3~4개를 정답으로 해야 한다",
+   "fix": "- 둥근 창: 그림 단서의 값이 형식에 맞지 않는다(['red star', 'blue star', 'green star', 'yellow star'])\n- 첫 비행 별자리 지도: 그림 단서의 값이 형식에 맞지 않는다(['yellow star', 'red star', 'green star', 'blue star'])\n- 미라의 종이별: 그림 단서의 값이 형식에 맞지 않는다(['white moon', 'white snow', 'white leaf', 'white sun'])\n- 지도통: 무늬 다이얼은 정해진 무늬 4~6개를 보기로 두고 그 가운데 3~4개를 정답으로 해야 한다",
+   "redo": true
+  },
+  {
+   "room": "communications_bay",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 3명이 풀었다",
+   "fix": ""
+  },
+  {
+   "room": "docking_bay",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 3명이 풀었다",
+   "fix": ""
+  },
+  {
+   "room": "engineering_bay",
+   "turn": 2,
+   "by": "lead",
+   "cause": "player",
+   "reason": "찻잔 받침이 해→물방울→별의 읽는 순서를 정하고, 해당 시각은 01:40→03:00→04:10으로 시간순이다. 자물쇠 질문이 ‘몇 분 동안’이므로 첫 시각부터 마지막 시각까지의 경과 시간인 150분으로 정해진다.",
+   "fix": "",
+   "redo": false
+  },
+  {
+   "room": "navigation_bay",
+   "turn": 2,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 3명이 풀었다",
+   "fix": ""
+  }
+ ],
+ "spans": [
+  {
+   "who": "기획",
+   "room": null,
+   "turn": 1,
+   "start": 1798600603.3540432,
+   "end": 1798600692.3225884,
+   "calls": 4,
+   "tokens_in": 5587,
+   "tokens_out": 6078
+  },
+  {
+   "who": "워커",
+   "room": "medical_bay",
+   "turn": 1,
+   "start": 1798600692.3237393,
+   "end": 1798600777.0351276,
+   "calls": 2,
+   "tokens_in": 11843,
+   "tokens_out": 5436
+  },
+  {
+   "who": "워커",
+   "room": "engineering_bay",
+   "turn": 1,
+   "start": 1798600692.3257174,
+   "end": 1798600866.7629476,
+   "calls": 3,
+   "tokens_in": 19246,
+   "tokens_out": 10989
+  },
+  {
+   "who": "워커",
+   "room": "navigation_bay",
+   "turn": 1,
+   "start": 1798600692.3287802,
+   "end": 1798600812.3612554,
+   "calls": 3,
+   "tokens_in": 19761,
+   "tokens_out": 8418
+  },
+  {
+   "who": "워커",
+   "room": "communications_bay",
+   "turn": 1,
+   "start": 1798600692.3311067,
+   "end": 1798600745.285919,
+   "calls": 1,
+   "tokens_in": 5462,
+   "tokens_out": 3554
+  },
+  {
+   "who": "워커",
+   "room": "docking_bay",
+   "turn": 1,
+   "start": 1798600692.3332827,
+   "end": 1798600767.5914779,
+   "calls": 2,
+   "tokens_in": 11861,
+   "tokens_out": 5229
+  },
+  {
+   "who": "플레이어",
+   "room": "medical_bay",
+   "turn": 1,
+   "start": 1798600866.7649238,
+   "end": 1798600876.3450744,
+   "calls": 11,
+   "tokens_in": 11796,
+   "tokens_out": 913
+  },
+  {
+   "who": "플레이어",
+   "room": "communications_bay",
+   "turn": 1,
+   "start": 1798600866.765425,
+   "end": 1798600874.0117445,
+   "calls": 9,
+   "tokens_in": 10610,
+   "tokens_out": 736
+  },
+  {
+   "who": "플레이어",
+   "room": "docking_bay",
+   "turn": 1,
+   "start": 1798600866.765767,
+   "end": 1798600872.6231458,
+   "calls": 9,
+   "tokens_in": 9541,
+   "tokens_out": 558
+  },
+  {
+   "who": "점검",
+   "room": null,
+   "turn": 1,
+   "start": 1798600876.3455977,
+   "end": 1798600876.345771,
+   "calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "who": "워커",
+   "room": "engineering_bay",
+   "turn": 2,
+   "start": 1798600876.346555,
+   "end": 1798600900.3232408,
+   "calls": 2,
+   "tokens_in": 13942,
+   "tokens_out": 2349
+  },
+  {
+   "who": "워커",
+   "room": "navigation_bay",
+   "turn": 2,
+   "start": 1798600876.3485935,
+   "end": 1798600907.1056573,
+   "calls": 2,
+   "tokens_in": 14138,
+   "tokens_out": 2687
+  },
+  {
+   "who": "플레이어",
+   "room": "engineering_bay",
+   "turn": 2,
+   "start": 1798600907.1071155,
+   "end": 1798600922.5665405,
+   "calls": 8,
+   "tokens_in": 10363,
+   "tokens_out": 2701
+  },
+  {
+   "who": "플레이어",
+   "room": "navigation_bay",
+   "turn": 2,
+   "start": 1798600907.1074185,
+   "end": 1798600916.4199512,
+   "calls": 9,
+   "tokens_in": 10602,
+   "tokens_out": 1196
+  },
+  {
+   "who": "점검",
+   "room": null,
+   "turn": 1,
+   "start": 1798600922.5672517,
+   "end": 1798600930.0197453,
+   "calls": 1,
+   "tokens_in": 2998,
+   "tokens_out": 399
+  },
+  {
+   "who": "종합",
+   "room": null,
+   "turn": 1,
+   "start": 1798600930.0204823,
+   "end": 1798600947.5975454,
+   "calls": 1,
+   "tokens_in": 2958,
+   "tokens_out": 1246
+  }
+ ],
+ "usage": [
+  {
+   "calls": 4,
+   "tokens_in": 5587,
+   "tokens_out": 6078
+  },
+  {
+   "calls": 2,
+   "tokens_in": 11843,
+   "tokens_out": 5436
+  },
+  {
+   "calls": 3,
+   "tokens_in": 19246,
+   "tokens_out": 10989
+  },
+  {
+   "calls": 3,
+   "tokens_in": 19761,
+   "tokens_out": 8418
+  },
+  {
+   "calls": 1,
+   "tokens_in": 5462,
+   "tokens_out": 3554
+  },
+  {
+   "calls": 2,
+   "tokens_in": 11861,
+   "tokens_out": 5229
+  },
+  {
+   "calls": 11,
+   "tokens_in": 11796,
+   "tokens_out": 913
+  },
+  {
+   "calls": 9,
+   "tokens_in": 10610,
+   "tokens_out": 736
+  },
+  {
+   "calls": 9,
+   "tokens_in": 9541,
+   "tokens_out": 558
+  },
+  {
+   "calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "calls": 2,
+   "tokens_in": 13942,
+   "tokens_out": 2349
+  },
+  {
+   "calls": 2,
+   "tokens_in": 14138,
+   "tokens_out": 2687
+  },
+  {
+   "calls": 8,
+   "tokens_in": 10363,
+   "tokens_out": 2701
+  },
+  {
+   "calls": 9,
+   "tokens_in": 10602,
+   "tokens_out": 1196
+  },
+  {
+   "calls": 1,
+   "tokens_in": 2998,
+   "tokens_out": 399
+  },
+  {
+   "calls": 1,
+   "tokens_in": 2958,
+   "tokens_out": 1246
+  }
+ ],
+ "art_dir": "",
+ "arts": [],
+ "game": {
+  "plan": {
+   "pitches": [
+    "뭉클한 이야기: 나는 선장 도윤 아저씨가 폭발 직후 혼자 탈출하려고 구역을 잠갔다고 믿는다. 그러나 도윤과 동료들은 견습 항해사인 나를 살리려고 각자 돌아갈 수 없는 자리에 남았고, 그 사실을 알면 버려졌다는 서운함이 미안함과 용기로 바뀐다.",
+    "오싹한 이야기: 나는 무인 우주선에 혼자 갇혔다고 믿고, 곳곳의 낙서가 나를 부르는 것을 귀신 탓으로 여긴다. 하지만 나는 오래전 사고로 죽은 아이의 기억을 옮긴 항법 인공지능이고, 낙서는 나를 깨우려 한 부모의 흔적이었다는 사실이 드러난다.",
+    "어처구니없이 웃긴 이야기: 나는 우주선이 테러 때문에 침몰한다고 믿는다. 사실 승무원들이 숨긴 은하 요리대회용 거대 젤리가 냉각 장치를 막았고, 모두가 젤리를 버리지 못해 사태를 키웠다는 사실이 밝혀진다."
+   ],
+   "chosen": "뭉클한 이야기. 침몰하는 배와 잠긴 문은 처음에는 배신처럼 보이지만, 손때 묻은 물건들이 모두 주인공을 살리려 한 선택이었다고 뒤집히면 방을 열 때마다 감정이 바뀐다.",
+   "title": "별비의 마지막 항로",
+   "story": "화물선 별비가 푸른 행성 바다로 떨어진다. 폭발 뒤 잠긴 의무 구역에 갇힌 견습 항해사인 나는 도윤 아저씨가 날 두고 갔다고 믿는다. 도킹 구역 탈출정을 열 물건을 찾아야 한다.",
+   "goal": "다섯 구역의 물건을 모아 도킹 구역 탈출정을 열고, 도윤 아저씨가 남긴 선택의 뜻을 맞혀야 한다.",
+   "items": [
+    {
+     "id": "crew_pin",
+     "name": "승무원 핀"
+    },
+    {
+     "id": "coolant_cartridge",
+     "name": "냉각 카트리지"
+    },
+    {
+     "id": "route_chip",
+     "name": "구명 항로칩"
+    },
+    {
+     "id": "rescue_frequency_card",
+     "name": "구조 주파수 카드"
+    },
+    {
+     "id": "escape_latch_key",
+     "name": "탈출정 레버 키"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "medical_bay",
+     "name": "의무 구역",
+     "brief": "① 흰 벽과 희미한 비상등 때문에 치료실이라기보다 텅 빈 병실처럼 보인다. 의무관 재이 언니는 쓴 사탕을 좋아했고, 폭발 직전에 누군가의 우주복 산소를 챙겼다.\n② 재이의 사탕 포장지에 적힌 별자리 낱말과 어린이용 호흡 그림책의 빈칸을 견주어 word 자물쇠를 푼다.\n③ 열린 보관함에서는 승무원 핀과 함께, 재이의 빨간 목도리가 내 헬멧에 묶였던 사진이 다시 보인다.",
+     "needs": [],
+     "gives": "crew_pin",
+     "locks": 1,
+     "reveals": "수첩: 의무관 재이 언니는 자기 산소통을 비우고 내 헬멧에 산소줄을 묶었다.",
+     "scene": "Pale tiled walls, a low metal floor, and a narrow frosted window glow under flickering emergency light."
+    },
+    {
+     "id": "engineering_bay",
+     "name": "기관 구역",
+     "brief": "① 뜨거운 배관과 주황 경고등 때문에 엔진이 곧 터질 것처럼 보인다. 선장 도윤 아저씨는 금 간 찻잔을 늘 닦았고, 기관실에서 직접 출력을 붙잡았다.\n② 멈춘 압력계 바늘 세 개와 찻잔 받침에 새긴 끓이는 시간 그림을 견주어 number 자물쇠를 푼다.\n③ 열린 냉각함에서는 냉각 카트리지와 함께, 도윤의 찻잔이 조절판 틈에 단단히 끼워진 까닭이 다시 보인다.",
+     "needs": [
+      "crew_pin"
+     ],
+     "gives": "coolant_cartridge",
+     "locks": 1,
+     "reveals": "수첩: 선장 도윤 아저씨는 엔진 출력을 줄여 탈출정 쪽 선체가 먼저 타지 않게 붙잡았다.",
+     "scene": "Dark ribbed walls, a grated floor, and a thin high window are washed in pulsing orange light."
+    },
+    {
+     "id": "navigation_bay",
+     "name": "항법 구역",
+     "brief": "① 둥근 창 너머 푸른 바다가 가까워 보여, 항로가 완전히 틀어진 조종실처럼 보인다. 항법사 미라 언니는 종이별을 접었고, 내 첫 비행을 위해 별자리 지도를 그려 줬다.\n② 창가의 색 별자리 스티커, 미라의 종이별 무늬, 지도 가장자리의 색 점을 견주어 marks 자물쇠를 푼다.\n③ 열린 지도통에서는 구명 항로칩과 함께, 내가 연습하던 항로가 왜 구조선 쪽을 가리키는지 다시 보인다.",
+     "needs": [
+      "crew_pin"
+     ],
+     "gives": "route_chip",
+     "locks": 1,
+     "reveals": "수첩: 항법사 미라 언니는 내 연습 항로를 구조선으로 바꾸고 자기 자리에는 아무 항로도 남기지 않았다.",
+     "scene": "Curved navy walls, a slanted floor, and a wide round window reveal blue clouds below."
+    },
+    {
+     "id": "communications_bay",
+     "name": "통신 구역",
+     "brief": "① 삐걱대는 안테나와 꺼진 화면 때문에 아무도 구조 신호를 못 보낸 곳처럼 보인다. 통신 담당인 도윤 아저씨는 말보다 손편지를 믿었고, 재이 언니에게는 늘 사탕을 숨겨 줬다.\n② 벽에 붙은 사탕 봉지의 별 그림 순서와 도윤이 미리 써 둔 짧은 편지 조각을 견주어 order 자물쇠를 푼다.\n③ 열린 송신함에서는 구조 주파수 카드와 함께, 도윤이 내 이름을 맨 위에 적은 작은 구조 표지가 다시 보인다.",
+     "needs": [
+      "coolant_cartridge",
+      "route_chip"
+     ],
+     "gives": "rescue_frequency_card",
+     "locks": 1,
+     "reveals": "수첩: 도윤 아저씨는 구조선에 보낼 표지 맨 위에 내 이름을 쓰고, 다른 이름들은 접어 두었다.",
+     "scene": "Tall gray walls, a vibrating steel floor, and a small rain-streaked porthole sit in cold blue light."
+    },
+    {
+     "id": "docking_bay",
+     "name": "도킹 구역",
+     "brief": "① 둥근 탈출정 문과 검은 우주복 자국 때문에 누군가 이미 떠난 자리처럼 보인다. 도윤 아저씨는 낡은 장갑을 기워 썼고, 마지막까지 수동 레버를 믿었다.\n② 우주복 장갑의 손가락 수선 자국, 좌석 아래의 점검 그림, 문틀의 찍힌 표시를 견주어 number 자물쇠를 푼다.\n③ 열린 레버함에서는 탈출정 레버 키와 함께, 도윤의 장갑 한 짝이 문 바깥 수동 장치에 남은 까닭이 다시 보인다.",
+     "needs": [
+      "rescue_frequency_card"
+     ],
+     "gives": "escape_latch_key",
+     "locks": 1,
+     "reveals": "수첩: 도윤 아저씨는 탈출정 문을 밖에서 붙잡고 있었고, 자기 좌석 끈은 풀어 놓았다.",
+     "scene": "Round steel walls, a bolted dark floor, and a large oval hatch reflect a single white emergency lamp."
+    }
+   ],
+   "exit_needs": [
+    "crew_pin",
+    "coolant_cartridge",
+    "route_chip",
+    "rescue_frequency_card",
+    "escape_latch_key"
+   ],
+   "final": {
+    "question": "도윤 아저씨는 왜 날 탈출정에 태웠을까?",
+    "options": [
+     "내가 살아남아야 해서.",
+     "내가 선체를 고쳐야 해서.",
+     "내가 화물을 지켜야 해서.",
+     "내가 벌을 받아야 해서."
+    ],
+    "why": "재이는 주인공에게 산소를 넘겼고, 미라는 주인공만 쓸 구조 항로를 만들었다. 도윤은 구조 표지에 주인공 이름을 적고 엔진과 문을 밖에서 붙잡았다. 모두가 주인공의 생존을 위해 자기 몫을 포기한 사실만 남는다.",
+    "answer": "내가 살아남아야 해서.",
+    "wrong_ending": "레버가 움직이지 않고 다시 잠긴다. “아니야, 도윤 아저씨는 그런 사람 아니었어.”"
+   },
+   "ending": "탈출정이 별비를 떠나자 알겠다. 도윤 아저씨와 모두는 내가 살아남게 하려고 자기 자리를 남겼다. 나는 목도리를 쥐고, 꼭 돌아가겠다고 약속한다."
+  },
+  "rooms": {
+   "medical_bay": {
+    "intro": "흰 벽과 희미한 비상등 아래, 폭발 뒤 잠긴 문만 떠오른다. 의무 보관함을 열어 탈출정에 쓸 승무원 핀을 찾아야 해.",
+    "things": [
+     {
+      "id": "locker",
+      "name": "의무 보관함",
+      "art": "tall white metal wall cabinet, scratched sliding door, tiny recessed handle, pale blue medical cross badge, dust in the door seam",
+      "spot": "wall",
+      "face": null,
+      "look": "하얀 보관함이다. 문틈에 사탕 가루가 끼었네. 의무관도 야근하면 당이 떨어지지.",
+      "lock": {
+       "kind": "word",
+       "question": "보관함 쪽지다. ‘재이가 좋아한 별자리 낱말을 완성해.’",
+       "options": [],
+       "clues": [
+        "candy_wrapper",
+        "breathing_book"
+       ],
+       "how": "사탕 포장지는 재이가 좋아한 별자리 낱말의 앞부분이 물병이라고 알려 준다. 호흡 그림책은 물병과 산소통을 제자리에 둔다는 문장으로 빈칸에 들어갈 말이 자리임을 알려 준다. 물병 뒤에 자리를 붙여 별자리 낱말을 완성한다.",
+       "answer": [
+        "물병자리"
+       ],
+       "hints": [
+        "쓴 사탕 포장지에서 별자리 낱말의 앞부분을 찾는다.",
+        "호흡 그림책의 빈칸에 자연스럽게 들어갈 말을 생각한다.",
+        "포장지의 말 뒤에 그림책에서 찾은 말을 붙인다."
+       ],
+       "wrong": "아니네. 재이 언니는 쓴 사탕도 고르는 기준이 있었지."
+      },
+      "inside": "열렸다! 승무원 핀과 빈 산소통 기록이다. 재이 언니가 자기 산소통을 비우고 내 헬멧에 산소줄을 묶었다.",
+      "hidden_in": null,
+      "item": "crew_pin"
+     },
+     {
+      "id": "emergency_lamp",
+      "name": "비상등",
+      "art": "small oval emergency wall lamp, dim red cover, loose side screw, dusty white bracket",
+      "spot": "wall",
+      "face": null,
+      "look": "비상등이 힘없이 깜빡인다. 나보다 먼저 지치면 안 되는데.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "candy_wrapper",
+      "name": "쓴 사탕 포장지",
+      "art": "crumpled silver candy wrapper on a shallow tray, dark green edge, tiny star shapes, torn corner",
+      "spot": "floor",
+      "face": null,
+      "look": "재이 언니의 쓴 사탕 포장지다. ‘내가 좋아하는 별자리 낱말은 물병___.’ 뒤가 찢겨 나갔다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "breathing_book",
+      "name": "어린이용 호흡 그림책",
+      "art": "thin picture book on a low stool, pale blue cover, cartoon child in a helmet, simple blue bottle picture beside an empty speech bubble",
+      "spot": "floor",
+      "face": null,
+      "look": "어린이용 호흡 그림책이다. ‘물병과 산소통은 제 ___에 둬.’ 빈칸 옆엔 제자리에 놓인 물병 그림이다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "exam_cot",
+      "name": "접이식 진료 침대",
+      "art": "narrow folded medical cot, gray vinyl cushion, silver legs, one wrinkled white blanket corner",
+      "spot": "floor",
+      "face": null,
+      "look": "접이식 진료 침대다. 여기 누우면 아픈 척하다가 진짜 울 것 같다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "scarf_photo",
+      "name": "빨간 목도리 사진",
+      "art": "creased glossy photograph on the opened cabinet shelf, astronaut helmet, bright red scarf tied around the helmet rim, clear hose beside it",
+      "spot": "floor",
+      "face": null,
+      "look": "내 헬멧에 재이 언니의 빨간 목도리가 묶인 사진이다. 목도리 아래로 산소줄도 보인다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "locker",
+      "item": null
+     }
+    ]
+   },
+   "engineering_bay": {
+    "intro": "승무원 핀을 챙겨 기관 구역으로 왔다. 뜨거운 배관 곁의 찻잔을 보니, 도윤 아저씨가 날 두고 갔다고만은 못 믿겠다.",
+    "things": [
+     {
+      "id": "sun_gauge",
+      "name": "해 표시 압력계",
+      "art": "round brass pressure gauge, cracked glass, rusty rim, soot-smudged casing",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "01:40"
+       ]
+      },
+      "look": "“노란 해 표지가 붙은 압력계다. 바늘이 이 시각에서 멈췄다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "droplet_gauge",
+      "name": "물방울 표시 압력계",
+      "art": "round brass pressure gauge, cracked glass, rusty rim, soot-smudged casing",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "03:00"
+       ]
+      },
+      "look": "“하얀 물방울 표지가 붙은 압력계다. 바늘은 꼼짝도 안 한다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "star_gauge",
+      "name": "별 표시 압력계",
+      "art": "round brass pressure gauge, cracked glass, rusty rim, soot-smudged casing",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "04:10"
+       ]
+      },
+      "look": "“파란 별 표지가 붙은 압력계다. 아저씨가 끝까지 지킨 계기 같아.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "tea_saucer",
+      "name": "찻잔 받침",
+      "art": "white porcelain saucer, blue rim, hairline crack, dried tea stain",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 해",
+        "하양 물방울",
+        "파랑 별"
+       ]
+      },
+      "look": "“금 간 찻잔 받침이다. 도윤 아저씨가 늘 닦던 찻잔과 한 쌍이겠지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cooling_case",
+      "name": "냉각함",
+      "art": "silver insulated case, frosted lid, black number keypad, blue coolant tubes",
+      "spot": "floor",
+      "face": null,
+      "look": "“냉각함이다. 안에 카트리지가 있겠지. 제발 아이스크림만 있지는 말자.”",
+      "lock": {
+       "kind": "number",
+       "question": "“도윤 아저씨 차는 몇 분 동안 끓였지? 세 자리로 넣자.”",
+       "options": [],
+       "clues": [
+        "tea_saucer",
+        "sun_gauge",
+        "droplet_gauge",
+        "star_gauge"
+       ],
+       "how": "찻잔 받침의 무늬는 해, 물방울, 별 순서다. 같은 표지가 붙은 압력계의 멈춘 시각을 그 순서로 읽는다. 01:40부터 03:00까지는 80분이고, 03:00부터 04:10까지는 70분이다. 두 구간을 합쳐 150분을 넣는다.",
+       "answer": [
+        "150"
+       ],
+       "hints": [
+        "찻잔 받침의 무늬 순서를 보자.",
+        "각 무늬와 같은 표지가 붙은 압력계를 차례로 찾자.",
+        "처음 시각부터 중간 시각, 중간 시각부터 마지막 시각까지 흐른 분을 더하자."
+       ],
+       "wrong": "“삐빅. 아니야. 아저씨 찻물보다 내 머리가 먼저 끓겠다.”"
+      },
+      "inside": "“냉각 카트리지다! 찻잔이 레버를 고정했다. 도윤 아저씨는 엔진 출력을 줄여 탈출정 쪽 선체가 타지 않게 붙잡았다.”",
+      "hidden_in": null,
+      "item": "coolant_cartridge"
+     },
+     {
+      "id": "doyun_cup",
+      "name": "도윤 아저씨의 찻잔",
+      "art": "cracked ceramic teacup, blue handle, brown tea ring, dented metal base",
+      "spot": "floor",
+      "face": null,
+      "look": "“금 간 찻잔이 조절판 틈에 단단히 끼었다. 아저씨는 이걸 닦아서 계속 쓰셨지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "navigation_bay": {
+    "intro": "냉각 카트리지를 들고 항법 구역에 왔다. 푸른 바다가 창에 차오른다. 미라 언니의 지도통에서 구조로 갈 길을 찾아야 해.",
+    "things": [
+     {
+      "id": "porthole",
+      "name": "둥근 창",
+      "art": "thick brass porthole, deep blue ocean outside, four small sticker marks on the inner rim, loose bolts",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 별",
+        "파랑 별",
+        "초록 별",
+        "노랑 별"
+       ]
+      },
+      "look": "“창 스티커 아래에 왼쪽부터 고래자리, 돛자리, 섬자리, 혜성자리라고 적혀 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "star_map",
+      "name": "첫 비행 별자리 지도",
+      "art": "aged navy paper star chart, brass wall clips, faded route lines, torn lower corner, small start notch",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 별",
+        "빨강 별",
+        "초록 별",
+        "파랑 별"
+       ]
+      },
+      "look": "“내 첫 비행 때 미라 언니가 그려 준 지도다. 가장자리 점은 시작 표시부터 이어져 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "paper_stars",
+      "name": "미라의 종이별",
+      "art": "four folded white paper pieces on a steel console, crisp creases, pencil smudges, one loose corner",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "하양 달",
+        "하양 눈",
+        "하양 잎",
+        "하양 해"
+       ]
+      },
+      "look": "“미라 언니가 접던 종이별이다. 아래에는 왼쪽부터 고래, 돛, 섬, 혜성이라고 쓰여 있다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "map_tube",
+      "name": "지도통",
+      "art": "long silver map tube, dark blue cap, six-mark rotary dial, scratched carrying strap, small latch",
+      "spot": "floor",
+      "face": null,
+      "look": "“지도통이다. 미라 언니는 중요한 항로는 꼭 이 통에 넣었다.”",
+      "lock": {
+       "kind": "marks",
+       "question": "“첫 비행에 맞춘 종이별 순서는?”",
+       "options": [
+        "노랑 해",
+        "빨강 달",
+        "빨강 해",
+        "초록 잎",
+        "파랑 눈",
+        "파랑 달"
+       ],
+       "clues": [
+        "porthole",
+        "star_map",
+        "paper_stars"
+       ],
+       "how": "지도 가장자리 점은 노랑, 빨강, 초록, 파랑 순서다. 창에서 같은 색 별자리 이름을 찾으면 혜성, 고래, 섬, 돛이다. 종이별에서 그 이름의 무늬를 찾으면 해, 달, 잎, 눈이다. 따라서 노랑 해, 빨강 달, 초록 잎, 파랑 눈 순서다.",
+       "answer": [
+        "노랑 해",
+        "빨강 달",
+        "초록 잎",
+        "파랑 눈"
+       ],
+       "hints": [
+        "별자리 지도의 가장자리 점을 시작 표시부터 다시 봐야겠다.",
+        "창 스티커의 색과 별자리 이름을 종이별 아래 이름에 이어 보자.",
+        "지도 색 순서에 맞는 종이별 무늬를 다이얼에 맞추면 되겠다."
+       ],
+       "wrong": "“아니네. 미라 언니라면 별자리 이름부터 맞춰 보라고 했겠지.”"
+      },
+      "inside": "“열렸다! 구명 항로칩이다. 내 연습 항로는 구조선을 가리킨다. 미라 언니는 자기 자리엔 아무 항로도 안 남겼다.”",
+      "hidden_in": null,
+      "item": "route_chip"
+     },
+     {
+      "id": "navigation_console",
+      "name": "항법 조종대",
+      "art": "steel navigation console, tilted black screen, worn joystick, blinking amber lamp, tangled cable",
+      "spot": "floor",
+      "face": null,
+      "look": "“조종대가 바다 쪽으로 고개를 돌렸다. 기계도 멀미를 하나 보다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "crew_pin",
+      "name": "승무원 핀",
+      "art": "small silver crew pin on a blue lanyard, scratched star emblem, bent clasp, faint red thread",
+      "spot": "floor",
+      "face": null,
+      "look": "“내 승무원 핀이다. 견습 딱지를 달고도 여기까지 왔네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "communications_bay": {
+    "intro": "항로칩을 챙기니 미라 언니가 내 길을 바꿔 준 듯하다. 꺼진 화면과 사탕 봉지 사이에서 송신함을 열 방법을 찾아야 해.",
+    "things": [
+     {
+      "id": "bent_antenna",
+      "name": "삐걱대는 안테나",
+      "art": "bent steel antenna mast, dull gray joints, loose copper wire, small rust patches",
+      "spot": "wall",
+      "face": null,
+      "look": "안테나 관절이 덜컹거린다. 이 꼴로는 구조 신호를 보내도 바다 새만 들었겠다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "dead_monitor",
+      "name": "꺼진 통신 화면",
+      "art": "black glass monitor, dark navy metal frame, cracked lower corner, tiny unlit indicator lamp",
+      "spot": "wall",
+      "face": null,
+      "look": "구조 신호 창은 새까맣다. 도윤 아저씨가 여기서 얼마나 답답했을까.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "candy_bag",
+      "name": "벽의 사탕 봉지",
+      "art": "clear plastic candy bag, faded blue paper header, four wrapped candies, torn tape corners",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 별",
+        "파랑 별",
+        "노랑 별",
+        "초록 별"
+       ]
+      },
+      "look": "봉지 아래에 적혔다. ‘빨강=민트, 파랑=자두, 노랑=레몬, 초록=우유.’",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "letter_tray",
+      "name": "손편지 쟁반",
+      "art": "shallow aluminum tray, four cream paper slips, blue envelope, curled paper edges",
+      "spot": "floor",
+      "face": null,
+      "look": "도윤 아저씨가 미리 쓴 조각 넷이다. ‘민트는 재이에게.’ ‘자두는 미라에게.’ ‘레몬은 기관장에게.’ ‘우유는 견습에게.’",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "transmitter_box",
+      "name": "잠긴 송신함",
+      "art": "heavy navy transmitter case, silver latch, round selector buttons, scratched handle",
+      "spot": "floor",
+      "face": null,
+      "look": "송신함은 단단히 잠겼다. 도윤 아저씨는 중요한 말일수록 손으로 남겼다.",
+      "lock": {
+       "kind": "order",
+       "question": "송신함 쪽지다. ‘사탕 편지의 차례를 골라.’",
+       "options": [
+        "우유는 견습에게.",
+        "레몬은 기관장에게.",
+        "민트는 재이에게.",
+        "자두는 미라에게."
+       ],
+       "clues": [
+        "candy_bag",
+        "letter_tray"
+       ],
+       "how": "사탕 봉지의 별은 빨강, 파랑, 노랑, 초록 순서다. 봉지의 맛 표기로 각각 민트, 자두, 레몬, 우유임을 안다. 손편지 조각에서 각 맛이 든 문장을 찾아 그 순서로 놓는다.",
+       "answer": [
+        "민트는 재이에게.",
+        "자두는 미라에게.",
+        "레몬은 기관장에게.",
+        "우유는 견습에게."
+       ],
+       "hints": [
+        "벽의 사탕 봉지를 다시 보자.",
+        "별의 색마다 적힌 맛과 손편지의 사탕 이름을 견주자.",
+        "봉지의 별 순서대로 맞는 편지 조각을 놓자."
+       ],
+       "wrong": "철컥, 하고 멈췄다. 도윤 아저씨, 편지 순서까지 꼼꼼하셨네."
+      },
+      "inside": "철컥! 구조 주파수 카드가 나왔다. 밑에는 도윤 아저씨가 접어 둔 작은 표지도 있다.",
+      "hidden_in": null,
+      "item": "rescue_frequency_card"
+     },
+     {
+      "id": "crooked_stool",
+      "name": "기울어진 의자",
+      "art": "small folding stool, gray canvas seat, one bent aluminum leg, loose black bolt",
+      "spot": "floor",
+      "face": null,
+      "look": "의자 다리 하나가 휘었다. 앉았다간 구조 전에 내가 먼저 접히겠다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "rescue_marker",
+      "name": "접힌 구조 표지",
+      "art": "small white laminated marker, folded corners, red border, metal clip",
+      "spot": "floor",
+      "face": null,
+      "look": "펼친 표지 맨 위에 내 이름만 크게 있다. 다른 이름들은 안쪽으로 접어 두셨다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "transmitter_box",
+      "item": null
+     }
+    ]
+   },
+   "docking_bay": {
+    "intro": "구조 주파수 카드를 들고 도킹 구역에 왔다. 문 앞에서 끊긴 검은 자국과 레버함이 도윤 아저씨의 마지막을 묻는다.",
+    "things": [
+     {
+      "id": "escape_pod_door",
+      "name": "둥근 탈출정 문",
+      "art": "a round steel escape-pod hatch, blue rim light, thick wheel handle, dark viewport",
+      "spot": "wall",
+      "face": null,
+      "look": "둥근 탈출정 문은 꼭 닫혀 있다. 문 앞의 검은 우주복 자국은 여기서 뚝 끊긴다. “누가 먼저 탔으면, 문이라도 열어 두지.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "doyun_suit_rack",
+      "name": "우주복 걸이",
+      "art": "a metal suit rack, black pressure suit, one worn glove, gray repair thread",
+      "spot": "floor",
+      "face": null,
+      "look": "검은 우주복의 오른손 장갑이다. 엄지는 동그라미, 검지는 X, 중지는 세 줄, 새끼는 지그재그로 기웠다. “도윤 아저씨, 바느질도 참 못 숨기네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "folding_seat",
+      "name": "접이식 좌석",
+      "art": "an aluminum folding seat, torn gray cushion, bolted rails, underside service panel",
+      "spot": "floor",
+      "face": null,
+      "look": "좌석 아래 점검 그림이다. 엄지는 1, 검지는 2, 중지는 3, 새끼는 4라고 적혀 있다. “손가락도 번호표를 달았네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "outer_device_frame",
+      "name": "바깥 장치 쪽 문틀",
+      "art": "a thick steel doorway frame, chipped paint, rubber seal, recessed manual mechanism",
+      "spot": "wall",
+      "face": null,
+      "look": "바깥 수동 장치 쪽 문틀에 눌린 자국이 넷이다. 왼쪽부터 X, 세 줄, 동그라미, 지그재그다. “장갑 낀 손을 아주 세게 짚었네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "manual_lever_box",
+      "name": "수동 레버함",
+      "art": "a dented yellow emergency lever box, small keypad, red latch, exposed hinge",
+      "spot": "floor",
+      "face": null,
+      "look": "레버함은 비상용인데도 잠겨 있다. “이런 건 급할수록 더 안 열리지.”",
+      "lock": {
+       "kind": "number",
+       "question": "“문틀 수선 자국 순서를 네 자리로.”",
+       "options": [],
+       "clues": [
+        "doyun_suit_rack",
+        "folding_seat",
+        "outer_device_frame"
+       ],
+       "how": "우주복 장갑에서 수선 모양이 어느 손가락 것인지 확인한다. 좌석 아래 그림에서 그 손가락들의 번호를 찾는다. 문틀 자국을 왼쪽부터 대조하면 X는 검지 2, 세 줄은 중지 3, 동그라미는 엄지 1, 지그재그는 새끼 4이므로 2314를 넣는다.",
+       "answer": [
+        "2314"
+       ],
+       "hints": [
+        "도윤 아저씨가 기워 쓴 장갑을 다시 본다.",
+        "장갑의 수선 모양과 문틀의 눌린 자국을 견준다.",
+        "좌석 아래 그림의 손가락 번호를 문틀 자국 순서에 맞춘다."
+       ],
+       "wrong": "“아니네. 장갑 자국을 왼쪽부터 다시 봐야겠어.”"
+      },
+      "inside": "열렸다! 레버 키다. 화면엔 장치 틈의 장갑이 보인다. “도윤 아저씨가 문을 붙잡았어. 좌석 끈도 풀어 뒀네.”",
+      "hidden_in": null,
+      "item": "escape_latch_key"
+     }
+    ]
+   }
+  }
+ },
+ "result": {
+  "escapable": true,
+  "steps": 36,
+  "errors": {},
+  "synth": "묶은 글을 씀",
+  "stuck": []
+ },
+ "seconds": 344.3,
+ "total": {
+  "calls": 67,
+  "tokens_in": 160708,
+  "tokens_out": 52489
+ }
+}

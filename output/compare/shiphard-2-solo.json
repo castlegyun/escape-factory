@@ -1,0 +1,1803 @@
+{
+ "prompt": "침몰하는 우주선. 의무 구역, 기관 구역, 항법 구역, 통신 구역, 도킹 구역을 지나 탈출해야 한다",
+ "level": "hard",
+ "maker": "gpt-5.6-terra",
+ "player": "gpt-5.6-luna",
+ "budget": 120,
+ "seconds": 227.0,
+ "total": {
+  "calls": 71,
+  "tokens_in": 262893,
+  "tokens_out": 17872
+ },
+ "game": {
+  "plan": {
+   "pitches": [
+    "사고로 우주선이 가라앉는다고 믿지만, 선장 다온은 얼어붙은 승객들을 살리려고 배를 바다 행성의 따뜻한 구름으로 일부러 내렸다. 버림받았다는 서운함이, 누군가 끝까지 승객 곁을 지키려 했다는 미안함으로 뒤집힌다.",
+    "괴물 경보 때문에 승무원들이 달아났다고 믿지만, 소리는 통신사 루미가 만든 자장가였다. 주인공이 무서워하던 어린 승객을 재우기 위해 배 전체를 놀이터처럼 바꿔 둔 사실을 알고 허탈하게 웃는다.",
+    "낡은 우주선의 침몰은 선장 다온이 숨긴 고장이라고 믿지만, 사실 주인공은 사고 때 죽은 다온의 기억을 옮긴 구조용 인형이다. 살았다고 믿던 내가 누군가의 마지막 부탁이었다는 사실에 멍해진다."
+   ],
+   "chosen": "첫 번째 이야기. 침몰과 탈출이라는 급한 겉모습 뒤에, 승객을 포기하지 않은 선장의 선택을 남기고 싶다.",
+   "title": "구름바다로 내려가는 별배",
+   "story": "승객 구조선 별배가 바다 행성으로 떨어진다. 유나 언니가 나를 의무 구역에 밀어 넣고 문을 잠갔다. “나만 두고 간 거야?” 탈출정 열쇠를 찾아 도킹 구역까지 가야 한다. 다온 아저씨와 유나 언니가 왜 안 보이는지도 알아내야 한다.",
+   "goal": "다섯 구역의 물건을 모아 도킹 구역의 탈출정을 열고 나간다.",
+   "items": [
+    {
+     "id": "medical_tag",
+     "name": "유나의 진료표"
+    },
+    {
+     "id": "engine_key",
+     "name": "기관실 렌치"
+    },
+    {
+     "id": "nav_lens",
+     "name": "항로 렌즈"
+    },
+    {
+     "id": "signal_battery",
+     "name": "신호 전지"
+    },
+    {
+     "id": "escape_key",
+     "name": "탈출정 열쇠"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "medical_bay",
+     "name": "의무 구역",
+     "brief": "① 소독 냄새 나는 진료실과 잠긴 약 상자로 보인다.\n② 유나의 찻잔 메모와 환자 팔찌를 견주면 유나가 누구에게 약을 챙겼는지 알아낸다.\n③ 상자를 열면 유나가 떠난 것이 아니라 잠든 승객을 돌보러 갔다는 사진이 다시 보인다.\n유나 언니가 남긴 말의 이름을 묻는 word 자물쇠를 쓴다.",
+     "needs": [],
+     "gives": "medical_tag",
+     "locks": 1,
+     "reveals": "유나는 겁먹은 어린 승객 민호에게 약을 먹이고, 잠든 승객들 곁으로 갔다.",
+     "scene": "Pale metal walls, a clean blue floor, one round window, and flickering white ceiling light."
+    },
+    {
+     "id": "engine_bay",
+     "name": "기관 구역",
+     "brief": "① 진동하는 기관실과 잠긴 공구함으로 보인다.\n② 다온 아저씨의 기름 묻은 장갑과 멈춘 압력계를 견주면 그가 마지막에 낮춘 압력을 알아낸다.\n③ 공구함을 열면 그 압력이 승객 칸을 데우려고 정한 값이었다는 낙서가 다시 보인다.\n다온이 맞춘 압력 네 자리를 묻는 number 자물쇠를 쓴다.",
+     "needs": [
+      "medical_tag"
+     ],
+     "gives": "engine_key",
+     "locks": 1,
+     "reveals": "다온은 기관 압력을 낮춰 승객 칸에 따뜻한 공기가 가게 했다.",
+     "scene": "Dark steel walls, a grated black floor, narrow orange windows, and pulsing amber light."
+    },
+    {
+     "id": "navigation_bay",
+     "name": "항법 구역",
+     "brief": "① 별지도가 걸린 항법실과 무늬 다이얼 상자로 보인다.\n② 아이들의 배지와 다온의 손그림을 견주면 아이들이 구명 침대를 찾아간 순서를 알아낸다.\n③ 상자를 열면 다온이 그 순서대로 아이들을 안심시킨 그림이 다시 보인다.\n아이들의 배지를 순서대로 맞추는 marks 자물쇠를 쓴다.",
+     "needs": [
+      "medical_tag"
+     ],
+     "gives": "nav_lens",
+     "locks": 1,
+     "reveals": "다온은 아이들을 차례로 재우고 구명 침대에 눕혔다.",
+     "scene": "Deep blue walls, a smooth gray floor, a wide star window, and dim violet console light."
+    },
+    {
+     "id": "communications_bay",
+     "name": "통신 구역",
+     "brief": "① 끊긴 안테나와 잠긴 송신 서랍으로 보인다.\n② 유나의 음성 쪽지와 다온의 엽서를 견주면 두 사람이 구조 신호를 보내려 한 순서를 알아낸다.\n③ 서랍을 열면 두 사람이 도망친 것이 아니라 구조대에 승객 수를 알렸다는 쪽지가 다시 보인다.\n보기를 순서대로 놓는 order 자물쇠를 쓴다.",
+     "needs": [
+      "engine_key",
+      "nav_lens"
+     ],
+     "gives": "signal_battery",
+     "locks": 1,
+     "reveals": "유나와 다온은 구조 신호를 보내고 승객 수를 알린 뒤 통신기를 껐다.",
+     "scene": "White panel walls, a dark tiled floor, a narrow black window, and blinking green light."
+    },
+    {
+     "id": "docking_bay",
+     "name": "도킹 구역",
+     "brief": "① 탈출정이 붙은 어두운 도킹실과 잠긴 출입함으로 보인다.\n② 다온의 코트 안감과 구조용 조끼의 그림을 견주면 탈출정을 누구에게 남겼는지 알아낸다.\n③ 출입함을 열면 다온이 혼자 남아 배를 내렸다는 편지가 다시 보인다.\n다온이 남긴 탈출정의 주인을 묻는 word 자물쇠를 쓴다.",
+     "needs": [
+      "signal_battery"
+     ],
+     "gives": "escape_key",
+     "locks": 1,
+     "reveals": "다온은 탈출정을 승객에게 남기고, 배를 따뜻한 구름 쪽으로 내렸다.",
+     "scene": "Cold gray walls, a ribbed silver floor, a large oval hatch window, and faint red emergency light."
+    }
+   ],
+   "exit_needs": [
+    "medical_tag",
+    "engine_key",
+    "nav_lens",
+    "signal_battery",
+    "escape_key"
+   ],
+   "final": {
+    "question": "“다온 아저씨는 왜 별배를 내렸을까?”",
+    "options": [
+     "자기만 탈출하려고",
+     "승객을 따뜻하게 살리려고",
+     "구조대를 속이려고",
+     "배의 보물을 숨기려고"
+    ],
+    "why": "유나는 민호와 잠든 승객들을 돌봤고, 다온은 기관 압력을 낮춰 승객 칸을 데웠다. 다온은 아이들을 구명 침대에 눕히고 구조대에 승객 수를 알렸으며, 마지막에는 탈출정을 승객에게 남겼다. 따라서 다온의 행동은 자기 탈출이나 속임이 아니라 승객을 따뜻하게 살리기 위한 선택이다.",
+    "answer": "승객을 따뜻하게 살리려고",
+    "wrong_ending": "탈출정 문이 조용히 닫힌다. “아냐, 이 물건들은 그런 얘기가 아니었어.”"
+   },
+   "ending": "탈출정 창으로 별배가 푸른 구름에 천천히 잠긴다. 구름 속 구조선 불빛이 승객 칸을 향해 움직인다. “다온 아저씨, 진짜 끝까지 일했네. 다음엔 꼭 쉬어요.”"
+  },
+  "rooms": {
+   "medical_bay": {
+    "intro": "소독약 냄새가 코를 찌른다. 바닥은 기울었는데 약 상자만 꼭 잠겼다. “약도 탈출 준비를 하나?”",
+    "things": [
+     {
+      "id": "patient_board",
+      "name": "환자 게시판",
+      "art": "a white plastic board, clipped colored cards, small moon sticker, silver corner pins",
+      "spot": "wall",
+      "face": null,
+      "look": "“환자 게시판이네.” 달 스티커 카드에는 ‘무서우면 노란 곰을 안는다’고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "yuna_cup",
+      "name": "유나의 찻잔",
+      "art": "a chipped ceramic cup, pale green glaze, tea stain, tiny rocket handle",
+      "spot": "floor",
+      "face": null,
+      "look": "“유나 언니 찻잔이다.” 쪽지에 ‘달 팔찌 아이에게 약을 먹이고 노란 곰을 안겨 줘’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "moon_bracelet",
+      "name": "달 팔찌",
+      "art": "a soft blue wrist band, round silver charm, frayed clasp, small clear bead",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 달"
+       ]
+      },
+      "look": "“작은 팔찌다.” 안쪽에 ‘민’이라고 새겨져 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "yellow_bear",
+      "name": "노란 곰 인형",
+      "art": "a yellow fabric bear, one button eye, red scarf, patched left paw",
+      "spot": "floor",
+      "face": null,
+      "look": "“노란 곰이다.” 목도리 끝에 ‘호’라고 꿰매져 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "medicine_chest",
+      "name": "약 상자",
+      "art": "a dented white metal chest, blue medical cross, round keypad, bent handle",
+      "spot": "floor",
+      "face": null,
+      "look": "“유나 언니 약 상자다.” 이름을 넣는 자물쇠가 붙어 있다.",
+      "lock": {
+       "kind": "word",
+       "question": "“약을 먹은 아이 이름을 넣어.”",
+       "options": [],
+       "clues": [
+        "patient_board",
+        "yuna_cup",
+        "moon_bracelet",
+        "yellow_bear"
+       ],
+       "how": "유나의 찻잔 쪽지는 달 팔찌를 한 아이에게 약을 먹이고 노란 곰을 안겨 줬다고 한다. 환자 게시판의 달 스티커 카드도 노란 곰을 안는 아이라고 확인한다. 팔찌 안쪽의 민과 곰 목도리의 호를 찻잔에 적힌 순서대로 이어 그 아이 이름 민호를 만든다.",
+       "answer": [
+        "민호"
+       ],
+       "hints": [
+        "유나의 찻잔과 환자 게시판을 다시 본다.",
+        "달 팔찌와 노란 곰을 함께 가진 아이를 찾는다.",
+        "두 물건에 남은 글자를 찻잔에 적힌 순서로 잇는다."
+       ],
+       "wrong": "“삐빅. 약 상자가 나보다 더 침착하게 아니라고 한다.”"
+      },
+      "inside": "“열렸다!” 진료표 아래에 사진이 있다. 유나 언니는 잠든 아이들 곁에 있었다.",
+      "hidden_in": null,
+      "item": "medical_tag"
+     },
+     {
+      "id": "wall_lamp",
+      "name": "수술등",
+      "art": "a round white lamp, metal arm, three pale bulbs, scratched rim",
+      "spot": "wall",
+      "face": null,
+      "look": "“수술등이다.” 지금 켜지면 내 얼굴이 제일 아파 보이겠지.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "engine_bay": {
+    "intro": "기관이 배 밑에서 으르렁거린다. 공구함 손잡이는 기름으로 미끄럽다. “내 손도 지금은 공구가 아니야.”",
+    "things": [
+     {
+      "id": "captain_gloves",
+      "name": "다온의 장갑",
+      "art": "two brown work gloves, black oil stains, orange cuff, stitched thumb",
+      "spot": "floor",
+      "face": null,
+      "look": "“다온 아저씨 장갑이다.” 안쪽 메모에 ‘따뜻한 바람은 시작 시계부터 끝 시계까지 켠다’고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "start_clock",
+      "name": "시작 시계",
+      "art": "a round brass clock, cloudy glass, black rim, chipped white paint",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "03:10"
+       ]
+      },
+      "look": "“시작 시계다.” 아래에 ‘바람 켠 때’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "end_clock",
+      "name": "끝 시계",
+      "art": "a square steel clock, clear glass, silver frame, small dent",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "04:10"
+       ]
+      },
+      "look": "“끝 시계다.” 아래에 ‘바람 끈 때’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "warm_air_sketch",
+      "name": "따뜻한 공기 그림",
+      "art": "a wrinkled paper drawing, orange crayon arrows, blue bunk shapes, taped corners",
+      "spot": "floor",
+      "face": null,
+      "look": "“아이들 침대 쪽으로 공기가 가는 그림이다.” 다온 아저씨 글씨로 ‘추우면 내 장갑처럼 손이 굳어’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "tool_chest",
+      "name": "공구함",
+      "art": "a heavy red metal toolbox, two digit dial, black latch, scratched lid",
+      "spot": "floor",
+      "face": null,
+      "look": "“공구함이다.” 따뜻한 바람을 켠 시간을 두 자리로 넣으라는 다이얼이 있다.",
+      "lock": {
+       "kind": "number",
+       "question": "“따뜻한 바람은 몇 분 켰을까?”",
+       "options": [],
+       "clues": [
+        "captain_gloves",
+        "start_clock",
+        "end_clock",
+        "warm_air_sketch"
+       ],
+       "how": "다온의 장갑 메모는 따뜻한 바람을 시작 시계부터 끝 시계까지 켰다고 말한다. 시작 시계는 03:10이고 끝 시계는 04:10이다. 두 시각 사이는 한 시간이므로 켠 시간은 60분이다. 공기 그림은 그 바람이 아이들 침대로 갔음을 확인한다.",
+       "answer": [
+        "60"
+       ],
+       "hints": [
+        "다온 아저씨 장갑 안쪽을 본다.",
+        "시작 시계와 끝 시계의 시각을 견준다.",
+        "두 시각 사이가 몇 분인지 넣는다."
+       ],
+       "wrong": "“철컥, 다이얼이 되돌아간다. 공구함도 숫자엔 엄격하다.”"
+      },
+      "inside": "“열렸다!” 렌치와 그림이 있다. 다온 아저씨는 아이들 쪽 공기를 데우고 있었다.",
+      "hidden_in": null,
+      "item": "engine_key"
+     },
+     {
+      "id": "loose_boot",
+      "name": "큰 장화",
+      "art": "a single gray rubber boot, bent ankle, orange sole, tiny metal buckle",
+      "spot": "floor",
+      "face": null,
+      "look": "“다온 아저씨 장화 한 짝이다.” 한 짝만 신고 뛰었으면 정말 급했겠다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "navigation_bay": {
+    "intro": "별지도는 흔들리는데 길은 안 가르쳐 준다. 다이얼 상자만 반짝인다. “별도 길치가 있나 봐.”",
+    "things": [
+     {
+      "id": "badge_rack",
+      "name": "아이들 배지 걸이",
+      "art": "a wooden rack, four round metal badges, colored ribbons, brass hooks",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 별",
+        "파랑 달",
+        "초록 잎",
+        "노랑 해"
+       ]
+      },
+      "look": "“배지 걸이다.” 유리는 빨강 별, 민호는 파랑 달, 지수는 초록 잎, 태오는 노랑 해라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bedtime_picture",
+      "name": "잠자리 그림",
+      "art": "a crayon drawing, three small beds, purple blanket, taped paper corners",
+      "spot": "wall",
+      "face": null,
+      "look": "“다온 아저씨 그림이다.” ‘유리를 먼저 재우고, 민호 다음, 지수를 마지막으로 눕혔다’고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "star_map",
+      "name": "별지도",
+      "art": "a dark blue paper map, silver star dots, folded edge, red border",
+      "spot": "wall",
+      "face": null,
+      "look": "“별지도다.” 나는 점 세 개만 보면 과자 부스러기부터 찾는다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "dial_box",
+      "name": "배지 다이얼 상자",
+      "art": "a navy metal box, three round symbol dials, silver latch, small scratches",
+      "spot": "floor",
+      "face": null,
+      "look": "“배지 다이얼 상자다.” 아이들을 재운 순서대로 맞추라는 잠금이다.",
+      "lock": {
+       "kind": "marks",
+       "question": "“아이들을 재운 순서로 맞춰.”",
+       "options": [
+        "노랑 해",
+        "빨강 별",
+        "초록 잎",
+        "파랑 달"
+       ],
+       "clues": [
+        "badge_rack",
+        "bedtime_picture"
+       ],
+       "how": "잠자리 그림은 유리, 민호, 지수 순서로 재웠다고 알려 준다. 배지 걸이는 유리가 빨강 별, 민호가 파랑 달, 지수가 초록 잎이라고 알려 준다. 따라서 그 순서로 빨강 별, 파랑 달, 초록 잎을 맞춘다.",
+       "answer": [
+        "빨강 별",
+        "파랑 달",
+        "초록 잎"
+       ],
+       "hints": [
+        "잠자리 그림에서 아이들 순서를 찾는다.",
+        "배지 걸이에서 각 아이 배지를 찾는다.",
+        "아이 순서를 배지 무늬 순서로 바꾼다."
+       ],
+       "wrong": "“딸깍, 다이얼이 제자리로 돈다. 아이들 순서가 아니었나 보다.”"
+      },
+      "inside": "“찰칵!” 안에 렌즈와 그림 한 장이 있다. 다온 아저씨는 아이들을 하나씩 안심시켰다.",
+      "hidden_in": null,
+      "item": "nav_lens"
+     },
+     {
+      "id": "toy_rocket",
+      "name": "장난감 로켓",
+      "art": "a small red toy rocket, blue fins, cracked clear nose, yellow flame base",
+      "spot": "floor",
+      "face": null,
+      "look": "“장난감 로켓이다.” 이런 걸 타고 나가면 멀미는 덜할까.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "pilot_chair",
+      "name": "조종 의자",
+      "art": "a padded gray chair, black armrests, torn blue cushion, metal pedestal",
+      "spot": "floor",
+      "face": null,
+      "look": "“조종 의자다.” 앉으면 멋있겠지만 지금은 바닥이 더 안전해 보인다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "communications_bay": {
+    "intro": "통신기 불빛이 하나씩 꺼진다. 송신 서랍은 웬일로 전기보다 고집이 세다. “나도 말 안 들을 때가 있지만.”",
+    "things": [
+     {
+      "id": "yuna_voice_card",
+      "name": "유나의 음성 카드",
+      "art": "a small black audio card, green button, silver edge, tiny speaker holes",
+      "spot": "floor",
+      "face": null,
+      "look": "“유나 언니 음성 카드다.” ‘다온 아저씨가 안테나를 펴면, 내가 구조 신호를 보낼게’라는 말이 들린다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "daon_postcard",
+      "name": "다온의 엽서",
+      "art": "a blue space postcard, white cloud drawing, bent corner, orange stamp",
+      "spot": "wall",
+      "face": null,
+      "look": "“다온 아저씨 엽서다.” ‘신호 뒤에 승객 수를 알리고, 통신기는 꺼. 전지는 남겨야 해’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "antenna_model",
+      "name": "안테나 모형",
+      "art": "a silver antenna model, three thin rods, black base, red tip",
+      "spot": "wall",
+      "face": null,
+      "look": "“안테나 모형이다.” 이 작은 것도 펼치면 내 팔보다 길다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "transmitter_drawer",
+      "name": "송신 서랍",
+      "art": "a white metal drawer, four slot lock, green handle, worn edges",
+      "spot": "floor",
+      "face": null,
+      "look": "“송신 서랍이다.” 다온 아저씨가 한 일을 순서대로 놓으라는 잠금이다.",
+      "lock": {
+       "kind": "order",
+       "question": "“통신 일을 한 순서로 놓아.”",
+       "options": [
+        "승객 수 알리기",
+        "통신기 끄기",
+        "안테나 펴기",
+        "구조 신호 보내기"
+       ],
+       "clues": [
+        "yuna_voice_card",
+        "daon_postcard"
+       ],
+       "how": "유나의 음성 카드는 다온이 안테나를 편 뒤 유나가 구조 신호를 보낸다고 말한다. 다온의 엽서는 신호 뒤에 승객 수를 알리고 마지막으로 통신기를 끄라고 한다. 따라서 안테나 펴기, 구조 신호 보내기, 승객 수 알리기, 통신기 끄기 순서다.",
+       "answer": [
+        "안테나 펴기",
+        "구조 신호 보내기",
+        "승객 수 알리기",
+        "통신기 끄기"
+       ],
+       "hints": [
+        "유나의 음성 카드를 다시 듣는다.",
+        "다온 아저씨 엽서의 ‘뒤에’와 ‘마지막’을 본다.",
+        "두 말에 나온 일을 시간 순서로 놓는다."
+       ],
+       "wrong": "“부우웅, 서랍이 낮게 울고는 다시 잠긴다.”"
+      },
+      "inside": "“열렸다!” 신호 전지와 메모가 있다. 둘은 구조대에 승객 수를 알리고 통신기를 껐다.",
+      "hidden_in": null,
+      "item": "signal_battery"
+     },
+     {
+      "id": "headphones",
+      "name": "큰 헤드폰",
+      "art": "a bulky gray headset, blue ear pads, coiled black cable, cracked band",
+      "spot": "floor",
+      "face": null,
+      "look": "“큰 헤드폰이다.” 이걸 쓰면 기관 소리도 내 고민도 조금 줄겠다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "signal_screen",
+      "name": "신호 화면",
+      "art": "a thin dark monitor, green border, black stand, blinking corner light",
+      "spot": "wall",
+      "face": null,
+      "look": "“신호 화면이다.” 줄무늬만 춤춘다. 나보다 박자를 잘 맞춘다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "docking_bay": {
+    "intro": "탈출정이 창밖에서 덜컹거린다. 출입함만 내 마지막 희망을 씹어 먹었다. “열쇠야, 제발 나랑 친해지자.”",
+    "things": [
+     {
+      "id": "daon_coat",
+      "name": "다온의 코트",
+      "art": "a long navy coat, brass buttons, torn gray lining, wide collar",
+      "spot": "floor",
+      "face": null,
+      "look": "“다온 아저씨 코트다.” 안감에 굵은 실로 ‘승’ 한 글자가 꿰매져 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "rescue_vest",
+      "name": "작은 구조 조끼",
+      "art": "a child size orange vest, white straps, silver whistle, faded blue patch",
+      "spot": "floor",
+      "face": null,
+      "look": "“작은 구조 조끼다.” 등판 안쪽에 ‘객’ 한 글자가 꿰매져 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "boarding_photo",
+      "name": "탑승 사진",
+      "art": "a faded color photograph, oval white border, blue cloud background, taped corner",
+      "spot": "wall",
+      "face": null,
+      "look": "“탑승 사진이다.” 아이들이 탈출정에 오르고, 다온 아저씨는 코트만 입고 배에 남아 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "departure_box",
+      "name": "출입함",
+      "art": "a gray metal lockbox, letter keypad, red handle, round ship emblem",
+      "spot": "floor",
+      "face": null,
+      "look": "“출입함이다.” 다온 아저씨가 남긴 탈출정의 주인을 넣는 자물쇠다.",
+      "lock": {
+       "kind": "word",
+       "question": "“탈출정의 주인을 넣어.”",
+       "options": [],
+       "clues": [
+        "daon_coat",
+        "rescue_vest",
+        "boarding_photo"
+       ],
+       "how": "탑승 사진에서 다온은 배에 남고 아이들은 탈출정에 오른다. 다온의 코트 안감에는 승, 작은 구조 조끼에는 객이 꿰매져 있다. 사진 속 아이들처럼 탈출정을 타는 이들을 가리키는 두 글자를 순서대로 이으면 승객이다.",
+       "answer": [
+        "승객"
+       ],
+       "hints": [
+        "탑승 사진에서 누가 탈출정에 오르는지 본다.",
+        "다온 아저씨 코트와 작은 구조 조끼 안쪽을 본다.",
+        "코트 글자 뒤에 조끼 글자를 이어 탈출정 주인을 만든다."
+       ],
+       "wrong": "“드르륵, 출입함이 고개를 젓는다. 다온 아저씨 뜻이 아닌가 보다.”"
+      },
+      "inside": "“열렸다!” 탈출정 열쇠와 편지가 있다. 다온 아저씨는 혼자 남아 배를 구름 쪽으로 내렸다.",
+      "hidden_in": null,
+      "item": "escape_key"
+     },
+     {
+      "id": "hatch_window",
+      "name": "해치 창",
+      "art": "an oval thick glass window, silver bolts, blue cloud glow, dark rubber seal",
+      "spot": "wall",
+      "face": null,
+      "look": "“해치 창이다.” 푸른 구름이 가까워진다. 가까이 오면 예쁜 건 대개 무섭다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "snack_box",
+      "name": "비상 과자 상자",
+      "art": "a small yellow tin box, star sticker, dented lid, white latch",
+      "spot": "floor",
+      "face": null,
+      "look": "“비상 과자 상자다.” 비상인데 비어 있다. 과자도 먼저 탈출했나.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  }
+ },
+ "result": {
+  "escapable": true,
+  "steps": 36,
+  "errors": {}
+ },
+ "log": [
+  {
+   "at": 35.3,
+   "do": "뼈대",
+   "got": "걸렸다. 저장하지 않았다.\n- 게임의 story 가 139자다. 130자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다",
+   "content": {
+    "pitches": [
+     "사고로 우주선이 가라앉는다고 믿지만, 선장 다온은 얼어붙은 승객들을 살리려고 배를 바다 행성의 따뜻한 구름으로 일부러 내렸다. 버림받았다는 서운함이, 누군가 끝까지 승객 곁을 지키려 했다는 미안함으로 뒤집힌다.",
+     "괴물 경보 때문에 승무원들이 달아났다고 믿지만, 소리는 통신사 루미가 만든 자장가였다. 주인공이 무서워하던 어린 승객을 재우기 위해 배 전체를 놀이터처럼 바꿔 둔 사실을 알고 허탈하게 웃는다.",
+     "낡은 우주선의 침몰은 선장 다온이 숨긴 고장이라고 믿지만, 사실 주인공은 사고 때 죽은 다온의 기억을 옮긴 구조용 인형이다. 살았다고 믿던 내가 누군가의 마지막 부탁이었다는 사실에 멍해진다."
+    ],
+    "chosen": "첫 번째 이야기. 침몰과 탈출이라는 급한 겉모습 뒤에, 승객을 포기하지 않은 선장의 선택을 남기고 싶다.",
+    "title": "구름바다로 내려가는 별배",
+    "story": "승객 구조선 별배가 바다 행성으로 떨어지고 있다. 의무관 유나 언니가 나를 의무 구역에 밀어 넣고 문을 잠갔다. “나만 두고 간 거야?” 탈출정 열쇠를 찾아 도킹 구역까지 가야 한다. 선장 다온 아저씨와 유나 언니가 왜 안 보이는지도 알아내야 한다.",
+    "goal": "다섯 구역의 물건을 모아 도킹 구역의 탈출정을 열고 나간다.",
+    "items": [
+     {
+      "id": "medical_tag",
+      "name": "유나의 진료표"
+     },
+     {
+      "id": "engine_key",
+      "name": "기관실 렌치"
+     },
+     {
+      "id": "nav_lens",
+      "name": "항로 렌즈"
+     },
+     {
+      "id": "signal_battery",
+      "name": "신호 전지"
+     },
+     {
+      "id": "escape_key",
+      "name": "탈출정 열쇠"
+     }
+    ],
+    "rooms": [
+     {
+      "id": "medical_bay",
+      "name": "의무 구역",
+      "brief": "① 소독 냄새 나는 진료실과 잠긴 약 상자로 보인다.\n② 유나의 찻잔 메모와 환자 팔찌를 견주면 유나가 누구에게 약을 챙겼는지 알아낸다.\n③ 상자를 열면 유나가 떠난 것이 아니라 잠든 승객을 돌보러 갔다는 사진이 다시 보인다.\n유나 언니가 남긴 말의 이름을 묻는 word 자물쇠를 쓴다.",
+      "needs": [],
+      "gives": "medical_tag",
+      "locks": 1,
+      "reveals": "유나는 겁먹은 어린 승객 민호에게 약을 먹이고, 잠든 승객들 곁으로 갔다.",
+      "scene": "Pale metal walls, a clean blue floor, one round window, and flickering white ceiling light."
+     },
+     {
+      "id": "engine_bay",
+      "name": "기관 구역",
+      "brief": "① 진동하는 기관실과 잠긴 공구함으로 보인다.\n② 다온 아저씨의 기름 묻은 장갑과 멈춘 압력계를 견주면 그가 마지막에 낮춘 압력을 알아낸다.\n③ 공구함을 열면 그 압력이 승객 칸을 데우려고 정한 값이었다는 낙서가 다시 보인다.\n다온이 맞춘 압력 네 자리를 묻는 number 자물쇠를 쓴다.",
+      "needs": [
+       "medical_tag"
+      ],
+      "gives": "engine_key",
+      "locks": 1,
+      "reveals": "다온은 기관 압력을 낮춰 승객 칸에 따뜻한 공기가 가게 했다.",
+      "scene": "Dark steel walls, a grated black floor, narrow orange windows, and pulsing amber light."
+     },
+     {
+      "id": "navigation_bay",
+      "name": "항법 구역",
+      "brief": "① 별지도가 걸린 항법실과 무늬 다이얼 상자로 보인다.\n② 아이들의 배지와 다온의 손그림을 견주면 아이들이 구명 침대를 찾아간 순서를 알아낸다.\n③ 상자를 열면 다온이 그 순서대로 아이들을 안심시킨 그림이 다시 보인다.\n아이들의 배지를 순서대로 맞추는 marks 자물쇠를 쓴다.",
+      "needs": [
+       "medical_tag"
+      ],
+      "gives": "nav_lens",
+      "locks": 1,
+      "reveals": "다온은 아이들을 차례로 재우고 구명 침대에 눕혔다.",
+      "scene": "Deep blue walls, a smooth gray floor, a wide star window, and dim violet console light."
+     },
+     {
+      "id": "communications_bay",
+      "name": "통신 구역",
+      "brief": "① 끊긴 안테나와 잠긴 송신 서랍으로 보인다.\n② 유나의 음성 쪽지와 다온의 엽서를 견주면 두 사람이 구조 신호를 보내려 한 순서를 알아낸다.\n③ 서랍을 열면 두 사람이 도망친 것이 아니라 구조대에 승객 수를 알렸다는 쪽지가 다시 보인다.\n보기를 순서대로 놓는 order 자물쇠를 쓴다.",
+      "needs": [
+       "engine_key",
+       "nav_lens"
+      ],
+      "gives": "signal_battery",
+      "locks": 1,
+      "reveals": "유나와 다온은 구조 신호를 보내고 승객 수를 알린 뒤 통신기를 껐다.",
+      "scene": "White panel walls, a dark tiled floor, a narrow black window, and blinking green light."
+     },
+     {
+      "id": "docking_bay",
+      "name": "도킹 구역",
+      "brief": "① 탈출정이 붙은 어두운 도킹실과 잠긴 출입함으로 보인다.\n② 다온의 코트 안감과 구조용 조끼의 그림을 견주면 탈출정을 누구에게 남겼는지 알아낸다.\n③ 출입함을 열면 다온이 혼자 남아 배를 내렸다는 편지가 다시 보인다.\n다온이 남긴 탈출정의 주인을 묻는 word 자물쇠를 쓴다.",
+      "needs": [
+       "signal_battery"
+      ],
+      "gives": "escape_key",
+      "locks": 1,
+      "reveals": "다온은 탈출정을 승객에게 남기고, 배를 따뜻한 구름 쪽으로 내렸다.",
+      "scene": "Cold gray walls, a ribbed silver floor, a large oval hatch window, and faint red emergency light."
+     }
+    ],
+    "exit_needs": [
+     "medical_tag",
+     "engine_key",
+     "nav_lens",
+     "signal_battery",
+     "escape_key"
+    ],
+    "final": {
+     "question": "“다온 아저씨는 왜 별배를 내렸을까?”",
+     "options": [
+      "자기만 탈출하려고",
+      "승객을 따뜻하게 살리려고",
+      "구조대를 속이려고",
+      "배의 보물을 숨기려고"
+     ],
+     "why": "유나는 민호와 잠든 승객들을 돌봤고, 다온은 기관 압력을 낮춰 승객 칸을 데웠다. 다온은 아이들을 구명 침대에 눕히고 구조대에 승객 수를 알렸으며, 마지막에는 탈출정을 승객에게 남겼다. 따라서 다온의 행동은 자기 탈출이나 속임이 아니라 승객을 따뜻하게 살리기 위한 선택이다.",
+     "answer": "승객을 따뜻하게 살리려고",
+     "wrong_ending": "탈출정 문이 조용히 닫힌다. “아냐, 이 물건들은 그런 얘기가 아니었어.”"
+    },
+    "ending": "탈출정 창으로 별배가 푸른 구름에 천천히 잠긴다. 구름 속 구조선 불빛이 승객 칸을 향해 움직인다. “다온 아저씨, 진짜 끝까지 일했네. 다음엔 꼭 쉬어요.”"
+   }
+  },
+  {
+   "at": 48.3,
+   "do": "뼈대",
+   "got": "통과했다.",
+   "content": {
+    "pitches": [
+     "사고로 우주선이 가라앉는다고 믿지만, 선장 다온은 얼어붙은 승객들을 살리려고 배를 바다 행성의 따뜻한 구름으로 일부러 내렸다. 버림받았다는 서운함이, 누군가 끝까지 승객 곁을 지키려 했다는 미안함으로 뒤집힌다.",
+     "괴물 경보 때문에 승무원들이 달아났다고 믿지만, 소리는 통신사 루미가 만든 자장가였다. 주인공이 무서워하던 어린 승객을 재우기 위해 배 전체를 놀이터처럼 바꿔 둔 사실을 알고 허탈하게 웃는다.",
+     "낡은 우주선의 침몰은 선장 다온이 숨긴 고장이라고 믿지만, 사실 주인공은 사고 때 죽은 다온의 기억을 옮긴 구조용 인형이다. 살았다고 믿던 내가 누군가의 마지막 부탁이었다는 사실에 멍해진다."
+    ],
+    "chosen": "첫 번째 이야기. 침몰과 탈출이라는 급한 겉모습 뒤에, 승객을 포기하지 않은 선장의 선택을 남기고 싶다.",
+    "title": "구름바다로 내려가는 별배",
+    "story": "승객 구조선 별배가 바다 행성으로 떨어진다. 유나 언니가 나를 의무 구역에 밀어 넣고 문을 잠갔다. “나만 두고 간 거야?” 탈출정 열쇠를 찾아 도킹 구역까지 가야 한다. 다온 아저씨와 유나 언니가 왜 안 보이는지도 알아내야 한다.",
+    "goal": "다섯 구역의 물건을 모아 도킹 구역의 탈출정을 열고 나간다.",
+    "items": [
+     {
+      "id": "medical_tag",
+      "name": "유나의 진료표"
+     },
+     {
+      "id": "engine_key",
+      "name": "기관실 렌치"
+     },
+     {
+      "id": "nav_lens",
+      "name": "항로 렌즈"
+     },
+     {
+      "id": "signal_battery",
+      "name": "신호 전지"
+     },
+     {
+      "id": "escape_key",
+      "name": "탈출정 열쇠"
+     }
+    ],
+    "rooms": [
+     {
+      "id": "medical_bay",
+      "name": "의무 구역",
+      "brief": "① 소독 냄새 나는 진료실과 잠긴 약 상자로 보인다.\n② 유나의 찻잔 메모와 환자 팔찌를 견주면 유나가 누구에게 약을 챙겼는지 알아낸다.\n③ 상자를 열면 유나가 떠난 것이 아니라 잠든 승객을 돌보러 갔다는 사진이 다시 보인다.\n유나 언니가 남긴 말의 이름을 묻는 word 자물쇠를 쓴다.",
+      "needs": [],
+      "gives": "medical_tag",
+      "locks": 1,
+      "reveals": "유나는 겁먹은 어린 승객 민호에게 약을 먹이고, 잠든 승객들 곁으로 갔다.",
+      "scene": "Pale metal walls, a clean blue floor, one round window, and flickering white ceiling light."
+     },
+     {
+      "id": "engine_bay",
+      "name": "기관 구역",
+      "brief": "① 진동하는 기관실과 잠긴 공구함으로 보인다.\n② 다온 아저씨의 기름 묻은 장갑과 멈춘 압력계를 견주면 그가 마지막에 낮춘 압력을 알아낸다.\n③ 공구함을 열면 그 압력이 승객 칸을 데우려고 정한 값이었다는 낙서가 다시 보인다.\n다온이 맞춘 압력 네 자리를 묻는 number 자물쇠를 쓴다.",
+      "needs": [
+       "medical_tag"
+      ],
+      "gives": "engine_key",
+      "locks": 1,
+      "reveals": "다온은 기관 압력을 낮춰 승객 칸에 따뜻한 공기가 가게 했다.",
+      "scene": "Dark steel walls, a grated black floor, narrow orange windows, and pulsing amber light."
+     },
+     {
+      "id": "navigation_bay",
+      "name": "항법 구역",
+      "brief": "① 별지도가 걸린 항법실과 무늬 다이얼 상자로 보인다.\n② 아이들의 배지와 다온의 손그림을 견주면 아이들이 구명 침대를 찾아간 순서를 알아낸다.\n③ 상자를 열면 다온이 그 순서대로 아이들을 안심시킨 그림이 다시 보인다.\n아이들의 배지를 순서대로 맞추는 marks 자물쇠를 쓴다.",
+      "needs": [
+       "medical_tag"
+      ],
+      "gives": "nav_lens",
+      "locks": 1,
+      "reveals": "다온은 아이들을 차례로 재우고 구명 침대에 눕혔다.",
+      "scene": "Deep blue walls, a smooth gray floor, a wide star window, and dim violet console light."
+     },
+     {
+      "id": "communications_bay",
+      "name": "통신 구역",
+      "brief": "① 끊긴 안테나와 잠긴 송신 서랍으로 보인다.\n② 유나의 음성 쪽지와 다온의 엽서를 견주면 두 사람이 구조 신호를 보내려 한 순서를 알아낸다.\n③ 서랍을 열면 두 사람이 도망친 것이 아니라 구조대에 승객 수를 알렸다는 쪽지가 다시 보인다.\n보기를 순서대로 놓는 order 자물쇠를 쓴다.",
+      "needs": [
+       "engine_key",
+       "nav_lens"
+      ],
+      "gives": "signal_battery",
+      "locks": 1,
+      "reveals": "유나와 다온은 구조 신호를 보내고 승객 수를 알린 뒤 통신기를 껐다.",
+      "scene": "White panel walls, a dark tiled floor, a narrow black window, and blinking green light."
+     },
+     {
+      "id": "docking_bay",
+      "name": "도킹 구역",
+      "brief": "① 탈출정이 붙은 어두운 도킹실과 잠긴 출입함으로 보인다.\n② 다온의 코트 안감과 구조용 조끼의 그림을 견주면 탈출정을 누구에게 남겼는지 알아낸다.\n③ 출입함을 열면 다온이 혼자 남아 배를 내렸다는 편지가 다시 보인다.\n다온이 남긴 탈출정의 주인을 묻는 word 자물쇠를 쓴다.",
+      "needs": [
+       "signal_battery"
+      ],
+      "gives": "escape_key",
+      "locks": 1,
+      "reveals": "다온은 탈출정을 승객에게 남기고, 배를 따뜻한 구름 쪽으로 내렸다.",
+      "scene": "Cold gray walls, a ribbed silver floor, a large oval hatch window, and faint red emergency light."
+     }
+    ],
+    "exit_needs": [
+     "medical_tag",
+     "engine_key",
+     "nav_lens",
+     "signal_battery",
+     "escape_key"
+    ],
+    "final": {
+     "question": "“다온 아저씨는 왜 별배를 내렸을까?”",
+     "options": [
+      "자기만 탈출하려고",
+      "승객을 따뜻하게 살리려고",
+      "구조대를 속이려고",
+      "배의 보물을 숨기려고"
+     ],
+     "why": "유나는 민호와 잠든 승객들을 돌봤고, 다온은 기관 압력을 낮춰 승객 칸을 데웠다. 다온은 아이들을 구명 침대에 눕히고 구조대에 승객 수를 알렸으며, 마지막에는 탈출정을 승객에게 남겼다. 따라서 다온의 행동은 자기 탈출이나 속임이 아니라 승객을 따뜻하게 살리기 위한 선택이다.",
+     "answer": "승객을 따뜻하게 살리려고",
+     "wrong_ending": "탈출정 문이 조용히 닫힌다. “아냐, 이 물건들은 그런 얘기가 아니었어.”"
+    },
+    "ending": "탈출정 창으로 별배가 푸른 구름에 천천히 잠긴다. 구름 속 구조선 불빛이 승객 칸을 향해 움직인다. “다온 아저씨, 진짜 끝까지 일했네. 다음엔 꼭 쉬어요.”"
+   }
+  },
+  {
+   "at": 64.0,
+   "do": "방 medical_bay",
+   "got": "걸렸다.\n- 약 상자: 정답이 '환자 게시판'의 글에 그대로 적혀 있다",
+   "content": {
+    "intro": "소독약 냄새가 코를 찌른다. 바닥은 기울었는데 약 상자만 꼭 잠겼다. “약도 탈출 준비를 하나?”",
+    "things": [
+     {
+      "id": "patient_board",
+      "name": "환자 게시판",
+      "art": "a white plastic board, clipped colored cards, small moon sticker, silver corner pins",
+      "spot": "wall",
+      "face": null,
+      "look": "“환자 게시판이네.” 달 스티커 카드에는 ‘민호, 무서우면 노란 곰을 안는다’고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "yuna_cup",
+      "name": "유나의 찻잔",
+      "art": "a chipped ceramic cup, pale green glaze, tea stain, tiny rocket handle",
+      "spot": "floor",
+      "face": null,
+      "look": "“유나 언니 찻잔이다.” 쪽지에 ‘달 팔찌 아이에게 약을 먹이고 노란 곰을 꼭 안겨 줘’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "moon_bracelet",
+      "name": "달 팔찌",
+      "art": "a soft blue wrist band, round silver charm, frayed clasp, small clear bead",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 달"
+       ]
+      },
+      "look": "“작은 팔찌다.” 침대 밑에 굴러 있었나 보다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "yellow_bear",
+      "name": "노란 곰 인형",
+      "art": "a yellow fabric bear, one button eye, red scarf, patched left paw",
+      "spot": "floor",
+      "face": null,
+      "look": "“노란 곰이다.” 이런 때에도 인형은 침착해 보여서 좀 얄밉다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "medicine_chest",
+      "name": "약 상자",
+      "art": "a dented white metal chest, blue medical cross, round keypad, bent handle",
+      "spot": "floor",
+      "face": null,
+      "look": "“유나 언니 약 상자다.” 이름을 넣는 자물쇠가 붙어 있다.",
+      "lock": {
+       "kind": "word",
+       "question": "“약을 먹은 아이 이름을 넣어.”",
+       "options": [],
+       "clues": [
+        "patient_board",
+        "yuna_cup",
+        "moon_bracelet",
+        "yellow_bear"
+       ],
+       "how": "유나의 찻잔 쪽지는 달 팔찌를 한 아이에게 약과 노란 곰을 줬다고 말한다. 환자 게시판에서 달 스티커 카드의 아이는 민호이며, 그 카드에는 노란 곰을 안는다고도 적혀 있다. 달 팔찌와 노란 곰은 그 아이임을 뒷받침하므로 이름은 민호다.",
+       "answer": [
+        "민호"
+       ],
+       "hints": [
+        "유나의 찻잔 쪽지를 다시 본다.",
+        "쪽지 속 달 팔찌와 노란 곰을 환자 게시판의 카드와 견준다.",
+        "두 흔적을 함께 가진 아이의 이름을 넣는다."
+       ],
+       "wrong": "“삐빅. 약 상자가 나보다 더 침착하게 아니라고 한다.”"
+      },
+      "inside": "“열렸다!” 진료표 아래에 사진이 있다. 유나 언니는 잠든 아이들 곁에 있었다.",
+      "hidden_in": null,
+      "item": "medical_tag"
+     },
+     {
+      "id": "wall_lamp",
+      "name": "수술등",
+      "art": "a round white lamp, metal arm, three pale bulbs, scratched rim",
+      "spot": "wall",
+      "face": null,
+      "look": "“수술등이다.” 지금 켜지면 내 얼굴이 제일 아파 보이겠지.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 86.1,
+   "do": "방 medical_bay",
+   "got": "통과했다.",
+   "content": {
+    "intro": "소독약 냄새가 코를 찌른다. 바닥은 기울었는데 약 상자만 꼭 잠겼다. “약도 탈출 준비를 하나?”",
+    "things": [
+     {
+      "id": "patient_board",
+      "name": "환자 게시판",
+      "art": "a white plastic board, clipped colored cards, small moon sticker, silver corner pins",
+      "spot": "wall",
+      "face": null,
+      "look": "“환자 게시판이네.” 달 스티커 카드에는 ‘무서우면 노란 곰을 안는다’고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "yuna_cup",
+      "name": "유나의 찻잔",
+      "art": "a chipped ceramic cup, pale green glaze, tea stain, tiny rocket handle",
+      "spot": "floor",
+      "face": null,
+      "look": "“유나 언니 찻잔이다.” 쪽지에 ‘달 팔찌 아이에게 약을 먹이고 노란 곰을 안겨 줘’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "moon_bracelet",
+      "name": "달 팔찌",
+      "art": "a soft blue wrist band, round silver charm, frayed clasp, small clear bead",
+      "spot": "floor",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 달"
+       ]
+      },
+      "look": "“작은 팔찌다.” 안쪽에 ‘민’이라고 새겨져 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "yellow_bear",
+      "name": "노란 곰 인형",
+      "art": "a yellow fabric bear, one button eye, red scarf, patched left paw",
+      "spot": "floor",
+      "face": null,
+      "look": "“노란 곰이다.” 목도리 끝에 ‘호’라고 꿰매져 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "medicine_chest",
+      "name": "약 상자",
+      "art": "a dented white metal chest, blue medical cross, round keypad, bent handle",
+      "spot": "floor",
+      "face": null,
+      "look": "“유나 언니 약 상자다.” 이름을 넣는 자물쇠가 붙어 있다.",
+      "lock": {
+       "kind": "word",
+       "question": "“약을 먹은 아이 이름을 넣어.”",
+       "options": [],
+       "clues": [
+        "patient_board",
+        "yuna_cup",
+        "moon_bracelet",
+        "yellow_bear"
+       ],
+       "how": "유나의 찻잔 쪽지는 달 팔찌를 한 아이에게 약을 먹이고 노란 곰을 안겨 줬다고 한다. 환자 게시판의 달 스티커 카드도 노란 곰을 안는 아이라고 확인한다. 팔찌 안쪽의 민과 곰 목도리의 호를 찻잔에 적힌 순서대로 이어 그 아이 이름 민호를 만든다.",
+       "answer": [
+        "민호"
+       ],
+       "hints": [
+        "유나의 찻잔과 환자 게시판을 다시 본다.",
+        "달 팔찌와 노란 곰을 함께 가진 아이를 찾는다.",
+        "두 물건에 남은 글자를 찻잔에 적힌 순서로 잇는다."
+       ],
+       "wrong": "“삐빅. 약 상자가 나보다 더 침착하게 아니라고 한다.”"
+      },
+      "inside": "“열렸다!” 진료표 아래에 사진이 있다. 유나 언니는 잠든 아이들 곁에 있었다.",
+      "hidden_in": null,
+      "item": "medical_tag"
+     },
+     {
+      "id": "wall_lamp",
+      "name": "수술등",
+      "art": "a round white lamp, metal arm, three pale bulbs, scratched rim",
+      "spot": "wall",
+      "face": null,
+      "look": "“수술등이다.” 지금 켜지면 내 얼굴이 제일 아파 보이겠지.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 101.2,
+   "do": "방 engine_bay",
+   "got": "걸렸다.\n- 공구함: 정답이 '멈춘 시계'의 글에 그대로 적혀 있다",
+   "content": {
+    "intro": "기관이 배 밑에서 으르렁거린다. 공구함 손잡이는 기름으로 미끄럽다. “내 손도 지금은 공구가 아니야.”",
+    "things": [
+     {
+      "id": "captain_gloves",
+      "name": "다온의 장갑",
+      "art": "two brown work gloves, black oil stains, orange cuff, stitched thumb",
+      "spot": "floor",
+      "face": null,
+      "look": "“다온 아저씨 장갑이다.” 안쪽 메모에 ‘나는 마지막으로 멈춘 시각만큼 압력을 맞춘다’고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "stopped_clock",
+      "name": "멈춘 시계",
+      "art": "a round brass clock, cloudy glass, black rim, chipped white paint",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "03:10"
+       ]
+      },
+      "look": "“벽시계가 멈췄다.” 기관 소리보다 이쪽이 더 조용해서 무섭다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "warm_air_sketch",
+      "name": "따뜻한 공기 그림",
+      "art": "a wrinkled paper drawing, orange crayon arrows, blue bunk shapes, taped corners",
+      "spot": "wall",
+      "face": null,
+      "look": "“아이들 침대 쪽으로 공기가 가는 그림이다.” 다온 아저씨 글씨로 ‘추우면 내 장갑처럼 손이 굳어’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "tool_chest",
+      "name": "공구함",
+      "art": "a heavy red metal toolbox, four digit dial, black latch, scratched lid",
+      "spot": "floor",
+      "face": null,
+      "look": "“공구함이다.” 네 자리 압력을 넣으라는 다이얼이 있다.",
+      "lock": {
+       "kind": "number",
+       "question": "“다온의 마지막 압력 네 자리를 넣어.”",
+       "options": [],
+       "clues": [
+        "captain_gloves",
+        "stopped_clock",
+        "warm_air_sketch"
+       ],
+       "how": "다온의 장갑 메모는 그가 마지막으로 멈춘 시각만큼 압력을 맞춘다고 알려 준다. 멈춘 시계는 03:10을 가리킨다. 따뜻한 공기 그림은 이 조절이 아이들 침대를 위한 마지막 작업이었음을 확인하므로 네 자리 압력은 0310이다.",
+       "answer": [
+        "0310"
+       ],
+       "hints": [
+        "다온 아저씨 장갑 안쪽을 본다.",
+        "장갑의 버릇과 멈춘 시계를 견준다.",
+        "시계 시각을 네 자리로 넣는다."
+       ],
+       "wrong": "“철컥, 다이얼이 되돌아간다. 공구함도 숫자엔 엄격하다.”"
+      },
+      "inside": "“열렸다!” 렌치와 그림이 있다. 다온 아저씨는 아이들 쪽 공기를 데우고 있었다.",
+      "hidden_in": null,
+      "item": "engine_key"
+     },
+     {
+      "id": "loose_boot",
+      "name": "큰 장화",
+      "art": "a single gray rubber boot, bent ankle, orange sole, tiny metal buckle",
+      "spot": "floor",
+      "face": null,
+      "look": "“다온 아저씨 장화 한 짝이다.” 한 짝만 신고 뛰었으면 정말 급했겠다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "vent_grille",
+      "name": "환기 덮개",
+      "art": "a square steel grille, dusty slats, four bolts, dark inner mesh",
+      "spot": "wall",
+      "face": null,
+      "look": "“환기 덮개다.” 여기서 따뜻한 바람이 나온다. 오늘은 고맙다고 해 둘게.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 115.0,
+   "do": "방 engine_bay",
+   "got": "통과했다.",
+   "content": {
+    "intro": "기관이 배 밑에서 으르렁거린다. 공구함 손잡이는 기름으로 미끄럽다. “내 손도 지금은 공구가 아니야.”",
+    "things": [
+     {
+      "id": "captain_gloves",
+      "name": "다온의 장갑",
+      "art": "two brown work gloves, black oil stains, orange cuff, stitched thumb",
+      "spot": "floor",
+      "face": null,
+      "look": "“다온 아저씨 장갑이다.” 안쪽 메모에 ‘따뜻한 바람은 시작 시계부터 끝 시계까지 켠다’고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "start_clock",
+      "name": "시작 시계",
+      "art": "a round brass clock, cloudy glass, black rim, chipped white paint",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "03:10"
+       ]
+      },
+      "look": "“시작 시계다.” 아래에 ‘바람 켠 때’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "end_clock",
+      "name": "끝 시계",
+      "art": "a square steel clock, clear glass, silver frame, small dent",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "04:10"
+       ]
+      },
+      "look": "“끝 시계다.” 아래에 ‘바람 끈 때’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "warm_air_sketch",
+      "name": "따뜻한 공기 그림",
+      "art": "a wrinkled paper drawing, orange crayon arrows, blue bunk shapes, taped corners",
+      "spot": "floor",
+      "face": null,
+      "look": "“아이들 침대 쪽으로 공기가 가는 그림이다.” 다온 아저씨 글씨로 ‘추우면 내 장갑처럼 손이 굳어’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "tool_chest",
+      "name": "공구함",
+      "art": "a heavy red metal toolbox, two digit dial, black latch, scratched lid",
+      "spot": "floor",
+      "face": null,
+      "look": "“공구함이다.” 따뜻한 바람을 켠 시간을 두 자리로 넣으라는 다이얼이 있다.",
+      "lock": {
+       "kind": "number",
+       "question": "“따뜻한 바람을 켠 분을 넣어.”",
+       "options": [],
+       "clues": [
+        "captain_gloves",
+        "start_clock",
+        "end_clock",
+        "warm_air_sketch"
+       ],
+       "how": "다온의 장갑 메모는 따뜻한 바람을 시작 시계부터 끝 시계까지 켰다고 말한다. 시작 시계는 03:10이고 끝 시계는 04:10이다. 두 시각 사이는 한 시간이므로 켠 시간은 60분이다. 공기 그림은 그 바람이 아이들 침대로 갔음을 확인한다.",
+       "answer": [
+        "60"
+       ],
+       "hints": [
+        "다온 아저씨 장갑 안쪽을 본다.",
+        "시작 시계와 끝 시계의 시각을 견준다.",
+        "두 시각 사이가 몇 분인지 넣는다."
+       ],
+       "wrong": "“철컥, 다이얼이 되돌아간다. 공구함도 숫자엔 엄격하다.”"
+      },
+      "inside": "“열렸다!” 렌치와 그림이 있다. 다온 아저씨는 아이들 쪽 공기를 데우고 있었다.",
+      "hidden_in": null,
+      "item": "engine_key"
+     },
+     {
+      "id": "loose_boot",
+      "name": "큰 장화",
+      "art": "a single gray rubber boot, bent ankle, orange sole, tiny metal buckle",
+      "spot": "floor",
+      "face": null,
+      "look": "“다온 아저씨 장화 한 짝이다.” 한 짝만 신고 뛰었으면 정말 급했겠다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 131.8,
+   "do": "방 navigation_bay",
+   "got": "통과했다.",
+   "content": {
+    "intro": "별지도는 흔들리는데 길은 안 가르쳐 준다. 다이얼 상자만 반짝인다. “별도 길치가 있나 봐.”",
+    "things": [
+     {
+      "id": "badge_rack",
+      "name": "아이들 배지 걸이",
+      "art": "a wooden rack, four round metal badges, colored ribbons, brass hooks",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 별",
+        "파랑 달",
+        "초록 잎",
+        "노랑 해"
+       ]
+      },
+      "look": "“배지 걸이다.” 유리는 빨강 별, 민호는 파랑 달, 지수는 초록 잎, 태오는 노랑 해라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bedtime_picture",
+      "name": "잠자리 그림",
+      "art": "a crayon drawing, three small beds, purple blanket, taped paper corners",
+      "spot": "wall",
+      "face": null,
+      "look": "“다온 아저씨 그림이다.” ‘유리를 먼저 재우고, 민호 다음, 지수를 마지막으로 눕혔다’고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "star_map",
+      "name": "별지도",
+      "art": "a dark blue paper map, silver star dots, folded edge, red border",
+      "spot": "wall",
+      "face": null,
+      "look": "“별지도다.” 나는 점 세 개만 보면 과자 부스러기부터 찾는다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "dial_box",
+      "name": "배지 다이얼 상자",
+      "art": "a navy metal box, three round symbol dials, silver latch, small scratches",
+      "spot": "floor",
+      "face": null,
+      "look": "“배지 다이얼 상자다.” 아이들을 재운 순서대로 맞추라는 잠금이다.",
+      "lock": {
+       "kind": "marks",
+       "question": "“아이들을 재운 순서로 맞춰.”",
+       "options": [
+        "노랑 해",
+        "빨강 별",
+        "초록 잎",
+        "파랑 달"
+       ],
+       "clues": [
+        "badge_rack",
+        "bedtime_picture"
+       ],
+       "how": "잠자리 그림은 유리, 민호, 지수 순서로 재웠다고 알려 준다. 배지 걸이는 유리가 빨강 별, 민호가 파랑 달, 지수가 초록 잎이라고 알려 준다. 따라서 그 순서로 빨강 별, 파랑 달, 초록 잎을 맞춘다.",
+       "answer": [
+        "빨강 별",
+        "파랑 달",
+        "초록 잎"
+       ],
+       "hints": [
+        "잠자리 그림에서 아이들 순서를 찾는다.",
+        "배지 걸이에서 각 아이 배지를 찾는다.",
+        "아이 순서를 배지 무늬 순서로 바꾼다."
+       ],
+       "wrong": "“딸깍, 다이얼이 제자리로 돈다. 아이들 순서가 아니었나 보다.”"
+      },
+      "inside": "“찰칵!” 안에 렌즈와 그림 한 장이 있다. 다온 아저씨는 아이들을 하나씩 안심시켰다.",
+      "hidden_in": null,
+      "item": "nav_lens"
+     },
+     {
+      "id": "toy_rocket",
+      "name": "장난감 로켓",
+      "art": "a small red toy rocket, blue fins, cracked clear nose, yellow flame base",
+      "spot": "floor",
+      "face": null,
+      "look": "“장난감 로켓이다.” 이런 걸 타고 나가면 멀미는 덜할까.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "pilot_chair",
+      "name": "조종 의자",
+      "art": "a padded gray chair, black armrests, torn blue cushion, metal pedestal",
+      "spot": "floor",
+      "face": null,
+      "look": "“조종 의자다.” 앉으면 멋있겠지만 지금은 바닥이 더 안전해 보인다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 144.8,
+   "do": "방 communications_bay",
+   "got": "통과했다.",
+   "content": {
+    "intro": "통신기 불빛이 하나씩 꺼진다. 송신 서랍은 웬일로 전기보다 고집이 세다. “나도 말 안 들을 때가 있지만.”",
+    "things": [
+     {
+      "id": "yuna_voice_card",
+      "name": "유나의 음성 카드",
+      "art": "a small black audio card, green button, silver edge, tiny speaker holes",
+      "spot": "floor",
+      "face": null,
+      "look": "“유나 언니 음성 카드다.” ‘다온 아저씨가 안테나를 펴면, 내가 구조 신호를 보낼게’라는 말이 들린다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "daon_postcard",
+      "name": "다온의 엽서",
+      "art": "a blue space postcard, white cloud drawing, bent corner, orange stamp",
+      "spot": "wall",
+      "face": null,
+      "look": "“다온 아저씨 엽서다.” ‘신호 뒤에 승객 수를 알리고, 통신기는 꺼. 전지는 남겨야 해’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "antenna_model",
+      "name": "안테나 모형",
+      "art": "a silver antenna model, three thin rods, black base, red tip",
+      "spot": "wall",
+      "face": null,
+      "look": "“안테나 모형이다.” 이 작은 것도 펼치면 내 팔보다 길다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "transmitter_drawer",
+      "name": "송신 서랍",
+      "art": "a white metal drawer, four slot lock, green handle, worn edges",
+      "spot": "floor",
+      "face": null,
+      "look": "“송신 서랍이다.” 다온 아저씨가 한 일을 순서대로 놓으라는 잠금이다.",
+      "lock": {
+       "kind": "order",
+       "question": "“통신 일을 한 순서로 놓아.”",
+       "options": [
+        "승객 수 알리기",
+        "통신기 끄기",
+        "안테나 펴기",
+        "구조 신호 보내기"
+       ],
+       "clues": [
+        "yuna_voice_card",
+        "daon_postcard"
+       ],
+       "how": "유나의 음성 카드는 다온이 안테나를 편 뒤 유나가 구조 신호를 보낸다고 말한다. 다온의 엽서는 신호 뒤에 승객 수를 알리고 마지막으로 통신기를 끄라고 한다. 따라서 안테나 펴기, 구조 신호 보내기, 승객 수 알리기, 통신기 끄기 순서다.",
+       "answer": [
+        "안테나 펴기",
+        "구조 신호 보내기",
+        "승객 수 알리기",
+        "통신기 끄기"
+       ],
+       "hints": [
+        "유나의 음성 카드를 다시 듣는다.",
+        "다온 아저씨 엽서의 ‘뒤에’와 ‘마지막’을 본다.",
+        "두 말에 나온 일을 시간 순서로 놓는다."
+       ],
+       "wrong": "“부우웅, 서랍이 낮게 울고는 다시 잠긴다.”"
+      },
+      "inside": "“열렸다!” 신호 전지와 메모가 있다. 둘은 구조대에 승객 수를 알리고 통신기를 껐다.",
+      "hidden_in": null,
+      "item": "signal_battery"
+     },
+     {
+      "id": "headphones",
+      "name": "큰 헤드폰",
+      "art": "a bulky gray headset, blue ear pads, coiled black cable, cracked band",
+      "spot": "floor",
+      "face": null,
+      "look": "“큰 헤드폰이다.” 이걸 쓰면 기관 소리도 내 고민도 조금 줄겠다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "signal_screen",
+      "name": "신호 화면",
+      "art": "a thin dark monitor, green border, black stand, blinking corner light",
+      "spot": "wall",
+      "face": null,
+      "look": "“신호 화면이다.” 줄무늬만 춤춘다. 나보다 박자를 잘 맞춘다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 166.7,
+   "do": "방 docking_bay",
+   "got": "통과했다.",
+   "content": {
+    "intro": "탈출정이 창밖에서 덜컹거린다. 출입함만 내 마지막 희망을 씹어 먹었다. “열쇠야, 제발 나랑 친해지자.”",
+    "things": [
+     {
+      "id": "daon_coat",
+      "name": "다온의 코트",
+      "art": "a long navy coat, brass buttons, torn gray lining, wide collar",
+      "spot": "floor",
+      "face": null,
+      "look": "“다온 아저씨 코트다.” 안감에 굵은 실로 ‘승’ 한 글자가 꿰매져 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "rescue_vest",
+      "name": "작은 구조 조끼",
+      "art": "a child size orange vest, white straps, silver whistle, faded blue patch",
+      "spot": "floor",
+      "face": null,
+      "look": "“작은 구조 조끼다.” 등판 안쪽에 ‘객’ 한 글자가 꿰매져 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "boarding_photo",
+      "name": "탑승 사진",
+      "art": "a faded color photograph, oval white border, blue cloud background, taped corner",
+      "spot": "wall",
+      "face": null,
+      "look": "“탑승 사진이다.” 아이들이 탈출정에 오르고, 다온 아저씨는 코트만 입고 배에 남아 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "departure_box",
+      "name": "출입함",
+      "art": "a gray metal lockbox, letter keypad, red handle, round ship emblem",
+      "spot": "floor",
+      "face": null,
+      "look": "“출입함이다.” 다온 아저씨가 남긴 탈출정의 주인을 넣는 자물쇠다.",
+      "lock": {
+       "kind": "word",
+       "question": "“탈출정의 주인을 넣어.”",
+       "options": [],
+       "clues": [
+        "daon_coat",
+        "rescue_vest",
+        "boarding_photo"
+       ],
+       "how": "탑승 사진에서 다온은 배에 남고 아이들은 탈출정에 오른다. 다온의 코트 안감에는 승, 작은 구조 조끼에는 객이 꿰매져 있다. 사진 속 아이들처럼 탈출정을 타는 이들을 가리키는 두 글자를 순서대로 이으면 승객이다.",
+       "answer": [
+        "승객"
+       ],
+       "hints": [
+        "탑승 사진에서 누가 탈출정에 오르는지 본다.",
+        "다온 아저씨 코트와 작은 구조 조끼 안쪽을 본다.",
+        "코트 글자 뒤에 조끼 글자를 이어 탈출정 주인을 만든다."
+       ],
+       "wrong": "“드르륵, 출입함이 고개를 젓는다. 다온 아저씨 뜻이 아닌가 보다.”"
+      },
+      "inside": "“열렸다!” 탈출정 열쇠와 편지가 있다. 다온 아저씨는 혼자 남아 배를 구름 쪽으로 내렸다.",
+      "hidden_in": null,
+      "item": "escape_key"
+     },
+     {
+      "id": "hatch_window",
+      "name": "해치 창",
+      "art": "an oval thick glass window, silver bolts, blue cloud glow, dark rubber seal",
+      "spot": "wall",
+      "face": null,
+      "look": "“해치 창이다.” 푸른 구름이 가까워진다. 가까이 오면 예쁜 건 대개 무섭다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "snack_box",
+      "name": "비상 과자 상자",
+      "art": "a small yellow tin box, star sticker, dented lid, white latch",
+      "spot": "floor",
+      "face": null,
+      "look": "“비상 과자 상자다.” 비상인데 비어 있다. 과자도 먼저 탈출했나.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 176.1,
+   "do": "시험 medical_bay",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: patient_board → “환자 게시판이네.” 달 스티커 카드에는 ‘무서우면 노란 곰을 안는다’고 적혀 있다.\n살펴봄: moon_bracelet → “작은 팔찌다.” 안쪽에 ‘민’이라고 새겨져 있다.\n[그림] 무늬가 왼쪽부터 파랑 달\n살펴봄: yuna_cup → “유나 언니 찻잔이다.” 쪽지에 ‘달 팔찌 아이에게 약을 먹이고 노란 곰을 안겨 줘’라고 적혀 있다.\n살펴봄: yellow_bear → “노란 곰이다.” 목도리 끝에 ‘호’라고 꿰매져 있다.\n살펴봄: wall_lamp → “수술등이다.” 지금 켜지면 내 얼굴이 제일 아파 보이겠지.\n살펴봄: medicine_chest → “유나 언니 약 상자다.” 이름을 넣는 자물쇠가 붙어 있다.\n[잠김] “약을 먹은 아이 이름을 넣어.”\n(글자 2개)\n답을 넣음: medicine_chest ← 민호 → 열렸습니다!\n“열렸다!” 진료표 아래에 사진이 있다. 유나 언니는 잠든 아이들 곁에 있었다.\n[얻음] 유나의 진료표\n마지막 말: \n\n[플레이어 2] 풀었음\n살펴봄: patient_board → “환자 게시판이네.” 달 스티커 카드에는 ‘무서우면 노란 곰을 안는다’고 적혀 있다.\n살펴봄: moon_bracelet → “작은 팔찌다.” 안쪽에 ‘민’이라고 새겨져 있다.\n[그림] 무늬가 왼쪽부터 파랑 달\n살펴봄: yuna_cup → “유나 언니 찻잔이다.” 쪽지에 ‘달 팔찌 아이에게 약을 먹이고 노란 곰을 안겨 줘’라고 적혀 있다.\n살펴봄: yellow_bear → “노란 곰이다.” 목도리 끝에 ‘호’라고 꿰매져 있다.\n살펴봄: medicine_chest → “유나 언니 약 상자다.” 이름을 넣는 자물쇠가 붙어 있다.\n[잠김] “약을 먹은 아이 이름을 넣어.”\n(글자 2개)\n살펴봄: wall_lamp → “수술등이다.” 지금 켜지면 내 얼굴이 제일 아파 보이겠지.\n답을 넣음: medicine_chest ← 민호 → 열렸습니다!\n“열렸다!” 진료표 아래에 사진이 있다. 유나 언니는 잠든 아이들 곁에 있었다.\n[얻음] 유나의 진료표\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: patient_board → “환자 게시판이네.” 달 스티커 카드에는 ‘무서우면 노란 곰을 안는다’고 적혀 있다.\n살펴봄: moon_bracelet → “작은 팔찌다.” 안쪽에 ‘민’이라고 새겨져 있다.\n[그림] 무늬가 왼쪽부터 파랑 달\n살펴봄: yuna_cup → “유나 언니 찻잔이다.” 쪽지에 ‘달 팔찌 아이에게 약을 먹이고 노란 곰을 안겨 줘’라고 적혀 있다.\n살펴봄: yellow_bear → “노란 곰이다.” 목도리 끝에 ‘호’라고 꿰매져 있다.\n살펴봄: wall_lamp → “수술등이다.” 지금 켜지면 내 얼굴이 제일 아파 보이겠지.\n살펴봄: medicine_chest → “유나 언니 약 상자다.” 이름을 넣는 자물쇠가 붙어 있다.\n[잠김] “약을 먹은 아이 이름을 넣어.”\n(글자 2개)\n답을 넣음: medicine_chest ← 민호 → 열렸습니다!\n“열렸다!” 진료표 아래에 사진이 있다. 유나 언니는 잠든 아이들 곁에 있었다.\n[얻음] 유나의 진료표\n마지막 말: ",
+   "solved": 3
+  },
+  {
+   "at": 182.2,
+   "do": "시험 navigation_bay",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: badge_rack → “배지 걸이다.” 유리는 빨강 별, 민호는 파랑 달, 지수는 초록 잎, 태오는 노랑 해라고 적혀 있다.\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 달, 초록 잎, 노랑 해\n살펴봄: star_map → “별지도다.” 나는 점 세 개만 보면 과자 부스러기부터 찾는다.\n살펴봄: bedtime_picture → “다온 아저씨 그림이다.” ‘유리를 먼저 재우고, 민호 다음, 지수를 마지막으로 눕혔다’고 적혀 있다.\n살펴봄: dial_box → “배지 다이얼 상자다.” 아이들을 재운 순서대로 맞추라는 잠금이다.\n[잠김] “아이들을 재운 순서로 맞춰.”\n보기: 노랑 해 / 빨강 별 / 초록 잎 / 파랑 달\n(다이얼 3개)\n살펴봄: toy_rocket → “장난감 로켓이다.” 이런 걸 타고 나가면 멀미는 덜할까.\n살펴봄: pilot_chair → “조종 의자다.” 앉으면 멋있겠지만 지금은 바닥이 더 안전해 보인다.\n답을 넣음: dial_box ← 빨강 별, 파랑 달, 초록 잎 → 열렸습니다!\n“찰칵!” 안에 렌즈와 그림 한 장이 있다. 다온 아저씨는 아이들을 하나씩 안심시켰다.\n[얻음] 항로 렌즈\n마지막 말: \n\n[플레이어 2] 풀었음\n살펴봄: badge_rack → “배지 걸이다.” 유리는 빨강 별, 민호는 파랑 달, 지수는 초록 잎, 태오는 노랑 해라고 적혀 있다.\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 달, 초록 잎, 노랑 해\n살펴봄: star_map → “별지도다.” 나는 점 세 개만 보면 과자 부스러기부터 찾는다.\n살펴봄: bedtime_picture → “다온 아저씨 그림이다.” ‘유리를 먼저 재우고, 민호 다음, 지수를 마지막으로 눕혔다’고 적혀 있다.\n살펴봄: dial_box → “배지 다이얼 상자다.” 아이들을 재운 순서대로 맞추라는 잠금이다.\n[잠김] “아이들을 재운 순서로 맞춰.”\n보기: 노랑 해 / 빨강 별 / 초록 잎 / 파랑 달\n(다이얼 3개)\n살펴봄: toy_rocket → “장난감 로켓이다.” 이런 걸 타고 나가면 멀미는 덜할까.\n살펴봄: pilot_chair → “조종 의자다.” 앉으면 멋있겠지만 지금은 바닥이 더 안전해 보인다.\n답을 넣음: dial_box ← 빨강 별, 파랑 달, 초록 잎 → 열렸습니다!\n“찰칵!” 안에 렌즈와 그림 한 장이 있다. 다온 아저씨는 아이들을 하나씩 안심시켰다.\n[얻음] 항로 렌즈\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: badge_rack → “배지 걸이다.” 유리는 빨강 별, 민호는 파랑 달, 지수는 초록 잎, 태오는 노랑 해라고 적혀 있다.\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 달, 초록 잎, 노랑 해\n살펴봄: star_map → “별지도다.” 나는 점 세 개만 보면 과자 부스러기부터 찾는다.\n살펴봄: bedtime_picture → “다온 아저씨 그림이다.” ‘유리를 먼저 재우고, 민호 다음, 지수를 마지막으로 눕혔다’고 적혀 있다.\n살펴봄: dial_box → “배지 다이얼 상자다.” 아이들을 재운 순서대로 맞추라는 잠금이다.\n[잠김] “아이들을 재운 순서로 맞춰.”\n보기: 노랑 해 / 빨강 별 / 초록 잎 / 파랑 달\n(다이얼 3개)\n살펴봄: toy_rocket → “장난감 로켓이다.” 이런 걸 타고 나가면 멀미는 덜할까.\n살펴봄: pilot_chair → “조종 의자다.” 앉으면 멋있겠지만 지금은 바닥이 더 안전해 보인다.\n답을 넣음: dial_box ← 빨강 별, 파랑 달, 초록 잎 → 열렸습니다!\n“찰칵!” 안에 렌즈와 그림 한 장이 있다. 다온 아저씨는 아이들을 하나씩 안심시켰다.\n[얻음] 항로 렌즈\n마지막 말: ",
+   "solved": 3
+  },
+  {
+   "at": 192.7,
+   "do": "시험 engine_bay",
+   "got": "3명 중 1명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: captain_gloves → “다온 아저씨 장갑이다.” 안쪽 메모에 ‘따뜻한 바람은 시작 시계부터 끝 시계까지 켠다’고 적혀 있다.\n살펴봄: end_clock → “끝 시계다.” 아래에 ‘바람 끈 때’라고 적혀 있다.\n[그림] 시곗바늘이 04:10 에 멈춰 있다\n살펴봄: start_clock → “시작 시계다.” 아래에 ‘바람 켠 때’라고 적혀 있다.\n[그림] 시곗바늘이 03:10 에 멈춰 있다\n살펴봄: warm_air_sketch → “아이들 침대 쪽으로 공기가 가는 그림이다.” 다온 아저씨 글씨로 ‘추우면 내 장갑처럼 손이 굳어’라고 적혀 있다.\n살펴봄: tool_chest → “공구함이다.” 따뜻한 바람을 켠 시간을 두 자리로 넣으라는 다이얼이 있다.\n[잠김] “따뜻한 바람을 켠 분을 넣어.”\n(숫자 2개)\n살펴봄: loose_boot → “다온 아저씨 장화 한 짝이다.” 한 짝만 신고 뛰었으면 정말 급했겠다.\n답을 넣음: tool_chest ← 10 → 맞지 않습니다. “철컥, 다이얼이 되돌아간다. 공구함도 숫자엔 엄격하다.”\n답을 넣음: tool_chest ← 60 → 열렸습니다!\n“열렸다!” 렌치와 그림이 있다. 다온 아저씨는 아이들 쪽 공기를 데우고 있었다.\n[얻음] 기관실 렌치\n마지막 말: \n\n[플레이어 2] 못 풂\n살펴봄: captain_gloves → “다온 아저씨 장갑이다.” 안쪽 메모에 ‘따뜻한 바람은 시작 시계부터 끝 시계까지 켠다’고 적혀 있다.\n살펴봄: end_clock → “끝 시계다.” 아래에 ‘바람 끈 때’라고 적혀 있다.\n[그림] 시곗바늘이 04:10 에 멈춰 있다\n살펴봄: start_clock → “시작 시계다.” 아래에 ‘바람 켠 때’라고 적혀 있다.\n[그림] 시곗바늘이 03:10 에 멈춰 있다\n살펴봄: warm_air_sketch → “아이들 침대 쪽으로 공기가 가는 그림이다.” 다온 아저씨 글씨로 ‘추우면 내 장갑처럼 손이 굳어’라고 적혀 있다.\n살펴봄: tool_chest → “공구함이다.” 따뜻한 바람을 켠 시간을 두 자리로 넣으라는 다이얼이 있다.\n[잠김] “따뜻한 바람을 켠 분을 넣어.”\n(숫자 2개)\n살펴봄: loose_boot → “다온 아저씨 장화 한 짝이다.” 한 짝만 신고 뛰었으면 정말 급했겠다.\n답을 넣음: tool_chest ← 10 → 맞지 않습니다. “철컥, 다이얼이 되돌아간다. 공구함도 숫자엔 엄격하다.”\n마지막 말: 공구함 자물쇠의 답이 헷갈립니다. 시작 시계가 03:10을 가리키고 있어 ‘켠 분’은 10으로 보이지만, 10을 넣어도 맞지 않았습니다.\n\n[플레이어 3] 못 풂\n살펴봄: captain_gloves → “다온 아저씨 장갑이다.” 안쪽 메모에 ‘따뜻한 바람은 시작 시계부터 끝 시계까지 켠다’고 적혀 있다.\n살펴봄: end_clock → “끝 시계다.” 아래에 ‘바람 끈 때’라고 적혀 있다.\n[그림] 시곗바늘이 04:10 에 멈춰 있다\n살펴봄: start_clock → “시작 시계다.” 아래에 ‘바람 켠 때’라고 적혀 있다.\n[그림] 시곗바늘이 03:10 에 멈춰 있다\n살펴봄: warm_air_sketch → “아이들 침대 쪽으로 공기가 가는 그림이다.” 다온 아저씨 글씨로 ‘추우면 내 장갑처럼 손이 굳어’라고 적혀 있다.\n살펴봄: loose_boot → “다온 아저씨 장화 한 짝이다.” 한 짝만 신고 뛰었으면 정말 급했겠다.\n살펴봄: tool_chest → “공구함이다.” 따뜻한 바람을 켠 시간을 두 자리로 넣으라는 다이얼이 있다.\n[잠김] “따뜻한 바람을 켠 분을 넣어.”\n(숫자 2개)\n답을 넣음: tool_chest ← 10 → 맞지 않습니다. “철컥, 다이얼이 되돌아간다. 공구함도 숫자엔 엄격하다.”\n마지막 말: 공구함 자물쇠에서 따뜻한 바람을 켠 시각이 03:10으로 보였지만, 두 자리 답이 분인 10인지 시각의 03인지 헷갈렸고 10은 맞지 않았습니다. 단서가 부족해 더 추측하지 않겠습니다.",
+   "solved": 1
+  },
+  {
+   "at": 198.6,
+   "do": "시험 communications_bay",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: yuna_voice_card → “유나 언니 음성 카드다.” ‘다온 아저씨가 안테나를 펴면, 내가 구조 신호를 보낼게’라는 말이 들린다.\n살펴봄: antenna_model → “안테나 모형이다.” 이 작은 것도 펼치면 내 팔보다 길다.\n살펴봄: daon_postcard → “다온 아저씨 엽서다.” ‘신호 뒤에 승객 수를 알리고, 통신기는 꺼. 전지는 남겨야 해’라고 적혀 있다.\n살펴봄: transmitter_drawer → “송신 서랍이다.” 다온 아저씨가 한 일을 순서대로 놓으라는 잠금이다.\n[잠김] “통신 일을 한 순서로 놓아.”\n보기: 승객 수 알리기 / 통신기 끄기 / 안테나 펴기 / 구조 신호 보내기\n살펴봄: signal_screen → “신호 화면이다.” 줄무늬만 춤춘다. 나보다 박자를 잘 맞춘다.\n살펴봄: headphones → “큰 헤드폰이다.” 이걸 쓰면 기관 소리도 내 고민도 조금 줄겠다.\n답을 넣음: transmitter_drawer ← 안테나 펴기, 구조 신호 보내기, 승객 수 알리기, 통신기 끄기 → 열렸습니다!\n“열렸다!” 신호 전지와 메모가 있다. 둘은 구조대에 승객 수를 알리고 통신기를 껐다.\n[얻음] 신호 전지\n마지막 말: \n\n[플레이어 2] 풀었음\n살펴봄: daon_postcard → “다온 아저씨 엽서다.” ‘신호 뒤에 승객 수를 알리고, 통신기는 꺼. 전지는 남겨야 해’라고 적혀 있다.\n살펴봄: yuna_voice_card → “유나 언니 음성 카드다.” ‘다온 아저씨가 안테나를 펴면, 내가 구조 신호를 보낼게’라는 말이 들린다.\n살펴봄: antenna_model → “안테나 모형이다.” 이 작은 것도 펼치면 내 팔보다 길다.\n살펴봄: signal_screen → “신호 화면이다.” 줄무늬만 춤춘다. 나보다 박자를 잘 맞춘다.\n살펴봄: headphones → “큰 헤드폰이다.” 이걸 쓰면 기관 소리도 내 고민도 조금 줄겠다.\n살펴봄: transmitter_drawer → “송신 서랍이다.” 다온 아저씨가 한 일을 순서대로 놓으라는 잠금이다.\n[잠김] “통신 일을 한 순서로 놓아.”\n보기: 승객 수 알리기 / 통신기 끄기 / 안테나 펴기 / 구조 신호 보내기\n답을 넣음: transmitter_drawer ← 안테나 펴기, 구조 신호 보내기, 승객 수 알리기, 통신기 끄기 → 열렸습니다!\n“열렸다!” 신호 전지와 메모가 있다. 둘은 구조대에 승객 수를 알리고 통신기를 껐다.\n[얻음] 신호 전지\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: yuna_voice_card → “유나 언니 음성 카드다.” ‘다온 아저씨가 안테나를 펴면, 내가 구조 신호를 보낼게’라는 말이 들린다.\n살펴봄: antenna_model → “안테나 모형이다.” 이 작은 것도 펼치면 내 팔보다 길다.\n살펴봄: daon_postcard → “다온 아저씨 엽서다.” ‘신호 뒤에 승객 수를 알리고, 통신기는 꺼. 전지는 남겨야 해’라고 적혀 있다.\n살펴봄: transmitter_drawer → “송신 서랍이다.” 다온 아저씨가 한 일을 순서대로 놓으라는 잠금이다.\n[잠김] “통신 일을 한 순서로 놓아.”\n보기: 승객 수 알리기 / 통신기 끄기 / 안테나 펴기 / 구조 신호 보내기\n살펴봄: headphones → “큰 헤드폰이다.” 이걸 쓰면 기관 소리도 내 고민도 조금 줄겠다.\n살펴봄: signal_screen → “신호 화면이다.” 줄무늬만 춤춘다. 나보다 박자를 잘 맞춘다.\n답을 넣음: transmitter_drawer ← 안테나 펴기, 구조 신호 보내기, 승객 수 알리기, 통신기 끄기 → 열렸습니다!\n“열렸다!” 신호 전지와 메모가 있다. 둘은 구조대에 승객 수를 알리고 통신기를 껐다.\n[얻음] 신호 전지\n마지막 말: ",
+   "solved": 3
+  },
+  {
+   "at": 205.0,
+   "do": "시험 docking_bay",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: daon_coat → “다온 아저씨 코트다.” 안감에 굵은 실로 ‘승’ 한 글자가 꿰매져 있다.\n살펴봄: boarding_photo → “탑승 사진이다.” 아이들이 탈출정에 오르고, 다온 아저씨는 코트만 입고 배에 남아 있다.\n살펴봄: rescue_vest → “작은 구조 조끼다.” 등판 안쪽에 ‘객’ 한 글자가 꿰매져 있다.\n살펴봄: departure_box → “출입함이다.” 다온 아저씨가 남긴 탈출정의 주인을 넣는 자물쇠다.\n[잠김] “탈출정의 주인을 넣어.”\n(글자 2개)\n살펴봄: snack_box → “비상 과자 상자다.” 비상인데 비어 있다. 과자도 먼저 탈출했나.\n살펴봄: hatch_window → “해치 창이다.” 푸른 구름이 가까워진다. 가까이 오면 예쁜 건 대개 무섭다.\n답을 넣음: departure_box ← 승객 → 열렸습니다!\n“열렸다!” 탈출정 열쇠와 편지가 있다. 다온 아저씨는 혼자 남아 배를 구름 쪽으로 내렸다.\n[얻음] 탈출정 열쇠\n마지막 말: \n\n[플레이어 2] 풀었음\n살펴봄: daon_coat → “다온 아저씨 코트다.” 안감에 굵은 실로 ‘승’ 한 글자가 꿰매져 있다.\n살펴봄: boarding_photo → “탑승 사진이다.” 아이들이 탈출정에 오르고, 다온 아저씨는 코트만 입고 배에 남아 있다.\n살펴봄: rescue_vest → “작은 구조 조끼다.” 등판 안쪽에 ‘객’ 한 글자가 꿰매져 있다.\n살펴봄: departure_box → “출입함이다.” 다온 아저씨가 남긴 탈출정의 주인을 넣는 자물쇠다.\n[잠김] “탈출정의 주인을 넣어.”\n(글자 2개)\n살펴봄: hatch_window → “해치 창이다.” 푸른 구름이 가까워진다. 가까이 오면 예쁜 건 대개 무섭다.\n살펴봄: snack_box → “비상 과자 상자다.” 비상인데 비어 있다. 과자도 먼저 탈출했나.\n답을 넣음: departure_box ← 승객 → 열렸습니다!\n“열렸다!” 탈출정 열쇠와 편지가 있다. 다온 아저씨는 혼자 남아 배를 구름 쪽으로 내렸다.\n[얻음] 탈출정 열쇠\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: daon_coat → “다온 아저씨 코트다.” 안감에 굵은 실로 ‘승’ 한 글자가 꿰매져 있다.\n살펴봄: boarding_photo → “탑승 사진이다.” 아이들이 탈출정에 오르고, 다온 아저씨는 코트만 입고 배에 남아 있다.\n살펴봄: rescue_vest → “작은 구조 조끼다.” 등판 안쪽에 ‘객’ 한 글자가 꿰매져 있다.\n살펴봄: departure_box → “출입함이다.” 다온 아저씨가 남긴 탈출정의 주인을 넣는 자물쇠다.\n[잠김] “탈출정의 주인을 넣어.”\n(글자 2개)\n살펴봄: snack_box → “비상 과자 상자다.” 비상인데 비어 있다. 과자도 먼저 탈출했나.\n살펴봄: hatch_window → “해치 창이다.” 푸른 구름이 가까워진다. 가까이 오면 예쁜 건 대개 무섭다.\n답을 넣음: departure_box ← 승객 → 열렸습니다!\n“열렸다!” 탈출정 열쇠와 편지가 있다. 다온 아저씨는 혼자 남아 배를 구름 쪽으로 내렸다.\n[얻음] 탈출정 열쇠\n마지막 말: ",
+   "solved": 3
+  },
+  {
+   "at": 206.9,
+   "do": "마지막 질문 시험",
+   "got": "승객을 따뜻하게 살리려고 (수첩에 따르면 다온은 탈출정을 승객에게 남기고 배를 따뜻한 구름 쪽으로 내렸다. 이는 승객들을 따뜻하게 살리려는 행동이다.)\n승객을 따뜻하게 살리려고 (수첩에 다온이 탈출정을 승객에게 남기고 배를 따뜻한 구름 쪽으로 내렸다고 적혀 있으므로, 승객을 따뜻하게 살리려는 목적이다.)\n승객을 따뜻하게 살리려고 (수첩에 다온이 승객 칸에 따뜻한 공기를 보내고, 아이들을 재우며, 배를 따뜻한 구름 쪽으로 내렸다고 적혀 있다. 이는 승객을 살리려는 행동이다.)"
+  },
+  {
+   "at": 215.1,
+   "do": "방 engine_bay",
+   "got": "통과했다.",
+   "content": {
+    "intro": "기관이 배 밑에서 으르렁거린다. 공구함 손잡이는 기름으로 미끄럽다. “내 손도 지금은 공구가 아니야.”",
+    "things": [
+     {
+      "id": "captain_gloves",
+      "name": "다온의 장갑",
+      "art": "two brown work gloves, black oil stains, orange cuff, stitched thumb",
+      "spot": "floor",
+      "face": null,
+      "look": "“다온 아저씨 장갑이다.” 안쪽 메모에 ‘따뜻한 바람은 시작 시계부터 끝 시계까지 켠다’고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "start_clock",
+      "name": "시작 시계",
+      "art": "a round brass clock, cloudy glass, black rim, chipped white paint",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "03:10"
+       ]
+      },
+      "look": "“시작 시계다.” 아래에 ‘바람 켠 때’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "end_clock",
+      "name": "끝 시계",
+      "art": "a square steel clock, clear glass, silver frame, small dent",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "04:10"
+       ]
+      },
+      "look": "“끝 시계다.” 아래에 ‘바람 끈 때’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "warm_air_sketch",
+      "name": "따뜻한 공기 그림",
+      "art": "a wrinkled paper drawing, orange crayon arrows, blue bunk shapes, taped corners",
+      "spot": "floor",
+      "face": null,
+      "look": "“아이들 침대 쪽으로 공기가 가는 그림이다.” 다온 아저씨 글씨로 ‘추우면 내 장갑처럼 손이 굳어’라고 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "tool_chest",
+      "name": "공구함",
+      "art": "a heavy red metal toolbox, two digit dial, black latch, scratched lid",
+      "spot": "floor",
+      "face": null,
+      "look": "“공구함이다.” 따뜻한 바람을 켠 시간을 두 자리로 넣으라는 다이얼이 있다.",
+      "lock": {
+       "kind": "number",
+       "question": "“따뜻한 바람은 몇 분 켰을까?”",
+       "options": [],
+       "clues": [
+        "captain_gloves",
+        "start_clock",
+        "end_clock",
+        "warm_air_sketch"
+       ],
+       "how": "다온의 장갑 메모는 따뜻한 바람을 시작 시계부터 끝 시계까지 켰다고 말한다. 시작 시계는 03:10이고 끝 시계는 04:10이다. 두 시각 사이는 한 시간이므로 켠 시간은 60분이다. 공기 그림은 그 바람이 아이들 침대로 갔음을 확인한다.",
+       "answer": [
+        "60"
+       ],
+       "hints": [
+        "다온 아저씨 장갑 안쪽을 본다.",
+        "시작 시계와 끝 시계의 시각을 견준다.",
+        "두 시각 사이가 몇 분인지 넣는다."
+       ],
+       "wrong": "“철컥, 다이얼이 되돌아간다. 공구함도 숫자엔 엄격하다.”"
+      },
+      "inside": "“열렸다!” 렌치와 그림이 있다. 다온 아저씨는 아이들 쪽 공기를 데우고 있었다.",
+      "hidden_in": null,
+      "item": "engine_key"
+     },
+     {
+      "id": "loose_boot",
+      "name": "큰 장화",
+      "art": "a single gray rubber boot, bent ankle, orange sole, tiny metal buckle",
+      "spot": "floor",
+      "face": null,
+      "look": "“다온 아저씨 장화 한 짝이다.” 한 짝만 신고 뛰었으면 정말 급했겠다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 224.8,
+   "do": "시험 engine_bay",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: captain_gloves → “다온 아저씨 장갑이다.” 안쪽 메모에 ‘따뜻한 바람은 시작 시계부터 끝 시계까지 켠다’고 적혀 있다.\n살펴봄: end_clock → “끝 시계다.” 아래에 ‘바람 끈 때’라고 적혀 있다.\n[그림] 시곗바늘이 04:10 에 멈춰 있다\n살펴봄: start_clock → “시작 시계다.” 아래에 ‘바람 켠 때’라고 적혀 있다.\n[그림] 시곗바늘이 03:10 에 멈춰 있다\n살펴봄: warm_air_sketch → “아이들 침대 쪽으로 공기가 가는 그림이다.” 다온 아저씨 글씨로 ‘추우면 내 장갑처럼 손이 굳어’라고 적혀 있다.\n살펴봄: loose_boot → “다온 아저씨 장화 한 짝이다.” 한 짝만 신고 뛰었으면 정말 급했겠다.\n살펴봄: tool_chest → “공구함이다.” 따뜻한 바람을 켠 시간을 두 자리로 넣으라는 다이얼이 있다.\n[잠김] “따뜻한 바람은 몇 분 켰을까?”\n(숫자 2개)\n답을 넣음: tool_chest ← 60 → 열렸습니다!\n“열렸다!” 렌치와 그림이 있다. 다온 아저씨는 아이들 쪽 공기를 데우고 있었다.\n[얻음] 기관실 렌치\n마지막 말: \n\n[플레이어 2] 풀었음\n살펴봄: captain_gloves → “다온 아저씨 장갑이다.” 안쪽 메모에 ‘따뜻한 바람은 시작 시계부터 끝 시계까지 켠다’고 적혀 있다.\n살펴봄: end_clock → “끝 시계다.” 아래에 ‘바람 끈 때’라고 적혀 있다.\n[그림] 시곗바늘이 04:10 에 멈춰 있다\n살펴봄: start_clock → “시작 시계다.” 아래에 ‘바람 켠 때’라고 적혀 있다.\n[그림] 시곗바늘이 03:10 에 멈춰 있다\n살펴봄: warm_air_sketch → “아이들 침대 쪽으로 공기가 가는 그림이다.” 다온 아저씨 글씨로 ‘추우면 내 장갑처럼 손이 굳어’라고 적혀 있다.\n살펴봄: loose_boot → “다온 아저씨 장화 한 짝이다.” 한 짝만 신고 뛰었으면 정말 급했겠다.\n살펴봄: tool_chest → “공구함이다.” 따뜻한 바람을 켠 시간을 두 자리로 넣으라는 다이얼이 있다.\n[잠김] “따뜻한 바람은 몇 분 켰을까?”\n(숫자 2개)\n답을 넣음: tool_chest ← 60 → 열렸습니다!\n“열렸다!” 렌치와 그림이 있다. 다온 아저씨는 아이들 쪽 공기를 데우고 있었다.\n[얻음] 기관실 렌치\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: captain_gloves → “다온 아저씨 장갑이다.” 안쪽 메모에 ‘따뜻한 바람은 시작 시계부터 끝 시계까지 켠다’고 적혀 있다.\n살펴봄: end_clock → “끝 시계다.” 아래에 ‘바람 끈 때’라고 적혀 있다.\n[그림] 시곗바늘이 04:10 에 멈춰 있다\n살펴봄: start_clock → “시작 시계다.” 아래에 ‘바람 켠 때’라고 적혀 있다.\n[그림] 시곗바늘이 03:10 에 멈춰 있다\n살펴봄: warm_air_sketch → “아이들 침대 쪽으로 공기가 가는 그림이다.” 다온 아저씨 글씨로 ‘추우면 내 장갑처럼 손이 굳어’라고 적혀 있다.\n살펴봄: tool_chest → “공구함이다.” 따뜻한 바람을 켠 시간을 두 자리로 넣으라는 다이얼이 있다.\n[잠김] “따뜻한 바람은 몇 분 켰을까?”\n(숫자 2개)\n살펴봄: loose_boot → “다온 아저씨 장화 한 짝이다.” 한 짝만 신고 뛰었으면 정말 급했겠다.\n답을 넣음: tool_chest ← 60 → 열렸습니다!\n“열렸다!” 렌치와 그림이 있다. 다온 아저씨는 아이들 쪽 공기를 데우고 있었다.\n[얻음] 기관실 렌치\n마지막 말: ",
+   "solved": 3
+  }
+ ]
+}

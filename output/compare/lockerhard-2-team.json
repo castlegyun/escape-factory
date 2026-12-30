@@ -1,0 +1,576 @@
+{
+ "prompt": "동네 목욕탕의 잠긴 사물함 하나",
+ "level": "hard",
+ "maker": "gpt-5.6-terra",
+ "player": "gpt-5.6-luna",
+ "plan": {
+  "pitches": [
+   "문 닫은 목욕탕에서 빚 독촉장을 피해 숨었다고 믿는다. 잠긴 사물함은 목욕탕 주인 복순 이모가 남긴 돈통처럼 보이지만, 사실은 이모가 목욕탕을 그만두기 전에 단골들에게 맡긴 물건을 돌려주려던 마지막 보관함이다. 내가 이모에게 받은 작은 친절들을 뒤늦게 알아차려 뭉클해진다.",
+   "새벽 목욕탕의 사물함이 혼자 덜컹거려 누가 안에 갇힌 줄 안다. 그러나 안에는 오래전 실종된 목욕탕 고양이 ‘비누’가 드나들던 길과, 고양이를 찾겠다며 매일 목욕탕에 온 아이의 선물이 있다. 무서웠던 소리가 고양이 발톱 소리였음을 알고 허탈하게 웃는다.",
+   "사물함에 복권 당첨금이 숨었다는 동네 소문을 믿고 몰래 들어왔다가 셔터에 갇힌다. 사물함 속 물건들은 사실 목욕탕 단골들이 벌인 ‘최고의 찜질 간식’ 대회의 심사 자료이고, 내가 찾던 탈출 손잡이는 우승 상품인 바나나우유 상자에 들어 있다. 욕심낸 내가 간식 심사를 대신하게 되어 어처구니없이 웃긴다."
+  ],
+  "chosen": "첫 번째 줄거리. 오래된 목욕탕의 손때 묻은 물건들이 돈보다 큰 도움으로 다시 보이게 만들고, 짧은 한 방에서도 따뜻한 반전이 남는다.",
+  "title": "복순탕 17번 사물함",
+  "story": "문 닫은 복순탕에 우산을 두고 온 줄 알고 들어왔는데, 셔터가 내려왔다. 관리인 복순 이모는 수건을 백조로 접는 분이다. 카운터 아래 쪽지에 ‘17번 사물함을 열면 셔터 손잡이가 있다’고 적혔다. “우선 집에는 가게 해 주세요.”",
+  "goal": "17번 사물함에서 셔터 손잡이를 찾아 셔터를 올린다.",
+  "items": [
+   {
+    "id": "shutter_handle",
+    "name": "셔터 손잡이"
+   }
+  ],
+  "rooms": [
+   {
+    "id": "locker_17",
+    "name": "17번 사물함",
+    "brief": "① 낡은 목욕탕 사물함은 복순 이모가 단골의 돈을 숨긴 곳처럼 보이며, 안쪽은 오래된 타일 냄새가 나는 아담한 탈의실 분위기다.\n② 복순 이모가 접은 백조 수건의 방향, 어린이 목욕 그림의 색 표시, 비누 곽의 짧은 쪽지를 견주어 사물함의 marks 자물쇠가 묻는 배열을 알아낸다.\n③ 열고 나면 셔터 손잡이와 함께, 이모가 비 오는 날 우산 없는 단골들을 집에 보내려고 이 사물함에 손잡이를 숨겨 둔 사진이 다시 보인다.\n주인 복순 이모는 귤사탕을 늘 주머니에 넣고 다니며, 늦게까지 남은 단골이 무사히 집에 가길 바랐다. 자물쇠는 marks 방식이며, 답은 정하지 않는다.",
+    "needs": [],
+    "gives": "shutter_handle",
+    "locks": 1,
+    "reveals": "복순 이모는 비 오는 날마다 우산 없는 단골을 위해 셔터 손잡이를 17번에 넣어 뒀다.",
+    "scene": "Pale tile walls, a damp mosaic floor, a frosted window, and weak yellow ceiling light fill the empty changing area."
+   }
+  ],
+  "exit_needs": [
+   "shutter_handle"
+  ],
+  "final": null,
+  "ending": "셔터 손잡이를 끼우자 묵직한 문이 올라간다. 사물함 안 사진에서 복순 이모는 백조 수건을 들고 웃고 있다. “돈통은 무슨, 사람을 챙기는 통이었네.”"
+ },
+ "picks": [],
+ "todo": [],
+ "drafts": [
+  {
+   "room": "locker_17",
+   "turn": 1,
+   "order": "[세계관] 문 닫은 복순탕에 우산을 두고 온 줄 알고 들어왔는데, 셔터가 내려왔다. 관리인 복순 이모는 수건을 백조로 접는 분이다. 카운터 아래 쪽지에 ‘17번 사물함을 열면 셔터 손잡이가 있다’고 적혔다. “우선 집에는 가게 해 주세요.”\n[맡은 방] 17번 사물함\n[제작 지시] ① 낡은 목욕탕 사물함은 복순 이모가 단골의 돈을 숨긴 곳처럼 보이며, 안쪽은 오래된 타일 냄새가 나는 아담한 탈의실 분위기다.\n② 복순 이모가 접은 백조 수건의 방향, 어린이 목욕 그림의 색 표시, 비누 곽의 짧은 쪽지를 견주어 사물함의 marks 자물쇠가 묻는 배열을 알아낸다.\n③ 열고 나면 셔터 손잡이와 함께, 이모가 비 오는 날 우산 없는 단골들을 집에 보내려고 이 사물함에 손잡이를 숨겨 둔 사진이 다시 보인다.\n주인 복순 이모는 귤사탕을 늘 주머니에 넣고 다니며, 늦게까지 남은 단골이 무사히 집에 가길 바랐다. 자물쇠는 marks 방식이며, 답은 정하지 않는다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 없음\n[이 방이 줘야 하는 물건] 셔터 손잡이 (item=shutter_handle)\n[방을 풀면 수첩에 적히는 조각] 복순 이모는 비 오는 날마다 우산 없는 단골을 위해 셔터 손잡이를 17번에 넣어 뒀다.\n[다른 워커가 맡은 방] 없음",
+   "fix": "",
+   "content": {
+    "intro": "17번 사물함에서 오래된 타일 냄새가 난다. “복순 이모, 손잡이만 꺼내고 갈게요.”",
+    "things": [
+     {
+      "id": "locker17",
+      "name": "17번 낡은 사물함",
+      "art": "rusted brown steel locker, dented door, heavy round dial lock, peeling paint, narrow lower vent",
+      "spot": "floor",
+      "face": null,
+      "look": "“17번이다. 자물쇠까지 달아 두다니, 이모가 돈 숨긴 곳처럼 보이네.”",
+      "lock": {
+       "kind": "marks",
+       "question": "“비누 심부름 순서로 아이들 가슴 무늬를 맞춰.”",
+       "options": [
+        "노랑 해",
+        "빨강 달",
+        "빨강 별",
+        "초록 잎",
+        "파랑 달",
+        "파랑 별"
+       ],
+       "clues": [
+        "soap_box",
+        "swan_towels",
+        "children_picture"
+       ],
+       "how": "비누 곽 쪽지에서 심부름을 한 백조의 방향 순서를 왼쪽, 위쪽, 오른쪽, 아래쪽으로 읽는다. 백조 수건에서 그 방향의 백조에 달린 실 색을 빨강, 파랑, 노랑, 초록으로 바꾼다. 어린이 목욕 그림에서 그 색 아이들의 가슴 무늬를 찾으면 빨강 달, 파랑 별, 노랑 해, 초록 잎 순서다.",
+       "answer": [
+        "빨강 달",
+        "파랑 별",
+        "노랑 해",
+        "초록 잎"
+       ],
+       "hints": [
+        "비누 곽의 쪽지를 다시 봐. 백조를 부른 순서가 적혀 있어.",
+        "백조가 보는 방향과 목에 묶인 실 색을 함께 봐.",
+        "그 색은 어린이 목욕 그림 속 아이들의 가슴 무늬와 이어져."
+       ],
+       "wrong": "“철컥, 하고 멈췄다. 이모가 백조를 이렇게 접진 않았겠지.”"
+      },
+      "inside": "“열렸다! 셔터 손잡이다. 밑에서 사진 한 장도 나왔다.”",
+      "hidden_in": null,
+      "item": "shutter_handle"
+     },
+     {
+      "id": "swan_towels",
+      "name": "백조 수건 네 장",
+      "art": "four white cotton towel swans on a wooden bench, folded wings, frayed hems, damp fabric texture",
+      "spot": "floor",
+      "face": null,
+      "look": "“이모표 백조 수건이다. 왼쪽·위쪽·오른쪽·아래쪽을 보는 백조 목에는 차례로 빨강·파랑·노랑·초록 실이 묶였다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "children_picture",
+      "name": "어린이 목욕 그림",
+      "art": "crayon drawing on wrinkled paper, four child figures in bathwater, blue steam clouds, taped corners",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 해",
+        "초록 잎",
+        "빨강 달",
+        "파랑 별"
+       ]
+      },
+      "look": "“아이 넷이 물장구를 친 그림이다. 가슴에 붙인 그림까지 제각각이네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "soap_box",
+      "name": "젖은 비누 곽",
+      "art": "small blue cardboard soap box, wet corners, torn lid flap, pale soap residue",
+      "spot": "floor",
+      "face": null,
+      "look": "“비누 곽 안쪽에 이모 글씨가 있다. ‘심부름은 왼쪽, 위쪽, 오른쪽, 아래쪽 백조에게 시켰다.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "candy_tin",
+      "name": "귤사탕 깡통",
+      "art": "small orange metal tin, scratched lid, two wrapped candies, faded citrus illustration",
+      "spot": "floor",
+      "face": null,
+      "look": "“귤사탕이다. 복순 이모 주머니에서는 늘 이 냄새가 났지. 하나 먹으면 양치하라고 혼났고.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cloudy_mirror",
+      "name": "김 서린 거울",
+      "art": "oval wall mirror, cloudy glass, chipped wooden frame, water spots, small metal hook",
+      "spot": "wall",
+      "face": null,
+      "look": "“거울이 너무 뿌옇다. 내 얼굴이 안 보이니 오늘은 젊어 보인다고 우겨도 되겠다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "rain_photo",
+      "name": "비 오는 날의 사진",
+      "art": "faded color photograph, rainy storefront, smiling older woman, metal locker door, curled photo edges",
+      "spot": "floor",
+      "face": null,
+      "look": "“사진 속 복순 이모가 손잡이를 17번에 넣고 있다. ‘비 오는 날 우산 없는 단골은 이걸로 집에 가.’ 이모는 매번 이걸 챙겨 뒀구나.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "locker17",
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    [
+     "17번 낡은 사물함: 정답 무늬가 순서까지 그대로 그려져 있다. 순서나 무늬를 추리하게 나눠라",
+     "방의 intro 가 78자다. 75자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다"
+    ],
+    []
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "room": "locker_17",
+   "turn": 1,
+   "solved": 3,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: locker17",
+       "got": "“17번이다. 자물쇠까지 달아 두다니, 이모가 돈 숨긴 곳처럼 보이네.”\n[잠김] “비누 심부름 순서로 아이들 가슴 무늬를 맞춰.”\n보기: 노랑 해 / 빨강 달 / 빨강 별 / 초록 잎 / 파랑 달 / 파랑 별\n(다이얼 4개)"
+      },
+      {
+       "do": "살펴봄: children_picture",
+       "got": "“아이 넷이 물장구를 친 그림이다. 가슴에 붙인 그림까지 제각각이네.”\n[그림] 무늬가 왼쪽부터 노랑 해, 초록 잎, 빨강 달, 파랑 별"
+      },
+      {
+       "do": "살펴봄: swan_towels",
+       "got": "“이모표 백조 수건이다. 왼쪽·위쪽·오른쪽·아래쪽을 보는 백조 목에는 차례로 빨강·파랑·노랑·초록 실이 묶였다.”"
+      },
+      {
+       "do": "살펴봄: soap_box",
+       "got": "“비누 곽 안쪽에 이모 글씨가 있다. ‘심부름은 왼쪽, 위쪽, 오른쪽, 아래쪽 백조에게 시켰다.’”"
+      },
+      {
+       "do": "살펴봄: cloudy_mirror",
+       "got": "“거울이 너무 뿌옇다. 내 얼굴이 안 보이니 오늘은 젊어 보인다고 우겨도 되겠다.”"
+      },
+      {
+       "do": "살펴봄: candy_tin",
+       "got": "“귤사탕이다. 복순 이모 주머니에서는 늘 이 냄새가 났지. 하나 먹으면 양치하라고 혼났고.”"
+      },
+      {
+       "do": "답을 넣음: locker17 ← 빨강 달, 파랑 별, 노랑 해, 초록 잎",
+       "got": "열렸습니다!\n“열렸다! 셔터 손잡이다. 밑에서 사진 한 장도 나왔다.”\n[얻음] 셔터 손잡이"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: locker17",
+       "got": "“17번이다. 자물쇠까지 달아 두다니, 이모가 돈 숨긴 곳처럼 보이네.”\n[잠김] “비누 심부름 순서로 아이들 가슴 무늬를 맞춰.”\n보기: 노랑 해 / 빨강 달 / 빨강 별 / 초록 잎 / 파랑 달 / 파랑 별\n(다이얼 4개)"
+      },
+      {
+       "do": "살펴봄: children_picture",
+       "got": "“아이 넷이 물장구를 친 그림이다. 가슴에 붙인 그림까지 제각각이네.”\n[그림] 무늬가 왼쪽부터 노랑 해, 초록 잎, 빨강 달, 파랑 별"
+      },
+      {
+       "do": "살펴봄: swan_towels",
+       "got": "“이모표 백조 수건이다. 왼쪽·위쪽·오른쪽·아래쪽을 보는 백조 목에는 차례로 빨강·파랑·노랑·초록 실이 묶였다.”"
+      },
+      {
+       "do": "살펴봄: soap_box",
+       "got": "“비누 곽 안쪽에 이모 글씨가 있다. ‘심부름은 왼쪽, 위쪽, 오른쪽, 아래쪽 백조에게 시켰다.’”"
+      },
+      {
+       "do": "살펴봄: cloudy_mirror",
+       "got": "“거울이 너무 뿌옇다. 내 얼굴이 안 보이니 오늘은 젊어 보인다고 우겨도 되겠다.”"
+      },
+      {
+       "do": "살펴봄: candy_tin",
+       "got": "“귤사탕이다. 복순 이모 주머니에서는 늘 이 냄새가 났지. 하나 먹으면 양치하라고 혼났고.”"
+      },
+      {
+       "do": "답을 넣음: locker17 ← 빨강 달, 파랑 별, 노랑 해, 초록 잎",
+       "got": "열렸습니다!\n“열렸다! 셔터 손잡이다. 밑에서 사진 한 장도 나왔다.”\n[얻음] 셔터 손잡이"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: locker17",
+       "got": "“17번이다. 자물쇠까지 달아 두다니, 이모가 돈 숨긴 곳처럼 보이네.”\n[잠김] “비누 심부름 순서로 아이들 가슴 무늬를 맞춰.”\n보기: 노랑 해 / 빨강 달 / 빨강 별 / 초록 잎 / 파랑 달 / 파랑 별\n(다이얼 4개)"
+      },
+      {
+       "do": "살펴봄: children_picture",
+       "got": "“아이 넷이 물장구를 친 그림이다. 가슴에 붙인 그림까지 제각각이네.”\n[그림] 무늬가 왼쪽부터 노랑 해, 초록 잎, 빨강 달, 파랑 별"
+      },
+      {
+       "do": "살펴봄: swan_towels",
+       "got": "“이모표 백조 수건이다. 왼쪽·위쪽·오른쪽·아래쪽을 보는 백조 목에는 차례로 빨강·파랑·노랑·초록 실이 묶였다.”"
+      },
+      {
+       "do": "살펴봄: soap_box",
+       "got": "“비누 곽 안쪽에 이모 글씨가 있다. ‘심부름은 왼쪽, 위쪽, 오른쪽, 아래쪽 백조에게 시켰다.’”"
+      },
+      {
+       "do": "살펴봄: candy_tin",
+       "got": "“귤사탕이다. 복순 이모 주머니에서는 늘 이 냄새가 났지. 하나 먹으면 양치하라고 혼났고.”"
+      },
+      {
+       "do": "살펴봄: cloudy_mirror",
+       "got": "“거울이 너무 뿌옇다. 내 얼굴이 안 보이니 오늘은 젊어 보인다고 우겨도 되겠다.”"
+      },
+      {
+       "do": "답을 넣음: locker17 ← 빨강 달, 파랑 별, 노랑 해, 초록 잎",
+       "got": "열렸습니다!\n“열렸다! 셔터 손잡이다. 밑에서 사진 한 장도 나왔다.”\n[얻음] 셔터 손잡이"
+      }
+     ],
+     "said": ""
+    }
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "room": "locker_17",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 3명이 풀었다",
+   "fix": ""
+  }
+ ],
+ "spans": [
+  {
+   "who": "기획",
+   "room": null,
+   "turn": 1,
+   "start": 1798600752.1467235,
+   "end": 1798600787.606035,
+   "calls": 2,
+   "tokens_in": 8979,
+   "tokens_out": 2456
+  },
+  {
+   "who": "워커",
+   "room": "locker_17",
+   "turn": 1,
+   "start": 1798600787.6068084,
+   "end": 1798600860.445497,
+   "calls": 2,
+   "tokens_in": 11773,
+   "tokens_out": 4857
+  },
+  {
+   "who": "플레이어",
+   "room": "locker_17",
+   "turn": 1,
+   "start": 1798600860.4467309,
+   "end": 1798600867.3346558,
+   "calls": 9,
+   "tokens_in": 10719,
+   "tokens_out": 929
+  },
+  {
+   "who": "점검",
+   "room": null,
+   "turn": 1,
+   "start": 1798600867.3352277,
+   "end": 1798600867.3353114,
+   "calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "who": "종합",
+   "room": null,
+   "turn": 1,
+   "start": 1798600867.3358858,
+   "end": 1798600874.7830768,
+   "calls": 1,
+   "tokens_in": 1428,
+   "tokens_out": 511
+  }
+ ],
+ "usage": [
+  {
+   "calls": 2,
+   "tokens_in": 8979,
+   "tokens_out": 2456
+  },
+  {
+   "calls": 2,
+   "tokens_in": 11773,
+   "tokens_out": 4857
+  },
+  {
+   "calls": 9,
+   "tokens_in": 10719,
+   "tokens_out": 929
+  },
+  {
+   "calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "calls": 1,
+   "tokens_in": 1428,
+   "tokens_out": 511
+  }
+ ],
+ "art_dir": "",
+ "arts": [],
+ "game": {
+  "plan": {
+   "pitches": [
+    "문 닫은 목욕탕에서 빚 독촉장을 피해 숨었다고 믿는다. 잠긴 사물함은 목욕탕 주인 복순 이모가 남긴 돈통처럼 보이지만, 사실은 이모가 목욕탕을 그만두기 전에 단골들에게 맡긴 물건을 돌려주려던 마지막 보관함이다. 내가 이모에게 받은 작은 친절들을 뒤늦게 알아차려 뭉클해진다.",
+    "새벽 목욕탕의 사물함이 혼자 덜컹거려 누가 안에 갇힌 줄 안다. 그러나 안에는 오래전 실종된 목욕탕 고양이 ‘비누’가 드나들던 길과, 고양이를 찾겠다며 매일 목욕탕에 온 아이의 선물이 있다. 무서웠던 소리가 고양이 발톱 소리였음을 알고 허탈하게 웃는다.",
+    "사물함에 복권 당첨금이 숨었다는 동네 소문을 믿고 몰래 들어왔다가 셔터에 갇힌다. 사물함 속 물건들은 사실 목욕탕 단골들이 벌인 ‘최고의 찜질 간식’ 대회의 심사 자료이고, 내가 찾던 탈출 손잡이는 우승 상품인 바나나우유 상자에 들어 있다. 욕심낸 내가 간식 심사를 대신하게 되어 어처구니없이 웃긴다."
+   ],
+   "chosen": "첫 번째 줄거리. 오래된 목욕탕의 손때 묻은 물건들이 돈보다 큰 도움으로 다시 보이게 만들고, 짧은 한 방에서도 따뜻한 반전이 남는다.",
+   "title": "복순탕 17번 사물함",
+   "story": "우산을 찾으러 문 닫은 복순탕에 들어왔는데 셔터가 내려가 버렸다. 카운터 쪽지는 17번 사물함에 셔터 손잡이가 있다고 한다. “복순 이모, 우선 집에는 가게 해 주세요.”",
+   "goal": "17번 사물함에서 셔터 손잡이를 찾아 셔터를 올린다.",
+   "items": [
+    {
+     "id": "shutter_handle",
+     "name": "셔터 손잡이"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "locker_17",
+     "name": "17번 사물함",
+     "brief": "① 낡은 목욕탕 사물함은 복순 이모가 단골의 돈을 숨긴 곳처럼 보이며, 안쪽은 오래된 타일 냄새가 나는 아담한 탈의실 분위기다.\n② 복순 이모가 접은 백조 수건의 방향, 어린이 목욕 그림의 색 표시, 비누 곽의 짧은 쪽지를 견주어 사물함의 marks 자물쇠가 묻는 배열을 알아낸다.\n③ 열고 나면 셔터 손잡이와 함께, 이모가 비 오는 날 우산 없는 단골들을 집에 보내려고 이 사물함에 손잡이를 숨겨 둔 사진이 다시 보인다.\n주인 복순 이모는 귤사탕을 늘 주머니에 넣고 다니며, 늦게까지 남은 단골이 무사히 집에 가길 바랐다. 자물쇠는 marks 방식이며, 답은 정하지 않는다.",
+     "needs": [],
+     "gives": "shutter_handle",
+     "locks": 1,
+     "reveals": "복순 이모는 비 오는 날마다 우산 없는 단골을 위해 셔터 손잡이를 17번에 넣어 뒀다.",
+     "scene": "Pale tile walls, a damp mosaic floor, a frosted window, and weak yellow ceiling light fill the empty changing area."
+    }
+   ],
+   "exit_needs": [
+    "shutter_handle"
+   ],
+   "final": null,
+   "ending": "손잡이를 끼우자 묵직한 셔터가 올라갔다. 사진 속 복순 이모는 백조 수건을 들고 웃는다. “돈통이 아니라, 비 오는 날 사람을 집에 보내던 마음이었네.”"
+  },
+  "rooms": {
+   "locker_17": {
+    "intro": "카운터 쪽지를 따라 17번 사물함 앞에 섰다. 돈통 같던 곳에서 타일 냄새가 난다. “손잡이만 꺼내고 갈게요.”",
+    "things": [
+     {
+      "id": "locker17",
+      "name": "17번 낡은 사물함",
+      "art": "rusted brown steel locker, dented door, heavy round dial lock, peeling paint, narrow lower vent",
+      "spot": "floor",
+      "face": null,
+      "look": "“17번이다. 자물쇠까지 달아 두다니, 이모가 돈 숨긴 곳처럼 보이네.”",
+      "lock": {
+       "kind": "marks",
+       "question": "“비누 심부름 순서로 아이들 가슴 무늬를 맞춰.”",
+       "options": [
+        "노랑 해",
+        "빨강 달",
+        "빨강 별",
+        "초록 잎",
+        "파랑 달",
+        "파랑 별"
+       ],
+       "clues": [
+        "soap_box",
+        "swan_towels",
+        "children_picture"
+       ],
+       "how": "비누 곽 쪽지에서 심부름을 한 백조의 방향 순서를 왼쪽, 위쪽, 오른쪽, 아래쪽으로 읽는다. 백조 수건에서 그 방향의 백조에 달린 실 색을 빨강, 파랑, 노랑, 초록으로 바꾼다. 어린이 목욕 그림에서 그 색 아이들의 가슴 무늬를 찾으면 빨강 달, 파랑 별, 노랑 해, 초록 잎 순서다.",
+       "answer": [
+        "빨강 달",
+        "파랑 별",
+        "노랑 해",
+        "초록 잎"
+       ],
+       "hints": [
+        "비누 곽의 쪽지를 다시 봐. 백조를 부른 순서가 적혀 있어.",
+        "백조가 보는 방향과 목에 묶인 실 색을 함께 봐.",
+        "그 색은 어린이 목욕 그림 속 아이들의 가슴 무늬와 이어져."
+       ],
+       "wrong": "“철컥, 하고 멈췄다. 이모가 백조를 이렇게 접진 않았겠지.”"
+      },
+      "inside": "“열렸다! 셔터 손잡이다. 밑에서 사진 한 장도 나왔다.”",
+      "hidden_in": null,
+      "item": "shutter_handle"
+     },
+     {
+      "id": "swan_towels",
+      "name": "백조 수건 네 장",
+      "art": "four white cotton towel swans on a wooden bench, folded wings, frayed hems, damp fabric texture",
+      "spot": "floor",
+      "face": null,
+      "look": "“이모표 백조 수건이다. 왼쪽·위쪽·오른쪽·아래쪽을 보는 백조 목에는 차례로 빨강·파랑·노랑·초록 실이 묶였다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "children_picture",
+      "name": "어린이 목욕 그림",
+      "art": "crayon drawing on wrinkled paper, four child figures in bathwater, blue steam clouds, taped corners",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 해",
+        "초록 잎",
+        "빨강 달",
+        "파랑 별"
+       ]
+      },
+      "look": "“아이 넷이 물장구를 친 그림이다. 가슴에 붙인 그림까지 제각각이네.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "soap_box",
+      "name": "젖은 비누 곽",
+      "art": "small blue cardboard soap box, wet corners, torn lid flap, pale soap residue",
+      "spot": "floor",
+      "face": null,
+      "look": "“비누 곽 안쪽에 이모 글씨가 있다. ‘심부름은 왼쪽, 위쪽, 오른쪽, 아래쪽 백조에게 시켰다.’”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "candy_tin",
+      "name": "귤사탕 깡통",
+      "art": "small orange metal tin, scratched lid, two wrapped candies, faded citrus illustration",
+      "spot": "floor",
+      "face": null,
+      "look": "“귤사탕이다. 복순 이모 주머니에서는 늘 이 냄새가 났지. 하나 먹으면 양치하라고 혼났고.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cloudy_mirror",
+      "name": "김 서린 거울",
+      "art": "oval wall mirror, cloudy glass, chipped wooden frame, water spots, small metal hook",
+      "spot": "wall",
+      "face": null,
+      "look": "“거울이 너무 뿌옇다. 내 얼굴이 안 보이니 오늘은 젊어 보인다고 우겨도 되겠다.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "rain_photo",
+      "name": "비 오는 날의 사진",
+      "art": "faded color photograph, rainy storefront, smiling older woman, metal locker door, curled photo edges",
+      "spot": "floor",
+      "face": null,
+      "look": "“사진 속 복순 이모가 손잡이를 17번에 넣고 있다. ‘비 오는 날 우산 없는 단골은 이걸로 집에 가.’ 이모는 매번 이걸 챙겨 뒀구나.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "locker17",
+      "item": null
+     }
+    ]
+   }
+  }
+ },
+ "result": {
+  "escapable": true,
+  "steps": 9,
+  "errors": {},
+  "synth": "묶은 글을 씀",
+  "stuck": []
+ },
+ "seconds": 122.7,
+ "total": {
+  "calls": 14,
+  "tokens_in": 32899,
+  "tokens_out": 8753
+ }
+}
