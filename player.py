@@ -18,7 +18,7 @@ PROMPT = """너는 방탈출 게임을 처음 하는 플레이어다. 방에 있
 - 단서가 모자라거나 답이 여러 개로 읽히면 억지로 찍지 말고 끝낸다. 마지막 말에 어느 자물쇠에서 무엇이 헷갈렸는지 두 문장으로 적는다."""
 
 
-def play_room(game: Game, rid: str, name: str, meter: Meter, on_act=lambda e: None) -> dict:
+def play_room(game: Game, rid: str, name: str, meter: Meter, on_act=lambda e: None, turns=MAX_TURNS) -> dict:
     p, log, lock = Play(game, only=rid), [], threading.Lock()
 
     def screen():
@@ -43,7 +43,7 @@ def play_room(game: Game, rid: str, name: str, meter: Meter, on_act=lambda e: No
             return act(f"답을 넣음: {thing_id} ← {', '.join(value)}", p.answer(rid, thing_id, value))
 
     agent = create_agent(model(name), tools=[look, answer], system_prompt=PROMPT, middleware=[
-        ModelCallLimitMiddleware(run_limit=MAX_TURNS, exit_behavior="end"),
+        ModelCallLimitMiddleware(run_limit=turns, exit_behavior="end"),
         ToolCallLimitMiddleware(run_limit=MAX_ACTS)])
     r = agent.invoke({"messages": [{"role": "user", "content":
                      f"{game.plan.story}\n\n[{p.plans[rid].name}] {game.rooms[rid].intro}\n{screen()}"}]},

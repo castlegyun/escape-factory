@@ -94,6 +94,8 @@ def events(gid: str):
 def games():
     out = []
     for f in sorted(GAMES.glob("*/game.json"), key=lambda f: f.stat().st_mtime, reverse=True):
+        if f.parent.name.startswith("blind-"):      # 가린 비교용 게임은 비교 화면에서만 연다
+            continue
         p = json.loads(f.read_text(encoding="utf-8"))["plan"]
         out.append({"id": f.parent.name, "title": p["title"], "rooms": [{"id": r["id"], "name": r["name"]} for r in p["rooms"]],
                     "record": (f.parent / "record.json").exists()})
@@ -107,6 +109,40 @@ def record(gid: str):
     if not f.exists():
         raise HTTPException(404, "만든 기록이 없습니다.")
     return FileResponse(f)
+
+
+COMPARE = ROOT / "output" / "compare"
+
+
+def pair_file(pair: str) -> Path:
+    f = COMPARE / f"{pair}-blind.json"
+    if not re.fullmatch(r"[a-z]{1,20}-\d", pair) or not f.exists():
+        raise HTTPException(404, "그런 비교가 없습니다.")
+    return f
+
+
+@app.get("/api/blind/{pair}")
+def blind(pair: str):
+    pair_file(pair)
+    out = {}
+    for x in "ab":
+        g = json.loads((folder(f"blind-{pair}-{x}") / "game.json").read_text(encoding="utf-8"))["plan"]
+        out[x] = {"id": f"blind-{pair}-{x}", "title": g["title"], "rooms": len(g["rooms"]), "first": g["rooms"][0]["id"]}
+    return out
+
+
+class Pick(BaseModel):
+    winner: str = Field(pattern="^[ab=]$")
+    reason: str = Field(min_length=2, max_length=1000)
+
+
+@app.post("/api/blind/{pair}")
+def pick(pair: str, p: Pick):
+    """사람의 판단을 적어 둔 뒤에야 누가 만들었는지 알려 준다."""
+    who = json.loads(pair_file(pair).read_text(encoding="utf-8"))
+    with (COMPARE / "human.jsonl").open("a", encoding="utf-8") as h:
+        h.write(json.dumps({"pair": pair, "at": time.strftime("%Y-%m-%d %H:%M"), "winner": who.get(p.winner, "same"), "reason": p.reason, "shown": who}, ensure_ascii=False) + "\n")
+    return who
 
 
 @app.get("/art/{gid}/{room}/{name}.png")

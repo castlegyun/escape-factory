@@ -43,17 +43,20 @@ PLAN_PROMPT = f"""너는 방탈출 게임 제작팀의 코디네이터다. 한 �
 - 문장이 말하는 크기에 맞춰 방을 1~{MAX_ROOMS}개로 나눈다. 물건 하나나 아주 작은 공간이면 방 하나, 자물쇠 하나로 끝낸다. 문장에 방의 개수나 이름이 있으면 그대로 따른다.
 - 마지막 문에서 거꾸로 정한다. 탈출에 필요한 물건 → 그 물건을 주는 방 → 그 방에 들어갈 때 필요한 물건.
 - 방 하나를 풀면 물건 하나를 얻는다. 모든 방은 탈출에 필요해야 한다. 방이 셋 이상이면 동시에 풀 수 있는 방을 둔다. 처음 방은 쉽게, 뒤로 갈수록 어렵게 한다.
+- 방마다 brief 에 세 줄을 꼭 적는다. ① 풀기 전에는 무엇으로 보이는가 ② 어떤 두 흔적을 견주면 무엇을 알아내는가 ③ 열고 나면 그 물건이 왜 다시 보이는가. 이 셋이 이어지는 소재를 고른다. 예: 노래 가사의 빈 낱말이 앞치마임을 알아내고, 열어 보니 비 오던 날 그 앞치마로 고양이를 덮어 준 사진이 나온다.
 - 워커는 서로의 방을 보지 못한다. brief 에 방의 분위기, 이 방의 주인과 그 사람이 여기서 한 일, 자물쇠가 묻는 이야기 속 사실, 쓸 자물쇠 종류를 적는다. 방마다 자물쇠 종류와 추리하는 방법이 겹치지 않게 하고, 게임 전체에서 눈으로 보는 단서를 적어도 하나, 방이 셋 이상이면 marks 자물쇠를 하나 쓰게 한다. 정답은 정하지 않는다."""
 
 WORKER_PROMPT = f"""너는 방탈출 게임 제작팀의 워커다. 맡은 방 하나만 만든다.
 {RULES}
 [퍼즐]
 - 자물쇠는 이야기 속 사실 하나를 묻는다(그가 마지막으로 나간 시각, 네 사람이 사라진 순서, 끝내 부르지 못한 이름). 플레이어는 그 자리에 있을 법한 물건(일기, 영수증, 멈춘 시계, 사진 뒷면, 녹음)을 견줘 그 사실을 추리한다.
+- question 은 인물이 실제로 궁금해할 사건 하나와 넣는 꼴만 묻는다. question 에도 풀이 절차를 쓰지 않는다. 서로 다른 물건에서 숫자를 떼어 이어 붙이는 암호("시 두 자리와 날짜 두 자리를 차례로")는 만들지 않는다.
 - 푸는 법을 알려 주는 안내문을 두지 않는다. "첫 글자만 이어 붙일 것", "모두 더한 값이 암호", "이 순서대로 읽을 것" 같은 글은 숙제지 방탈출이 아니다. 물건이 스스로 말하게 한다.
-- 물건 하나만 읽어서는 답이 안 나오고, 두 개 이상을 견주면 "아" 하고 풀려야 한다. 평범해 보이던 것이 다른 물건을 본 뒤에 뜻이 바뀌면 가장 좋다.
+- 물건 하나만 읽어서는 답이 안 나오고, 두 개 이상을 견주면 "아" 하고 풀려야 한다. 평범해 보이던 것이 다른 물건을 본 뒤에 뜻이 바뀌면 가장 좋다. how 를 쓴 뒤 단서를 하나씩 가려 본다. 하나를 가려도 답이 정해지면 고친다. 한 물건은 그럴듯한 후보를 둘 이상 남기고, 다른 물건이 인물의 버릇이나 사건의 흔적으로 하나만 남기게 한다.
 - 단서에서 정답까지 가는 길이 하나뿐이어야 한다. 읽는 순서, 세는 방법, 어느 글자를 쓰는지가 화면에 보이는 것만으로 정해져야 한다.
 - 화면에 없는 지식이나 짐작이 필요하면 안 된다. how 에 적은 풀이의 근거는 모두 look, face, question, inside 에 있어야 한다.
 - 정답을 그대로 적지 않는다. 긴 계산은 시키지 않는다. 자물쇠 하나를 2~3분 안에 풀 수 있어야 한다.
+- marks 와 order 는 순서를 알려 주는 흔적과, 누가 어느 것인지 알려 주는 흔적을 서로 다른 물체에 둔다. marks 의 보기에는 색이 같거나 모양이 같은 것을 섞어 한쪽만 봐서는 못 풀게 한다.
 - marks 자물쇠는 무늬의 순서를 추리하게 한다. 예: 인물마다 자기 무늬가 있고, 사건이 일어난 순서대로 무늬를 맞춘다.
 [좋은 퍼즐의 모양. 방식만 배우고 그대로 베끼지 않는다]
 - 뜻이 바뀐다: 식탁에 수저가 네 벌인데 의자 하나만 먼지가 두껍다. 생일 케이크의 이름과 견주면, 아무도 앉지 않은 자리가 누구 것인지 알게 된다.
@@ -61,10 +64,25 @@ WORKER_PROMPT = f"""너는 방탈출 게임 제작팀의 워커다. 맡은 방 �
 - 그림에서 본다: 아이가 그린 가족 그림에서 사람마다 가슴에 다른 무늬가 있다. 노래 가사가 "아빠가 문 열고, 누나가 불 켜고, 내가 숨었지" 하고 이어진다. 무늬를 그 순서로 맞춘다.
 - 그림으로 세어 넣는 숫자, 물건으로 알아내는 이름은 좋다. 시각표를 시간순으로 늘어놓기, 용어의 이름 맞히기, 적힌 숫자를 더하기는 재미없으니 쓰지 않는다.
 [물체]
-- 물체는 5~7개. wall 은 2~3개, floor 는 5개까지. 단서가 아닌 물체는 한두 개만 두고, 단서로 착각할 숫자나 순서를 넣지 않는다. 대신 웃기거나 오싹한 한마디로 이야기를 보탠다.
+- 물체는 5~7개. wall 은 2~3개, floor 는 5개까지. 물체는 따로 떼어 그릴 수 있는 물건이어야 한다(발자국, 얼룩, 그림자, 방 풍경은 안 된다). 단서가 아닌 물체는 한두 개만 두고, 단서로 착각할 숫자나 순서를 넣지 않는다. 대신 웃기거나 오싹한 한마디로 이야기를 보탠다.
 - look 은 물건 설명서가 아니라 주인의 흔적이다. "낡은 나무 의자다" 대신 "한쪽 다리만 유난히 닳았다. 늘 문 쪽으로 기대앉던 사람의 의자다"처럼 쓴다. 한 문장은 짧게.
 - 잠금을 풀면 inside 에서 이야기가 한 걸음 나아간다. "수첩에 적힌다" 같은 게임 설명은 쓰지 않는다. 숨어 있다가 나타나는 물체(hidden_in)를 하나 두면 좋다.
 - 자물쇠가 여러 개면 앞에서 연 곳에서 다음 단서가 나오게 잇는다. 마지막 자물쇠가 약속한 물건을 준다."""
+
+
+LEVEL = {
+"easy": """
+[난이도: 쉬움. 위의 지침과 부딪치면 이쪽을 따른다]
+- 방탈출을 거의 안 해 본 사람이 방 하나를 1~2분에 힌트 없이 푼다. 막혀서 멈추는 것보다 술술 풀리며 이야기가 이어지는 것이 낫다.
+- 방마다 자물쇠는 하나, 단서가 되는 물체는 두 개까지다. order 와 marks 의 답은 3칸이다. 뒤로 가도 어려워지지 않는다.
+- 두 단서를 다 본 사람은 바로 "아, 이거네" 해야 한다. 생각을 한 번만 건너뛰게 한다. 둘을 잇는 말(같은 이름, 같은 색, 같은 물건)이 두 물체에 똑같이 나온다.
+- 중요한 사실은 look 의 한 문장에 또렷하게 적는다. 돌려 말하거나 비유로 감추지 않는다. 틀린 답으로 끄는 단서는 두지 않는다.
+- question 은 무엇을 넣어야 하는지 헷갈리지 않게 묻는다. word 의 답은 누구나 아는 두세 글자 낱말이고, 다르게 부를 만한 이름이 없어야 한다.
+- 첫 힌트는 살펴볼 물체 두 개의 이름을 바로 알려 준다.""",
+"hard": """
+[난이도: 어려움]
+- 방탈출을 많이 해 본 사람이 방 하나를 5분쯤 고민한다. 단서를 셋까지 견주게 해도 좋다.""",
+}
 
 
 class Pick(BaseModel):
@@ -95,6 +113,7 @@ class Polish(BaseModel):
 
 class State(TypedDict):
     prompt: str
+    level: str                                  # easy=사람이 하는 게임, hard=AI 끼리 견주는 실험
     maker: str
     player: str
     plan: dict
@@ -134,12 +153,19 @@ def as_game(s: State) -> Game:
                 rooms={k: Room.model_validate(d["content"]) for k, d in latest(s).items() if d["content"]})
 
 
+class PlanFailed(RuntimeError):
+    """뼈대를 끝내 정하지 못했다. 비교할 때 이것도 실패로 세도록 쓴 호출 수를 함께 넘긴다."""
+    def __init__(self, why, usage):
+        super().__init__("방의 연결을 정하지 못했습니다: " + why)
+        self.why, self.usage = why, usage
+
+
 def plan(s: State):
     j = Job("기획")
     msgs, picks = [{"role": "user", "content": s["prompt"]}], []
     for _ in range(MAX_DRAFTS):
-        p = ask(s["maker"], PLAN_PROMPT, msgs, GamePlan, j.m)
-        errs = check_plan(p, MAX_ROOMS)
+        p = ask(s["maker"], PLAN_PROMPT + LEVEL[s["level"]], msgs, GamePlan, j.m)
+        errs = check_plan(p, MAX_ROOMS, s["level"])
         if p.final and not errs:       # 워커를 부르기 전에 마지막 질문부터 풀어 본다
             got = pick_truth(p, s["player"], j.m)
             picks.append({"answer": p.final.answer, "picks": got})
@@ -151,7 +177,7 @@ def plan(s: State):
         msgs += [{"role": "assistant", "content": p.model_dump_json()},
                  {"role": "user", "content": "코드 검사에서 걸렸다. 고쳐서 전체를 다시 내라.\n- " + "\n- ".join(errs)}]
     else:
-        raise RuntimeError("방의 연결을 정하지 못했습니다: " + "; ".join(errs))
+        raise PlanFailed("; ".join(errs), j.m.dict())
     return {"plan": p.model_dump(), "todo": [{"room": r.id, "fix": "", "old": None, "turn": 1} for r in p.rooms],
             "picks": picks, **j.done(plan=p.model_dump(), picks=picks)}
 
@@ -159,7 +185,7 @@ def plan(s: State):
 def to_workers(s: State):
     if not s["todo"]:
         return "synthesize"
-    return [Send("worker", {"plan": s["plan"], "maker": s["maker"], "job": t}) for t in s["todo"]]
+    return [Send("worker", {"plan": s["plan"], "level": s["level"], "maker": s["maker"], "job": t}) for t in s["todo"]]
 
 
 def worker(s: dict):
@@ -180,8 +206,8 @@ def worker(s: dict):
                  {"role": "user", "content": "시험해 보니 문제가 있다. 지시한 곳만 고치고 나머지는 그대로 두어 전체를 다시 내라.\n" + t["fix"]}]
     room, errs, history = None, ["만들지 못했다"], []
     for _ in range(MAX_DRAFTS):
-        room = ask(s["maker"], WORKER_PROMPT, msgs, Room, j.m)
-        errs = check_room(p, r.id, room)
+        room = ask(s["maker"], WORKER_PROMPT + LEVEL[s["level"]], msgs, Room, j.m)
+        errs = check_room(p, r.id, room, s["level"])
         history.append(errs)
         if not errs:
             break
@@ -309,9 +335,9 @@ def build():
     return b.compile()
 
 
-def run_team(prompt: str, maker=MAKER, player=PLAYER, on_event=lambda e: None, art_dir="") -> dict:
+def run_team(prompt: str, maker=MAKER, player=PLAYER, on_event=lambda e: None, art_dir="", level="easy") -> dict:
     t0, out = time.time(), None
-    start = {"prompt": prompt[:200], "maker": maker, "player": player, "art_dir": str(art_dir), "arts": [], "drafts": [], "tests": [], "reviews": [], "spans": [], "usage": []}
+    start = {"prompt": prompt[:200], "level": level, "maker": maker, "player": player, "art_dir": str(art_dir), "arts": [], "drafts": [], "tests": [], "reviews": [], "spans": [], "usage": []}
     for mode, x in build().stream(start, stream_mode=["custom", "values"]):
         if mode == "custom":
             on_event(x)

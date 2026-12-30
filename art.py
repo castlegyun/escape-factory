@@ -3,13 +3,20 @@
 import base64
 import io
 import os
+import re
+import shutil
+import subprocess
+import tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
 MODEL = os.getenv("IMAGE_MODEL") or "gpt-image-2.6-flare"
+DRAWING = threading.Semaphore(6)       # Codex 를 한꺼번에 띄우는 수
 STEP = 4            # 받은 그림 4칸을 도트 하나로 줄인다. 1536x1024 → 384x256
 COLS = 4
 
@@ -36,7 +43,24 @@ def cells(room: dict) -> list[tuple[str, str]]:
     return out
 
 
+def paint_codex(prompt: str) -> tuple[Image.Image, int]:
+    """이 컴퓨터에 로그인된 Codex 의 그림 도구로 그린다. API 값이 들지 않는다(IMAGE_MODEL=codex)."""
+    env = {k: v for k, v in os.environ.items() if not k.endswith("_API_KEY")}
+    with DRAWING, tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        r = subprocess.run([shutil.which("codex"), "exec", "-", "--ephemeral", "--skip-git-repo-check", "-s", "read-only", "--json", "-c", 'model_reasoning_effort="low"'],
+                           input="Use the built-in image_gen tool exactly once to make one landscape 1536x1024 image, then stop. Do not copy or open the file. "
+                                 "Pass the description below to the tool word for word.\n\n" + prompt,
+                           cwd=d, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=400)
+    tid = re.search(r'"thread_id":"([0-9a-f-]+)"', r.stdout)
+    made = sorted((Path.home() / ".codex" / "generated_images" / tid[1]).glob("*.png")) if tid else []
+    if not made:
+        raise RuntimeError("codex 가 그림을 남기지 않았다: " + (r.stdout + r.stderr)[-300:])
+    return Image.open(made[-1]).convert("RGB").resize((1536, 1024), Image.NEAREST), 0
+
+
 def paint(prompt: str) -> tuple[Image.Image, int]:
+    if MODEL == "codex":
+        return paint_codex(prompt)
     from openai import OpenAI
     r = OpenAI(timeout=240, max_retries=2).images.generate(model=MODEL, prompt=prompt, size="1536x1024", quality="medium")
     return Image.open(io.BytesIO(base64.b64decode(r.data[0].b64_json))).convert("RGB"), r.usage.output_tokens if r.usage else 0

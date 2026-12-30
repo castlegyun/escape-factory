@@ -258,7 +258,7 @@ def _read(play, rid, cid):
     return (rid, cid) in play.seen
 
 
-def check_plan(p: GamePlan, max_rooms=5) -> list[str]:
+def check_plan(p: GamePlan, max_rooms=5, level="hard") -> list[str]:
     """워커를 띄우기 전에 방의 연결만 검사한다."""
     e, ids, items = [], [r.id for r in p.rooms], [i.id for i in p.items]
     if not 1 <= len(ids) <= max_rooms:
@@ -283,6 +283,8 @@ def check_plan(p: GamePlan, max_rooms=5) -> list[str]:
         e.append(f"탈출에 필요한데 아무 방도 주지 않는 물건: {', '.join(sorted(miss))}")
     if bad := [r.name for r in p.rooms if not 1 <= r.locks <= 3]:
         e.append("자물쇠 수가 1~3이 아닌 방: " + ", ".join(bad))
+    if level == "easy" and (bad := [r.name for r in p.rooms if r.locks != 1]):
+        e.append("쉬움에서는 방마다 자물쇠가 하나여야 한다: " + ", ".join(bad))
     if len(ids) > 1 and not p.final:
         e.append("방이 둘 이상이면 마지막 질문(final)이 있어야 한다")
     if p.final and (not 3 <= len(p.final.options) <= 4 or p.final.options.count(p.final.answer) != 1 or len(set(p.final.options)) != len(p.final.options)):
@@ -293,7 +295,7 @@ def check_plan(p: GamePlan, max_rooms=5) -> list[str]:
     return e
 
 
-def check_room(plan: GamePlan, rid: str, room: Room) -> list[str]:
+def check_room(plan: GamePlan, rid: str, room: Room, level="hard") -> list[str]:
     """방 하나를 따로 열어 검사한다."""
     e, by = [], {t.id: t for t in room.things}
     rp = next(r for r in plan.rooms if r.id == rid)
@@ -313,6 +315,9 @@ def check_room(plan: GamePlan, rid: str, room: Room) -> list[str]:
         if len(L.hints) != 3:
             e.append(f"{t.name}: 힌트는 3개여야 한다")
         if L.kind == "marks":
+            L.options.sort()        # 보기가 정답 순서로 놓여 있으면 추리하지 않고도 열린다. 늘 가나다순으로 놓는다
+            if L.options[:len(a)] == a:
+                L.options.reverse()
             if not (4 <= len(set(L.options)) == len(L.options) <= 6 and set(L.options) <= MARKS and 3 <= len(a) <= 4 and set(a) <= set(L.options)):
                 e.append(f"{t.name}: 무늬 다이얼은 정해진 무늬 4~6개를 보기로 두고 그 가운데 3~4개를 정답으로 해야 한다")
             if any(o.face and o.face.kind == "marks" and o.face.value == a for o in room.things):
@@ -354,6 +359,10 @@ def check_room(plan: GamePlan, rid: str, room: Room) -> list[str]:
         e.append("열 수 없는 자물쇠: " + ", ".join(stuck) + " (단서가 잠긴 곳 안에 있거나 서로 물려 있다)")
     if not p.cleared():
         e.append(f"끝까지 풀어도 {rp.gives} 를 얻지 못한다")
+    if level == "easy":
+        for t in room.things:
+            if t.lock and (len(t.lock.clues) > 2 or t.lock.kind in ("order", "marks") and len(t.lock.answer) > 3):
+                e.append(f"{t.name}: 쉬움에서는 단서가 되는 물체가 2개까지, 순서와 무늬는 3칸까지다")
     return e
 
 

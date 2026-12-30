@@ -99,6 +99,15 @@ def test_wrong_then_right_and_locked_room():
     assert p.escaped
 
 
+def test_marks_options_never_show_the_answer():
+    def f(d):
+        thing(d, "b", "safe")["lock"] = L("marks", ("노랑 해", "빨강 달", "초록 잎"), options=("노랑 해", "빨강 달", "초록 잎", "파랑 별"))
+    g = make(f)
+    assert check_game(g)["errors"] == {}
+    k = g.rooms["b"].things[1].lock
+    assert k.options[:3] != k.answer and len(k.options) == 4
+
+
 def test_marks_lock_and_picture():
     def f(d):
         thing(d, "b", "note")["face"] = dict(kind="marks", value=["노랑 해", "빨강 달", "파랑 별"])

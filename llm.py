@@ -45,8 +45,9 @@ class Meter(BaseCallbackHandler):
         if self.parent:
             self.parent._add(calls, i, o)
 
-    def on_chat_model_start(self, *a, **k):
-        _count_today()
+    def on_chat_model_start(self, *a, metadata=None, **k):
+        if (metadata or {}).get("ls_provider") != "cli":       # 하루 한도는 돈이 나가는 API 호출만 센다
+            _count_today()
         self._add(calls=1)
 
     def on_llm_end(self, response, **k):
@@ -59,6 +60,9 @@ class Meter(BaseCallbackHandler):
 
 @lru_cache
 def model(name: str):
+    if name.startswith("claude-cli:"):
+        from cli_model import CliChat
+        return CliChat(name_=name)
     if name.startswith("claude"):
         return init_chat_model(name, model_provider="anthropic", timeout=120, max_retries=3, max_tokens=4000)
     return init_chat_model(name, model_provider="openai", use_responses_api=True, timeout=180, max_retries=3)
