@@ -2,6 +2,8 @@
 
 한 문장을 쓰면 LangGraph 에이전트 팀이 브라우저에서 바로 하는 도트 방탈출 게임을 만듭니다. 설계와 비교 결과는 [REPORT.md](REPORT.md)에 있습니다.
 
+**바로 해 보기: https://castlegyun.github.io/escape-factory/** (설치 없이 폰에서도 됩니다)
+
 ## 실행
 
 Windows 11, Python 3.14에서 확인했습니다.
@@ -27,6 +29,7 @@ http://127.0.0.1:8130 을 엽니다. **만들어 둔 게임은 API 키 없이 �
 | `baseline.py` | 같은 조건의 단일 에이전트 |
 | `compare.py`, `blind.py` | 두 쪽을 견주고, 사람이 가린 채 해 볼 쌍을 만듭니다 |
 | `app.py`, `web/` | 데모 화면 |
+| `build_pages.py`, `docs/` | 서버 없이 하는 공개 페이지와 그것을 만드는 코드. 게임 규칙은 `web/local.js`로 옮겼고, 서버와 똑같이 답하는지 `tests/pages_browser.py`가 견줍니다 |
 | `art.py` | 도트 그림. 실패해도 게임은 이름표로 할 수 있습니다 |
 | `llm.py`, `cli_model.py` | 모델 연결, 호출 수 세기와 막기 |
 | `data/inputs.json` | 비교 입력과 사람이 나눠 본 분업 |
