@@ -10,7 +10,7 @@ from pathlib import Path
 
 from baseline import run_solo
 from game import Game, same
-from llm import Meter
+from llm import CallLimit, Meter
 from player import play_room
 from team import PlanFailed, pick_truth, run_team
 
@@ -41,12 +41,14 @@ def judge(o: dict) -> dict:
     return {"model": JUDGE, "rooms": rooms, "final": final, "usage": m.dict()}
 
 
-def team_run(prompt: str, level: str) -> dict:
+def team_run(prompt: str, level: str, budget: int) -> dict:
     """팀이 뼈대를 못 정하고 멈춘 것도 실패한 결과로 남긴다."""
     try:
-        return run_team(prompt, level=level)
+        return run_team(prompt, level=level, max_calls=budget)
     except PlanFailed as e:
         return {"game": None, "seconds": None, "total": e.usage, "result": {"escapable": False, "steps": 0, "errors": {"plan": [e.why]}}}
+    except CallLimit as e:
+        return {"game": None, "seconds": None, "total": e.usage, "result": {"escapable": False, "steps": 0, "errors": {"budget": [str(e)]}}}
 
 
 def asked(o: dict, want) -> str:
@@ -62,7 +64,7 @@ if __name__ == "__main__":
     prompt, budget = x["prompt"], x["budget"]
     key += "hard" * (level == "hard")
     with ThreadPoolExecutor(2) as ex:      # 예산이 서로 상관없으니 동시에 만든다
-        a = ex.submit(keep, f"{key}-{n}-team", lambda: team_run(prompt, level))
+        a = ex.submit(keep, f"{key}-{n}-team", lambda: team_run(prompt, level, budget))
         b = ex.submit(keep, f"{key}-{n}-solo", lambda: run_solo(prompt, budget, on_event=lambda t: print(t, flush=True), level=level))
     team, solo = a.result(), b.result()
     with ThreadPoolExecutor(2) as ex:

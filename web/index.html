@@ -81,7 +81,7 @@ function face(f){if(!f)return null;const v=f.value;let e;
  else{e=document.createElement('div');e.style.cssText='display:flex;gap:12px;flex-wrap:wrap;background:var(--night);padding:15px;max-width:228px;justify-content:center';v.forEach(m=>e.append(sym(m)))}
  e.setAttribute('role','img');return e}
 /* ── 첫 화면 ── */
-const EG=['할머니 다락방의 잠긴 서랍 하나','폐교에 갇혔다. 방송실, 과학실, 교장실을 거쳐 새벽 전에 나가야 한다','침몰하는 우주선. 의무 구역부터 도킹 구역까지 다섯 구역을 지나야 한다'];
+const EG=['동네 목욕탕의 잠긴 사물함 하나','고양이가 사장인 편의점에 밤새 갇혔다','폐교에 갇혔다. 방송실, 과학실, 교장실을 거쳐 새벽 전에 나가야 한다','침몰하는 우주선. 의무 구역부터 도킹 구역까지 다섯 구역을 지나야 한다'];
 $('.egs').innerHTML=EG.map(e=>`<button>${e}</button>`).join('');$$('.egs button').forEach(b=>b.onclick=()=>{$('#ask input').value=b.textContent;$('#ask input').focus()});
 async function home(){pair=null;show('home');ambient(0);history.replaceState(0,'','/');const g=await api('/api/games');$('#shelf').innerHTML=g.map(x=>`<div><img class="px pic" alt="" src="/art/${x.id}/${x.rooms[0].id}/room.png" onerror="this.style.visibility='hidden'"><div class="t"><span>${esc(x.title)}</span><span style="color:var(--dim)">방 ${x.rooms.length}개</span><div class="r"><button class="b go" data-g="${x.id}">시작</button>${x.record?`<button class="b" data-m="${x.id}">만든 과정 보기</button>`:''}</div></div></div>`).join('');$$('[data-g]').forEach(b=>b.onclick=()=>play(b.dataset.g));$$('[data-m]').forEach(b=>b.onclick=()=>replay(b.dataset.m))}
 $('#ask').onsubmit=async e=>{e.preventDefault();const p=e.target.p.value;try{const {game}=await api('/api/make',{prompt:p});watch(p);const es=new EventSource('/api/events/'+game);es.onmessage=m=>{const x=JSON.parse(m.data);feed(x);if(x.type=='done'||x.type=='error')es.close()}}catch(x){tell(x.message)}};

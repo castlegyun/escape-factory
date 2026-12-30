@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
 
 from game import Game, Play
-from llm import DailyLimit
+from llm import CallLimit, DailyLimit
 from team import run_team
 
 ROOT = Path(__file__).parent
@@ -23,6 +23,7 @@ GAMES.mkdir(parents=True, exist_ok=True)
 app = FastAPI()
 jobs: dict[str, dict] = {}
 plays: dict[str, dict] = {}
+BEST = "1230-122916"            # 첫 화면 맨 앞에 두는 대표 게임
 making = threading.Lock()       # 한 번에 한 판만 만든다
 
 
@@ -56,7 +57,7 @@ def make(a: Ask):
             for n, x in (("game", o["game"]), ("record", {**{k: v for k, v in o.items() if k != "art_dir"}, "events": j["events"]})):
                 (GAMES / gid / f"{n}.json").write_text(json.dumps(x, ensure_ascii=False), encoding="utf-8")
             tell({"type": "done", "game": gid, "seconds": o["seconds"], "total": o["total"]})
-        except DailyLimit as e:
+        except (CallLimit, DailyLimit) as e:
             tell({"type": "error", "text": str(e)})
         except Exception as e:
             print("제작 실패:", repr(e), flush=True)
@@ -95,7 +96,7 @@ def events(gid: str):
 @app.get("/api/games")
 def games():
     out = []
-    for f in sorted(GAMES.glob("*/game.json"), key=lambda f: f.stat().st_mtime, reverse=True):
+    for f in sorted(GAMES.glob("*/game.json"), key=lambda f: (f.parent.name == BEST, f.stat().st_mtime), reverse=True):
         if f.parent.name.startswith("blind-"):      # 가린 비교용 게임은 비교 화면에서만 연다
             continue
         p = json.loads(f.read_text(encoding="utf-8"))["plan"]

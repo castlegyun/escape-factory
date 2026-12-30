@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Annotated, Literal, TypedDict
 
-from langgraph.config import get_stream_writer
+from langgraph.config import get_config, get_stream_writer
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 from pydantic import BaseModel, Field
@@ -19,6 +19,7 @@ MAX_DRAFTS = 3      # 워커가 코드 검사를 보고 고쳐 내는 횟수
 PLAYERS = 3         # 방 하나를 따로 풀어 보는 플레이어 수
 PASS = 2            # 이만큼 풀면 통과
 MAX_REDO = 1        # 같은 방을 다시 맡기는 횟수
+MAX_CALLS = 120     # 게임 한 판에서 모델을 부르는 횟수 전부. 다섯 방 게임이 실제로 쓴 67번의 두 배에 조금 못 미친다
 
 RULES = f"""[게임 규칙]
 - 도트 그림으로 된 방을 옆에서 본 게임이다. 플레이어는 방 안의 물체를 눌러 살펴보고, 자물쇠를 풀고, 물건을 얻는다.
@@ -157,7 +158,7 @@ class Job:
     """노드 하나가 한 일의 시작, 끝, 호출 수를 남기고 화면에 알린다."""
 
     def __init__(self, who, room=None, turn=1):
-        self.m, self.w = Meter(), get_stream_writer()
+        self.m, self.w = Meter(get_config()["configurable"]["run"]), get_stream_writer()      # 노드마다 세고, 한 판 전체로도 센다
         self.info = {"who": who, "room": room, "turn": turn, "start": time.time()}
         self.w({"type": "start", **self.info})
 
@@ -360,10 +361,10 @@ def build():
     return b.compile()
 
 
-def run_team(prompt: str, maker=MAKER, player=PLAYER, on_event=lambda e: None, art_dir="", level="easy") -> dict:
+def run_team(prompt: str, maker=MAKER, player=PLAYER, on_event=lambda e: None, art_dir="", level="easy", max_calls=MAX_CALLS) -> dict:
     t0, out = time.time(), None
     start = {"prompt": prompt[:200], "level": level, "maker": maker, "player": player, "art_dir": str(art_dir), "arts": [], "drafts": [], "tests": [], "reviews": [], "spans": [], "usage": []}
-    for mode, x in build().stream(start, stream_mode=["custom", "values"]):
+    for mode, x in build().stream(start, {"configurable": {"run": Meter(limit=max_calls)}}, stream_mode=["custom", "values"]):
         if mode == "custom":
             on_event(x)
         else:

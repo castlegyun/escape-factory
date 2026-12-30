@@ -147,3 +147,19 @@ def test_empty_inside_is_reported():
 def test_same_ignores_quotes():
     from game import same
     assert same("내 탈출 훈련을 하려고", "“내 탈출 훈련을 하려고”") and not same("보물을 숨기려고", "나를 벌주려고")
+
+
+def test_call_limit_holds_when_called_at_once():
+    from concurrent.futures import ThreadPoolExecutor
+    from llm import CallLimit, Meter
+    run = Meter(limit=20)
+
+    def one(_):
+        try:
+            Meter(run).on_chat_model_start(metadata={"ls_provider": "cli"})
+            return True
+        except CallLimit:
+            return False
+    with ThreadPoolExecutor(16) as ex:
+        assert sum(ex.map(one, range(200))) == 20
+    assert run.calls == 20
