@@ -1,0 +1,11 @@
+ 18.5초 기획  1차 호출 1 | 교실(자물쇠 1, 필요 []) / 보건실(자물쇠 1, 필요 []) / 방송실(자물쇠 1, 필요 ['class_schedule_card', 'emergency_battery'])
+ 15.6초 워커 nurses_office 1차 호출 1 | 검사 1번 통과
+ 26.7초 워커 broadcast_room 1차 호출 1 | 검사 1번 통과
+ 28.4초 워커 classroom 1차 호출 1 | 검사 1번 통과
+  6.3초 플레이어 classroom 1차 호출 9 | 3/3명 풀이, 오답 []
+  6.5초 플레이어 nurses_office 1차 호출 9 | 3/3명 풀이, 오답 []
+  9.3초 플레이어 broadcast_room 1차 호출 12 | 3/3명 풀이, 오답 []
+  0.0초 점검  1차 호출 0 | classroom:ok(players) 3명 중 3명이 풀었다 | nurses_office:ok(players) 3명 중 3명이 풀었다 | broadcast_room:ok(players) 3명 중 3명이 풀었다
+ 10.2초 종합  1차 호출 1 | {'escapable': True, 'steps': 17, 'errors': {}, 'synth': '묶은 글을 씀', 'stuck': []}
+gpt-5.6-terra 66.3 초 {'calls': 35, 'tokens_in': 42265, 'tokens_out': 8708}
+exit 0

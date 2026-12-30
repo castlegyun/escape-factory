@@ -1,0 +1,7 @@
+ 11.5초 기획  1차 호출 1 | 할머니 댁 다락방(자물쇠 1, 필요 [])
+ 27.6초 워커 attic 1차 호출 1 | 검사 1번 통과
+  7.7초 플레이어 attic 1차 호출 9 | 3/3명 풀이, 오답 []
+  0.0초 점검  1차 호출 0 | attic:ok(players) 3명 중 3명이 풀었다
+  6.1초 종합  1차 호출 1 | {'escapable': True, 'steps': 8, 'errors': {}, 'synth': '묶은 글을 씀', 'stuck': []}
+gpt-5.6-terra 52.8 초 {'calls': 12, 'tokens_in': 14723, 'tokens_out': 3198}
+exit 0
