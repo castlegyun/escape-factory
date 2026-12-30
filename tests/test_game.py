@@ -163,3 +163,10 @@ def test_call_limit_holds_when_called_at_once():
     with ThreadPoolExecutor(16) as ex:
         assert sum(ex.map(one, range(200))) == 20
     assert run.calls == 20
+
+
+def test_error_tells_what_to_do():
+    from app import why
+    assert "한도" in why(RuntimeError("Your API key has reached its configured spend limit"))
+    assert ".env" in why(RuntimeError("Missing credentials. Please pass an `api_key`"))
+    assert "한 번 더" in why(RuntimeError("boom"))

@@ -37,6 +37,16 @@ class Ask(BaseModel):
     prompt: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=200)]      # 공백만 넣으면 만들지 않는다
 
 
+def why(e: Exception) -> str:
+    """화면에 보일 까닭. 사용자가 고칠 수 있는 것은 무엇을 할지 알려 준다."""
+    t = str(e).lower()
+    if "spend limit" in t or "insufficient_quota" in t or "credit balance" in t:
+        return "API 키의 사용 금액 한도에 닿아 멈췄습니다. 한도를 늘린 뒤에 다시 만들어 주세요."
+    if "credentials" in t or "api_key" in t or "authentication" in t:
+        return "API 키가 없거나 맞지 않습니다. .env 파일에 키를 넣고 서버를 다시 켜 주세요. 만들어 둔 게임은 키 없이 할 수 있습니다."
+    return "만드는 중에 문제가 생겼습니다. 한 번 더 눌러 주세요."
+
+
 @app.post("/api/make")
 def make(a: Ask):
     if not making.acquire(blocking=False):
@@ -61,8 +71,7 @@ def make(a: Ask):
             tell({"type": "error", "text": str(e)})
         except Exception as e:
             print("제작 실패:", repr(e), flush=True)
-            limit = "spend limit" in str(e) or "insufficient_quota" in str(e)
-            tell({"type": "error", "text": "API 키의 사용 금액 한도에 닿아 멈췄습니다. 한도를 늘린 뒤에 다시 만들어 주세요." if limit else "만드는 중에 문제가 생겼습니다. 한 번 더 눌러 주세요."})
+            tell({"type": "error", "text": why(e)})
         finally:
             making.release()
 
