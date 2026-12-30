@@ -183,6 +183,8 @@ class Play:
             return "잠긴 것이 아닙니다."
         if (rid, tid) in self.opened:
             return "이미 열었습니다."
+        if t.lock.kind in ("number", "word"):       # AI 는 1117 을 1, 1, 1, 7 로 나눠 넣기도 한다. 이어 붙여 같으면 맞은 것이다
+            given = ["".join(given)]
         if [norm(x) for x in given] != [norm(x) for x in t.lock.answer]:
             self.wrong.append((rid, tid, ", ".join(given)))
             return f"맞지 않습니다. {t.lock.wrong}"

@@ -103,7 +103,7 @@ function feed(e){if(e.at!=null&&M.fixed)M.now=e.at;const k=e.who+(e.room||'')+e.
  if(e.test){st(`AI 3명 가운데 ${e.test.solved}명이 탈출했습니다`);S.el.classList.add(e.test.solved>=2?'ok':'bad');setTimeout(()=>people(v,0),1500)}
  if(e.reviews)for(const r of e.reviews)if(r.cause!='ok'){const s=M.site[r.room],d=document.createElement('div');d.innerHTML=`<details><summary>${r.redo?'점검: 다시 맡깁니다':'점검: 이대로 둡니다'}</summary><pre>${esc(r.reason)}</pre></details>`;$('.more',s.el).append(d)}
  if(e.type=='start'&&e.who=='종합')say('방들을 한 이야기로 묶고, 그림을 그리고 있습니다.');
- if(e.type=='done'){M.gid=e.game;clearInterval(mt);M.now=e.at??M.now;bars();dress();say(`${Math.round(e.seconds)}초 만에 완성했습니다. AI를 ${e.total.calls}번 불렀습니다.`);const b=document.createElement('button');b.className='b go';b.textContent='들어가기';b.style.marginLeft='24px';b.onclick=()=>play(M.gid);$('#mnow').append(b)}
+ if(e.type=='done'){M.gid=e.game;clearInterval(mt);M.now=e.at??M.now;bars();dress();say(`${Math.round(e.seconds)}초 만에 완성했습니다. AI를 ${e.total.calls}번 불렀습니다.${e.weak?.length?` 다만 ${e.weak.join(', ')}은(는) 단서가 헷갈릴 수 있습니다.`:''}`);const b=document.createElement('button');b.className='b go';b.textContent='들어가기';b.style.marginLeft='24px';b.onclick=()=>play(M.gid);$('#mnow').append(b)}
  if(e.type=='error'){clearInterval(mt);say(e.text)}bars()}
 const pos=(S,i)=>{const t=S.things[i],g=S.things.filter(x=>x.spot==t.spot);return (g.indexOf(t)+.5)/g.length*100};
 function people(v,n,c=''){$$('.pl,.bub',v).forEach(x=>x.remove());for(let i=0;i<n;i++){const p=new Image;p.src='/hero/'+(c?'back':'front')+'.png';p.className=`px pl p${i} ${c}`;p.style.left=n==1?'45%':20+i*28+'%';v.append(p)}}

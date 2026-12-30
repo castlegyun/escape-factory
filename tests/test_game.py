@@ -170,3 +170,37 @@ def test_error_tells_what_to_do():
     assert "한도" in why(RuntimeError("Your API key has reached its configured spend limit"))
     assert ".env" in why(RuntimeError("Missing credentials. Please pass an `api_key`"))
     assert "한 번 더" in why(RuntimeError("boom"))
+
+
+def test_only_escapable_games_are_served(monkeypatch, tmp_path):
+    """탈출할 수 없으면 저장하지 않고 까닭을 말한다. 탈출은 되지만 단서가 약한 방은 이름을 알린다."""
+    import json, time
+    from pathlib import Path
+    from fastapi.testclient import TestClient
+    import app
+    game = json.loads((Path(app.ROOT) / "output/games" / app.BEST / "game.json").read_text(encoding="utf-8"))
+    (tmp_path / "state").mkdir(); monkeypatch.setattr(app, "ROOT", tmp_path); monkeypatch.setattr(app, "GAMES", tmp_path)
+    room = game["plan"]["rooms"][0]
+
+    def last(result):
+        monkeypatch.setattr(app, "run_team", lambda *a, **k: {"game": game, "seconds": 1, "total": {"calls": 1}, "result": result})
+        c = TestClient(app.app); gid = c.post("/api/make", json={"prompt": "시험"}).json()["game"]
+        e = json.loads([x for x in c.get(f"/api/events/{gid}").text.splitlines() if x.startswith("data:")][-1][5:])
+        saved = (tmp_path / gid / "game.json").exists(); time.sleep(1.1)      # 게임 번호가 초 단위라 겹치지 않게
+        return e, saved
+    e, saved = last({"escapable": False, "stuck": [], "errors": {room["id"]: ["열쇠가 없다"]}})
+    assert e["type"] == "error" and "탈출할 수 없어" in e["text"] and not saved
+    e, saved = last({"escapable": True, "stuck": [room["id"]], "errors": {}})
+    assert e["type"] == "done" and e["weak"] == [room["name"]] and saved
+    e, saved = last({"escapable": True, "stuck": [], "errors": {}})
+    assert e["weak"] == [] and saved
+
+
+def test_number_split_into_digits_is_right():
+    import json
+    from pathlib import Path
+    from game import Game, Play
+    g = Game.model_validate_json((Path(__file__).parent.parent / "output/games/1230-122916/game.json").read_text(encoding="utf-8"))
+    t = next(t for t in g.rooms["counter"].things if t.lock)
+    assert not Play(g).answer("counter", t.id, list("1116")).startswith("열렸습니다")
+    assert Play(g).answer("counter", t.id, list("1117")).startswith("열렸습니다")

@@ -63,10 +63,15 @@ def make(a: Ask):
     def work():
         try:
             o = run_team(a.prompt, on_event=tell, art_dir=GAMES / gid)
+            res, names = o["result"], {r["id"]: r["name"] for r in o["game"]["plan"]["rooms"]}
+            if not res["escapable"]:        # 끝까지 풀 수 없는 게임은 내놓지 않는다
+                (ROOT / "state" / f"failed-{gid}.json").write_text(json.dumps(o, ensure_ascii=False, default=str), encoding="utf-8")
+                return tell({"type": "error", "text": "만든 게임을 검사하니 끝까지 탈출할 수 없어 내놓지 않았습니다. 다시 만들어 주세요."})
+            weak = [names[i] for i in names if i in res["stuck"] or i in res["errors"]]
             (GAMES / gid).mkdir(exist_ok=True)
             for n, x in (("game", o["game"]), ("record", {**{k: v for k, v in o.items() if k != "art_dir"}, "events": j["events"]})):
                 (GAMES / gid / f"{n}.json").write_text(json.dumps(x, ensure_ascii=False), encoding="utf-8")
-            tell({"type": "done", "game": gid, "seconds": o["seconds"], "total": o["total"]})
+            tell({"type": "done", "game": gid, "seconds": o["seconds"], "total": o["total"], "weak": weak})
         except (CallLimit, DailyLimit) as e:
             tell({"type": "error", "text": str(e)})
         except Exception as e:
@@ -128,6 +133,8 @@ COMPARE = ROOT / "output" / "compare"
 
 def pair_file(pair: str) -> Path:
     f = COMPARE / f"{pair}-blind.json"
+    if not f.exists():
+        f = COMPARE / "pilot" / f.name      # 지침을 고치기 전에 해 본 쌍
     if not re.fullmatch(r"[a-z]{1,20}-\d", pair) or not f.exists():
         raise HTTPException(404, "그런 비교가 없습니다.")
     return f
