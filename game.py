@@ -258,6 +258,22 @@ def _read(play, rid, cid):
     return (rid, cid) in play.seen
 
 
+LONG = {"look": 55, "inside": 65, "question": 40, "intro": 70, "reveals": 65, "story": 110, "ending": 120}      # 화면 글의 글자 수 한도
+
+
+def too_long(*pairs) -> list[str]:
+    """(어디, 종류, 글)을 받아 한도를 넘은 것을 알려 준다. 만드는 동안에만 검사한다. 사람이 길고 어렵다고 한 뒤에 넣었다."""
+    return [f"{where}의 {k} 가 {len(text)}자다. {LONG[k]}자 안으로 줄여라. 단서는 남기고 꾸미는 말을 뺀다" for where, k, text in pairs if len(text or "") > LONG[k]]
+
+
+def long_plan(p: GamePlan) -> list[str]:
+    return too_long(("게임", "story", p.story), ("게임", "ending", p.ending), *((r.name, "reveals", r.reveals) for r in p.rooms))
+
+
+def long_room(r: Room) -> list[str]:
+    return too_long(("방", "intro", r.intro), *((t.name, k, v) for t in r.things for k, v in (("look", t.look), ("inside", t.inside), ("question", t.lock.question if t.lock else ""))))
+
+
 def check_plan(p: GamePlan, max_rooms=5, level="hard") -> list[str]:
     """워커를 띄우기 전에 방의 연결만 검사한다."""
     e, ids, items = [], [r.id for r in p.rooms], [i.id for i in p.items]

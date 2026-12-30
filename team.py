@@ -10,7 +10,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 from pydantic import BaseModel, Field
 
-from game import Game, GamePlan, Room, check_game, check_plan, check_room
+from game import LONG, Game, GamePlan, Room, check_game, check_plan, check_room, long_plan, long_room, too_long
 from llm import MAKER, PLAYER, Meter, ask
 from player import play_room
 
@@ -20,14 +20,15 @@ PLAYERS = 3         # 방 하나를 따로 풀어 보는 플레이어 수
 PASS = 2            # 이만큼 풀면 통과
 MAX_REDO = 1        # 같은 방을 다시 맡기는 횟수
 
-RULES = """[게임 규칙]
+RULES = f"""[게임 규칙]
 - 도트 그림으로 된 방을 옆에서 본 게임이다. 플레이어는 방 안의 물체를 눌러 살펴보고, 자물쇠를 풀고, 물건을 얻는다.
 - 자물쇠는 number(숫자 2~6자리), word(낱말 10자 이하), order(섞인 보기 3~6개를 순서대로), marks(색 무늬 다이얼 3~4개) 네 가지다.
 - art 에는 단서의 답이 될 그림(시곗바늘, 무늬, 개수)을 적지 않는다. 그런 것은 face 와 look 에만 둔다.
 - 글로 된 단서 말고 눈으로 보는 단서(face)도 있다: 멈춘 시계, 동그라미 친 달력, 색 무늬.
 - 자물쇠의 단서는 같은 방의 다른 물체에 둔다. 단서는 그 자물쇠를 열기 전에 볼 수 있어야 한다.
 - 방을 하나 풀 때마다 수첩에 사건의 조각(reveals)이 적힌다. 마지막 문은 조각을 모두 모아야 답할 수 있는 질문(final)을 던진다.
-- 물건을 합치거나 부수는 행동은 없다."""
+- 물건을 합치거나 부수는 행동은 없다.
+- 화면의 글은 짧고 쉽다. 한 문장에 한 가지만, 초등학생도 아는 낱말로 쓴다. 같은 사실을 다른 곳에서 되풀이하지 않는다. 글자 수 한도: look {LONG["look"]}, inside {LONG["inside"]}, question {LONG["question"]}, intro {LONG["intro"]}, reveals {LONG["reveals"]}, story {LONG["story"]}, ending {LONG["ending"]}."""
 
 PLAN_PROMPT = f"""너는 방탈출 게임 제작팀의 코디네이터다. 한 문장을 받아 "한 판 더 하고 싶은" 게임의 뼈대를 짠다. 방마다 워커 한 명이 따로 만든다.
 {RULES}
@@ -57,6 +58,7 @@ WORKER_PROMPT = f"""너는 방탈출 게임 제작팀의 워커다. 맡은 방 �
 - 화면에 없는 지식이나 짐작이 필요하면 안 된다. how 에 적은 풀이의 근거는 모두 look, face, question, inside 에 있어야 한다.
 - 정답을 그대로 적지 않는다. 긴 계산은 시키지 않는다. 자물쇠 하나를 2~3분 안에 풀 수 있어야 한다.
 - marks 와 order 는 순서를 알려 주는 흔적과, 누가 어느 것인지 알려 주는 흔적을 서로 다른 물체에 둔다. marks 의 보기에는 색이 같거나 모양이 같은 것을 섞어 한쪽만 봐서는 못 풀게 한다.
+- 무늬를 단서로 쓰면 무늬 하나하나가 누구 것인지, 무엇의 것인지 look 이나 같은 물체의 글에 이름으로 적는다("해바라기 화분에는 별"). 놓인 자리나 색만으로 짐작하게 하지 않는다.
 - marks 자물쇠는 무늬의 순서를 추리하게 한다. 예: 인물마다 자기 무늬가 있고, 사건이 일어난 순서대로 무늬를 맞춘다.
 [좋은 퍼즐의 모양. 방식만 배우고 그대로 베끼지 않는다]
 - 뜻이 바뀐다: 식탁에 수저가 네 벌인데 의자 하나만 먼지가 두껍다. 생일 케이크의 이름과 견주면, 아무도 앉지 않은 자리가 누구 것인지 알게 된다.
@@ -165,7 +167,7 @@ def plan(s: State):
     msgs, picks = [{"role": "user", "content": s["prompt"]}], []
     for _ in range(MAX_DRAFTS):
         p = ask(s["maker"], PLAN_PROMPT + LEVEL[s["level"]], msgs, GamePlan, j.m)
-        errs = check_plan(p, MAX_ROOMS, s["level"])
+        errs = check_plan(p, MAX_ROOMS, s["level"]) + long_plan(p)
         if p.final and not errs:       # 워커를 부르기 전에 마지막 질문부터 풀어 본다
             got = pick_truth(p, s["player"], j.m)
             picks.append({"answer": p.final.answer, "picks": got})
@@ -207,7 +209,7 @@ def worker(s: dict):
     room, errs, history = None, ["만들지 못했다"], []
     for _ in range(MAX_DRAFTS):
         room = ask(s["maker"], WORKER_PROMPT + LEVEL[s["level"]], msgs, Room, j.m)
-        errs = check_room(p, r.id, room, s["level"])
+        errs = check_room(p, r.id, room, s["level"]) + long_room(room)
         history.append(errs)
         if not errs:
             break
@@ -275,7 +277,7 @@ def review(s: State):
 
 POLISH_PROMPT = """너는 방탈출 게임 제작팀의 코디네이터다. 따로 만든 방들을 한 이야기로 묶는다.
 - 시작하는 글, 방에 들어서는 글, 끝나는 글만 다시 쓴다. 방에서 방으로 이야기가 이어지게 한다.
-- 물체의 글과 퍼즐은 고칠 수 없다. 자물쇠의 정답, 푸는 방법, 마지막 질문의 답을 흘리지 않는다(끝나는 글은 답을 밝혀도 된다). 짧고 생생하게 쓴다. 방에 없는 물체를 있다고 쓰지 않는다."""
+- 물체의 글과 퍼즐은 고칠 수 없다. 자물쇠의 정답, 푸는 방법, 마지막 질문의 답을 흘리지 않는다(끝나는 글은 답을 밝혀도 된다). 짧고 쉬운 낱말로 쓴다(story 110자, ending 120자, intro 하나에 70자까지). 방에 없는 물체를 있다고 쓰지 않는다."""
 
 
 def artist(s: dict):
@@ -313,6 +315,8 @@ def synthesize(s: State):
     text = p.story + p.ending + "".join(p.intros)
     if any(a in text for a in answers) or check_game(new) != before:      # 묶다가 정답을 흘리거나 게임이 바뀌면 묶기 전 글로 되돌린다
         new, kept = g, "정답이 새어 묶기 전 글로 되돌림"
+    elif too_long(("", "story", p.story), ("", "ending", p.ending), *(("", "intro", t) for t in p.intros)):
+        new, kept = g, "글이 길어져 묶기 전 글로 되돌림"
     last = {t["room"]: t for t in s["tests"]}
     stuck = [i for i in (r.id for r in g.plan.rooms) if i not in last or last[i]["turn"] != latest(s)[i]["turn"]
              or (last[i]["solved"] < PASS and [n for n in s["reviews"] if n["room"] == i][-1]["cause"] == "clue")]

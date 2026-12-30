@@ -7,7 +7,7 @@ from langchain.agents import create_agent
 from langchain.agents.middleware import before_model
 from langchain_core.tools import tool
 
-from game import Game, GamePlan, Room, check_game, check_plan, check_room
+from game import Game, GamePlan, Room, check_game, check_plan, check_room, long_plan, long_room
 from llm import MAKER, PLAYER, Meter, model
 from player import MAX_TURNS, play_room
 from team import LEVEL, MAX_ROOMS, PLAN_PROMPT, PLAYERS, WORKER_PROMPT, pick_truth
@@ -40,7 +40,7 @@ def run_solo(prompt: str, budget: int, maker=MAKER, player=PLAYER, on_event=lamb
     def save_plan(plan: GamePlan) -> str:
         """게임의 뼈대를 낸다. 다시 내면 앞의 것을 바꾼다."""
         with lock:
-            errs = check_plan(plan, MAX_ROOMS, level)
+            errs = check_plan(plan, MAX_ROOMS, level) + long_plan(plan)
             if not errs:
                 s["plan"] = plan
                 s["rooms"] = {k: v for k, v in s["rooms"].items() if k in {r.id for r in plan.rooms}}
@@ -52,7 +52,7 @@ def run_solo(prompt: str, budget: int, maker=MAKER, player=PLAYER, on_event=lamb
         with lock:
             if not s["plan"] or room_id not in {r.id for r in s["plan"].rooms}:
                 return back(f"방 {room_id}", "뼈대에 없는 방이다.")
-            errs = check_room(s["plan"], room_id, room, level)
+            errs = check_room(s["plan"], room_id, room, level) + long_room(room)
             s["rooms"][room_id] = room
             return back(f"방 {room_id}", "통과했다." if not errs else "걸렸다.\n- " + "\n- ".join(errs), content=room.model_dump())
 

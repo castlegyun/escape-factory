@@ -1,0 +1,524 @@
+{
+ "prompt": "할머니 다락방의 잠긴 서랍 하나",
+ "level": "easy",
+ "maker": "gpt-5.6-terra",
+ "player": "gpt-5.6-luna",
+ "budget": 40,
+ "seconds": 109.4,
+ "total": {
+  "calls": 26,
+  "tokens_in": 91811,
+  "tokens_out": 8202
+ },
+ "game": {
+  "plan": {
+   "pitches": [
+    "낡은 서랍은 할머니가 숨긴 유산처럼 보인다. 하지만 안에는 어린 손녀가 잃어버린 용기를 되찾게 하려 준비한 작은 무대의 마지막 물건이 있고, 미안함이 따뜻함으로 바뀐다.",
+    "다락방의 서랍은 밤마다 스스로 잠기는 저주 물건처럼 보인다. 사실 할머니는 미래의 손녀에게 보낼 작별 선물을 숨겼고, 무서움 끝에 깊은 그리움이 남는다.",
+    "서랍 속 보물은 대단한 보석일 듯하다. 사실 할머니가 동네 장기자랑에서 쓸 우스운 가짜 왕관을 손녀에게 물려주려 했고, 둘의 장난이 웃음을 남긴다."
+   ],
+   "chosen": "첫 번째 이야기로 고른다. 잠긴 서랍이 유산이 아니라, 할머니가 손녀에게 건넨 용기라는 뒤집힘이 다정하고 한 판 더 보고 싶게 만든다.",
+   "title": "별빛 서랍",
+   "story": "다락방에서 할머니의 작은 서랍이 잠겨 버렸다. 뚜껑 위 사진 속 어린 네가 웃고 있다. 할머니가 남긴 말은 하나뿐이다. “무대에 오를 때, 네가 고른 것을 찾아.”",
+   "goal": "서랍을 열어 할머니가 남긴 별빛 브로치를 꺼낸다.",
+   "items": [
+    {
+     "id": "star_brooch",
+     "name": "별빛 브로치"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "attic",
+     "name": "할머니 다락방",
+     "brief": "① 먼지 난 다락방의 잠긴 서랍은 숨긴 보물처럼 보인다.\n② 공연 사진의 손녀 이름과 인형의 소품 이름을 견주면, 서랍이 묻는 무대 이름을 안다.\n③ 서랍을 열면 별 브로치는 할머니가 손녀의 첫 무대를 위해 달아 준 물건으로 다시 보인다.\n주인인 할머니는 뜨개질할 때마다 이 브로치를 아꼈고, 손녀가 겁내던 무대에 올려 보냈다. 자물쇠는 word로 그 무대에서 손녀가 맡은 배역을 묻는다.",
+     "needs": [],
+     "gives": "star_brooch",
+     "locks": 1,
+     "reveals": "할머니는 겁먹은 손녀의 첫 무대 날, 별 브로치를 직접 달아 주었다.",
+     "scene": "A low wooden attic with slanted plaster walls, a dark plank floor, a small round window, and soft moonlight."
+    }
+   ],
+   "exit_needs": [
+    "star_brooch"
+   ],
+   "final": null,
+   "ending": "브로치를 손에 쥐자, 사진 속 할머니가 윙크하는 듯하다. 너는 먼지를 털고 다락방 문을 연다. 오늘은 네가 먼저 무대에 설 차례다."
+  },
+  "rooms": {
+   "attic": {
+    "intro": "낮은 천장에 먼지가 내려앉았다. 창문으로 달빛이 든다. 작은 서랍만 반짝이며 잠겨 있다.",
+    "things": [
+     {
+      "id": "stage_photo",
+      "name": "무대 사진",
+      "art": "a faded paper photograph in a thin brass frame, a smiling child silhouette, curled corners, dusty glass",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 별"
+       ]
+      },
+      "look": "어린 지우가 무대에서 환하게 웃는다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "costume_rack",
+      "name": "인형 옷걸이",
+      "art": "a tiny wooden rack, three cloth hats, red blue and yellow fabric, a loose ribbon",
+      "spot": "wall",
+      "face": null,
+      "look": "노랑 별은 하늘 친구다. 할머니는 하늘 친구 끝에 늘 님을 붙였다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "locked_drawer",
+      "name": "작은 서랍",
+      "art": "a small walnut drawer chest, round brass knob, keyhole plate, carved flower corners",
+      "spot": "floor",
+      "face": null,
+      "look": "손잡이에는 할머니 손때가 남았다.",
+      "lock": {
+       "kind": "word",
+       "question": "지우가 맡은 배역 이름을 넣어라.",
+       "options": [],
+       "clues": [
+        "stage_photo",
+        "costume_rack"
+       ],
+       "how": "무대 사진에서 지우의 노랑 별을 본다. 인형 옷걸이에서 노랑 별이 하늘 친구이고, 할머니가 그 이름 끝에 님을 붙였음을 안다. 배역 이름은 별님이다.",
+       "answer": [
+        "별님"
+       ],
+       "hints": [
+        "무대 사진과 인형 옷걸이를 보세요.",
+        "사진의 노랑 별이 옷걸이의 하늘 친구와 같습니다.",
+        "하늘 친구 이름에 할머니가 붙이던 말을 더하세요."
+       ],
+       "wrong": "서랍 안에서 작은 방울이 딸랑 울린다."
+      },
+      "inside": "별 브로치 아래에 할머니의 짧은 쪽지가 있다. “네 빛은 늘 여기 있었단다.”",
+      "hidden_in": null,
+      "item": "star_brooch"
+     },
+     {
+      "id": "rocking_chair",
+      "name": "흔들 의자",
+      "art": "an old oak rocking chair, a knitted green shawl, worn armrests, one loose wooden spindle",
+      "spot": "floor",
+      "face": null,
+      "look": "할머니는 이 의자에서 노래를 흥얼거렸다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "button_tin",
+      "name": "단추 통",
+      "art": "a round blue tin, scattered pearl buttons, a bent metal lid, a small red thread spool",
+      "spot": "floor",
+      "face": null,
+      "look": "큰 단추 하나는 늘 행운 단추라 불렸다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "wool_basket",
+      "name": "털실 바구니",
+      "art": "a woven straw basket, purple and cream yarn balls, two knitting needles, a frayed handle",
+      "spot": "floor",
+      "face": null,
+      "look": "보라 털실 끝이 바닥까지 길게 늘어졌다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  }
+ },
+ "result": {
+  "escapable": true,
+  "steps": 8,
+  "errors": {}
+ },
+ "log": [
+  {
+   "at": 15.3,
+   "do": "뼈대",
+   "got": "통과했다.",
+   "content": {
+    "pitches": [
+     "낡은 서랍은 할머니가 숨긴 유산처럼 보인다. 하지만 안에는 어린 손녀가 잃어버린 용기를 되찾게 하려 준비한 작은 무대의 마지막 물건이 있고, 미안함이 따뜻함으로 바뀐다.",
+     "다락방의 서랍은 밤마다 스스로 잠기는 저주 물건처럼 보인다. 사실 할머니는 미래의 손녀에게 보낼 작별 선물을 숨겼고, 무서움 끝에 깊은 그리움이 남는다.",
+     "서랍 속 보물은 대단한 보석일 듯하다. 사실 할머니가 동네 장기자랑에서 쓸 우스운 가짜 왕관을 손녀에게 물려주려 했고, 둘의 장난이 웃음을 남긴다."
+    ],
+    "chosen": "첫 번째 이야기로 고른다. 잠긴 서랍이 유산이 아니라, 할머니가 손녀에게 건넨 용기라는 뒤집힘이 다정하고 한 판 더 보고 싶게 만든다.",
+    "title": "별빛 서랍",
+    "story": "다락방에서 할머니의 작은 서랍이 잠겨 버렸다. 뚜껑 위 사진 속 어린 네가 웃고 있다. 할머니가 남긴 말은 하나뿐이다. “무대에 오를 때, 네가 고른 것을 찾아.”",
+    "goal": "서랍을 열어 할머니가 남긴 별빛 브로치를 꺼낸다.",
+    "items": [
+     {
+      "id": "star_brooch",
+      "name": "별빛 브로치"
+     }
+    ],
+    "rooms": [
+     {
+      "id": "attic",
+      "name": "할머니 다락방",
+      "brief": "① 먼지 난 다락방의 잠긴 서랍은 숨긴 보물처럼 보인다.\n② 공연 사진의 손녀 이름과 인형의 소품 이름을 견주면, 서랍이 묻는 무대 이름을 안다.\n③ 서랍을 열면 별 브로치는 할머니가 손녀의 첫 무대를 위해 달아 준 물건으로 다시 보인다.\n주인인 할머니는 뜨개질할 때마다 이 브로치를 아꼈고, 손녀가 겁내던 무대에 올려 보냈다. 자물쇠는 word로 그 무대에서 손녀가 맡은 배역을 묻는다.",
+      "needs": [],
+      "gives": "star_brooch",
+      "locks": 1,
+      "reveals": "할머니는 겁먹은 손녀의 첫 무대 날, 별 브로치를 직접 달아 주었다.",
+      "scene": "A low wooden attic with slanted plaster walls, a dark plank floor, a small round window, and soft moonlight."
+     }
+    ],
+    "exit_needs": [
+     "star_brooch"
+    ],
+    "final": null,
+    "ending": "브로치를 손에 쥐자, 사진 속 할머니가 윙크하는 듯하다. 너는 먼지를 털고 다락방 문을 연다. 오늘은 네가 먼저 무대에 설 차례다."
+   }
+  },
+  {
+   "at": 37.4,
+   "do": "방 attic",
+   "got": "걸렸다.\n- 작은 서랍: 정답이 '인형 옷걸이'의 글에 그대로 적혀 있다",
+   "content": {
+    "intro": "낮은 천장에 먼지가 내려앉았다. 창문으로 달빛이 든다. 작은 서랍만 반짝이며 잠겨 있다.",
+    "things": [
+     {
+      "id": "stage_photo",
+      "name": "무대 사진",
+      "art": "a faded paper photograph in a thin brass frame, a smiling child silhouette, curled corners, dusty glass",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 별"
+       ]
+      },
+      "look": "어린 지우가 무대에서 환하게 웃는다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "costume_rack",
+      "name": "인형 옷걸이",
+      "art": "a tiny wooden rack, three cloth hats, red blue and yellow fabric, a loose ribbon",
+      "spot": "wall",
+      "face": null,
+      "look": "노랑 별은 별님 모자에만 달린다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "locked_drawer",
+      "name": "작은 서랍",
+      "art": "a small walnut drawer chest, round brass knob, keyhole plate, carved flower corners",
+      "spot": "floor",
+      "face": null,
+      "look": "손잡이에는 할머니 손때가 남았다.",
+      "lock": {
+       "kind": "word",
+       "question": "지우가 맡은 배역 이름을 넣어라.",
+       "options": [],
+       "clues": [
+        "stage_photo",
+        "costume_rack"
+       ],
+       "how": "무대 사진의 노랑 별을 본다. 인형 옷걸이에서 노랑 별이 달린 모자가 별님 것임을 확인한다. 지우의 배역은 별님이다.",
+       "answer": [
+        "별님"
+       ],
+       "hints": [
+        "무대 사진과 인형 옷걸이를 보세요.",
+        "사진의 무늬와 모자에 달린 무늬를 견주세요.",
+        "노랑 별이 가리키는 배역 이름을 넣으세요."
+       ],
+       "wrong": "서랍 안에서 작은 방울이 딸랑 울린다."
+      },
+      "inside": "별 브로치 아래에 할머니의 짧은 쪽지가 있다. “네 빛은 늘 여기 있었단다.”",
+      "hidden_in": null,
+      "item": "star_brooch"
+     },
+     {
+      "id": "rocking_chair",
+      "name": "흔들 의자",
+      "art": "an old oak rocking chair, a knitted green shawl, worn armrests, one loose wooden spindle",
+      "spot": "floor",
+      "face": null,
+      "look": "할머니는 이 의자에서 노래를 흥얼거렸다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "button_tin",
+      "name": "단추 통",
+      "art": "a round blue tin, scattered pearl buttons, a bent metal lid, a small red thread spool",
+      "spot": "floor",
+      "face": null,
+      "look": "큰 단추 하나는 늘 행운 단추라 불렸다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "wool_basket",
+      "name": "털실 바구니",
+      "art": "a woven straw basket, purple and cream yarn balls, two knitting needles, a frayed handle",
+      "spot": "floor",
+      "face": null,
+      "look": "보라 털실 끝이 바닥까지 길게 늘어졌다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 57.7,
+   "do": "방 attic",
+   "got": "통과했다.",
+   "content": {
+    "intro": "낮은 천장에 먼지가 내려앉았다. 창문으로 달빛이 든다. 작은 서랍만 반짝이며 잠겨 있다.",
+    "things": [
+     {
+      "id": "stage_photo",
+      "name": "무대 사진",
+      "art": "a faded paper photograph in a thin brass frame, a smiling child silhouette, curled corners, dusty glass",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 별"
+       ]
+      },
+      "look": "어린 지우가 무대에서 환하게 웃는다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "costume_rack",
+      "name": "인형 옷걸이",
+      "art": "a tiny wooden rack, three cloth hats, red blue and yellow fabric, a loose ribbon",
+      "spot": "wall",
+      "face": null,
+      "look": "노랑 별은 밤하늘에서 반짝이는 역할의 모자다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "locked_drawer",
+      "name": "작은 서랍",
+      "art": "a small walnut drawer chest, round brass knob, keyhole plate, carved flower corners",
+      "spot": "floor",
+      "face": null,
+      "look": "손잡이에는 할머니 손때가 남았다.",
+      "lock": {
+       "kind": "word",
+       "question": "지우가 맡은 배역 이름을 넣어라.",
+       "options": [],
+       "clues": [
+        "stage_photo",
+        "costume_rack"
+       ],
+       "how": "무대 사진의 노랑 별을 본다. 인형 옷걸이에서 노랑 별 모자가 밤하늘에서 반짝이는 역할임을 확인한다. 그 배역 이름은 별님이다.",
+       "answer": [
+        "별님"
+       ],
+       "hints": [
+        "무대 사진과 인형 옷걸이를 보세요.",
+        "사진의 무늬와 모자에 달린 무늬를 견주세요.",
+        "노랑 별이 가리키는 배역 이름을 넣으세요."
+       ],
+       "wrong": "서랍 안에서 작은 방울이 딸랑 울린다."
+      },
+      "inside": "별 브로치 아래에 할머니의 짧은 쪽지가 있다. “네 빛은 늘 여기 있었단다.”",
+      "hidden_in": null,
+      "item": "star_brooch"
+     },
+     {
+      "id": "rocking_chair",
+      "name": "흔들 의자",
+      "art": "an old oak rocking chair, a knitted green shawl, worn armrests, one loose wooden spindle",
+      "spot": "floor",
+      "face": null,
+      "look": "할머니는 이 의자에서 노래를 흥얼거렸다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "button_tin",
+      "name": "단추 통",
+      "art": "a round blue tin, scattered pearl buttons, a bent metal lid, a small red thread spool",
+      "spot": "floor",
+      "face": null,
+      "look": "큰 단추 하나는 늘 행운 단추라 불렸다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "wool_basket",
+      "name": "털실 바구니",
+      "art": "a woven straw basket, purple and cream yarn balls, two knitting needles, a frayed handle",
+      "spot": "floor",
+      "face": null,
+      "look": "보라 털실 끝이 바닥까지 길게 늘어졌다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 76.1,
+   "do": "시험 attic",
+   "got": "3명 중 1명이 풀었다.\n\n[플레이어 1] 못 풂\n살펴봄: stage_photo → 어린 지우가 무대에서 환하게 웃는다.\n[그림] 무늬가 왼쪽부터 노랑 별\n살펴봄: locked_drawer → 손잡이에는 할머니 손때가 남았다.\n[잠김] 지우가 맡은 배역 이름을 넣어라.\n(글자 2개)\n살펴봄: costume_rack → 노랑 별은 밤하늘에서 반짝이는 역할의 모자다.\n살펴봄: rocking_chair → 할머니는 이 의자에서 노래를 흥얼거렸다.\n살펴봄: wool_basket → 보라 털실 끝이 바닥까지 길게 늘어졌다.\n살펴봄: button_tin → 큰 단추 하나는 늘 행운 단추라 불렸다.\n마지막 말: 작은 서랍의 배역 이름이 **‘별님’인지 ‘별빛’인지** 단서만으로는 확정하기 어렵습니다. 두 글자라는 조건만으로는 여러 답이 가능하므로, 작은 서랍 자물쇠에서 멈춥니다.\n\n[플레이어 2] 못 풂\n살펴봄: stage_photo → 어린 지우가 무대에서 환하게 웃는다.\n[그림] 무늬가 왼쪽부터 노랑 별\n살펴봄: locked_drawer → 손잡이에는 할머니 손때가 남았다.\n[잠김] 지우가 맡은 배역 이름을 넣어라.\n(글자 2개)\n살펴봄: costume_rack → 노랑 별은 밤하늘에서 반짝이는 역할의 모자다.\n살펴봄: rocking_chair → 할머니는 이 의자에서 노래를 흥얼거렸다.\n살펴봄: wool_basket → 보라 털실 끝이 바닥까지 길게 늘어졌다.\n살펴봄: button_tin → 큰 단추 하나는 늘 행운 단추라 불렸다.\n마지막 말: 작은 서랍 자물쇠에서 배역 이름이 무엇인지 헷갈렸습니다. 사진과 옷걸이로 밤하늘의 별 역할인 것은 알 수 있지만, 두 글자 이름이 ‘별님’인지 ‘별빛’인지 특정할 수 없어 멈춥니다.\n\n[플레이어 3] 풀었음\n살펴봄: stage_photo → 어린 지우가 무대에서 환하게 웃는다.\n[그림] 무늬가 왼쪽부터 노랑 별\n살펴봄: locked_drawer → 손잡이에는 할머니 손때가 남았다.\n[잠김] 지우가 맡은 배역 이름을 넣어라.\n(글자 2개)\n살펴봄: costume_rack → 노랑 별은 밤하늘에서 반짝이는 역할의 모자다.\n살펴봄: rocking_chair → 할머니는 이 의자에서 노래를 흥얼거렸다.\n살펴봄: wool_basket → 보라 털실 끝이 바닥까지 길게 늘어졌다.\n살펴봄: button_tin → 큰 단추 하나는 늘 행운 단추라 불렸다.\n답을 넣음: locked_drawer ← 별 → 맞지 않습니다. 서랍 안에서 작은 방울이 딸랑 울린다.\n살펴봄: locked_drawer → 손잡이에는 할머니 손때가 남았다.\n[잠김] 지우가 맡은 배역 이름을 넣어라.\n(글자 2개)\n답을 넣음: locked_drawer ← 별님 → 열렸습니다!\n별 브로치 아래에 할머니의 짧은 쪽지가 있다. “네 빛은 늘 여기 있었단다.”\n[얻음] 별빛 브로치\n마지막 말: ",
+   "solved": 1
+  },
+  {
+   "at": 97.8,
+   "do": "방 attic",
+   "got": "통과했다.",
+   "content": {
+    "intro": "낮은 천장에 먼지가 내려앉았다. 창문으로 달빛이 든다. 작은 서랍만 반짝이며 잠겨 있다.",
+    "things": [
+     {
+      "id": "stage_photo",
+      "name": "무대 사진",
+      "art": "a faded paper photograph in a thin brass frame, a smiling child silhouette, curled corners, dusty glass",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "노랑 별"
+       ]
+      },
+      "look": "어린 지우가 무대에서 환하게 웃는다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "costume_rack",
+      "name": "인형 옷걸이",
+      "art": "a tiny wooden rack, three cloth hats, red blue and yellow fabric, a loose ribbon",
+      "spot": "wall",
+      "face": null,
+      "look": "노랑 별은 하늘 친구다. 할머니는 하늘 친구 끝에 늘 님을 붙였다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "locked_drawer",
+      "name": "작은 서랍",
+      "art": "a small walnut drawer chest, round brass knob, keyhole plate, carved flower corners",
+      "spot": "floor",
+      "face": null,
+      "look": "손잡이에는 할머니 손때가 남았다.",
+      "lock": {
+       "kind": "word",
+       "question": "지우가 맡은 배역 이름을 넣어라.",
+       "options": [],
+       "clues": [
+        "stage_photo",
+        "costume_rack"
+       ],
+       "how": "무대 사진에서 지우의 노랑 별을 본다. 인형 옷걸이에서 노랑 별이 하늘 친구이고, 할머니가 그 이름 끝에 님을 붙였음을 안다. 배역 이름은 별님이다.",
+       "answer": [
+        "별님"
+       ],
+       "hints": [
+        "무대 사진과 인형 옷걸이를 보세요.",
+        "사진의 노랑 별이 옷걸이의 하늘 친구와 같습니다.",
+        "하늘 친구 이름에 할머니가 붙이던 말을 더하세요."
+       ],
+       "wrong": "서랍 안에서 작은 방울이 딸랑 울린다."
+      },
+      "inside": "별 브로치 아래에 할머니의 짧은 쪽지가 있다. “네 빛은 늘 여기 있었단다.”",
+      "hidden_in": null,
+      "item": "star_brooch"
+     },
+     {
+      "id": "rocking_chair",
+      "name": "흔들 의자",
+      "art": "an old oak rocking chair, a knitted green shawl, worn armrests, one loose wooden spindle",
+      "spot": "floor",
+      "face": null,
+      "look": "할머니는 이 의자에서 노래를 흥얼거렸다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "button_tin",
+      "name": "단추 통",
+      "art": "a round blue tin, scattered pearl buttons, a bent metal lid, a small red thread spool",
+      "spot": "floor",
+      "face": null,
+      "look": "큰 단추 하나는 늘 행운 단추라 불렸다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "wool_basket",
+      "name": "털실 바구니",
+      "art": "a woven straw basket, purple and cream yarn balls, two knitting needles, a frayed handle",
+      "spot": "floor",
+      "face": null,
+      "look": "보라 털실 끝이 바닥까지 길게 늘어졌다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 106.8,
+   "do": "시험 attic",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: stage_photo → 어린 지우가 무대에서 환하게 웃는다.\n[그림] 무늬가 왼쪽부터 노랑 별\n살펴봄: locked_drawer → 손잡이에는 할머니 손때가 남았다.\n[잠김] 지우가 맡은 배역 이름을 넣어라.\n(글자 2개)\n살펴봄: costume_rack → 노랑 별은 하늘 친구다. 할머니는 하늘 친구 끝에 늘 님을 붙였다.\n살펴봄: rocking_chair → 할머니는 이 의자에서 노래를 흥얼거렸다.\n살펴봄: wool_basket → 보라 털실 끝이 바닥까지 길게 늘어졌다.\n살펴봄: button_tin → 큰 단추 하나는 늘 행운 단추라 불렸다.\n답을 넣음: locked_drawer ← 별님 → 열렸습니다!\n별 브로치 아래에 할머니의 짧은 쪽지가 있다. “네 빛은 늘 여기 있었단다.”\n[얻음] 별빛 브로치\n마지막 말: \n\n[플레이어 2] 풀었음\n살펴봄: stage_photo → 어린 지우가 무대에서 환하게 웃는다.\n[그림] 무늬가 왼쪽부터 노랑 별\n살펴봄: locked_drawer → 손잡이에는 할머니 손때가 남았다.\n[잠김] 지우가 맡은 배역 이름을 넣어라.\n(글자 2개)\n살펴봄: costume_rack → 노랑 별은 하늘 친구다. 할머니는 하늘 친구 끝에 늘 님을 붙였다.\n살펴봄: rocking_chair → 할머니는 이 의자에서 노래를 흥얼거렸다.\n살펴봄: button_tin → 큰 단추 하나는 늘 행운 단추라 불렸다.\n살펴봄: wool_basket → 보라 털실 끝이 바닥까지 길게 늘어졌다.\n답을 넣음: locked_drawer ← 별님 → 열렸습니다!\n별 브로치 아래에 할머니의 짧은 쪽지가 있다. “네 빛은 늘 여기 있었단다.”\n[얻음] 별빛 브로치\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: costume_rack → 노랑 별은 하늘 친구다. 할머니는 하늘 친구 끝에 늘 님을 붙였다.\n살펴봄: rocking_chair → 할머니는 이 의자에서 노래를 흥얼거렸다.\n살펴봄: stage_photo → 어린 지우가 무대에서 환하게 웃는다.\n[그림] 무늬가 왼쪽부터 노랑 별\n살펴봄: button_tin → 큰 단추 하나는 늘 행운 단추라 불렸다.\n살펴봄: locked_drawer → 손잡이에는 할머니 손때가 남았다.\n[잠김] 지우가 맡은 배역 이름을 넣어라.\n(글자 2개)\n살펴봄: wool_basket → 보라 털실 끝이 바닥까지 길게 늘어졌다.\n답을 넣음: locked_drawer ← 별님 → 열렸습니다!\n별 브로치 아래에 할머니의 짧은 쪽지가 있다. “네 빛은 늘 여기 있었단다.”\n[얻음] 별빛 브로치\n마지막 말: [클리어]",
+   "solved": 3
+  }
+ ]
+}

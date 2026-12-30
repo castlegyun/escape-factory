@@ -1,0 +1,952 @@
+{
+ "prompt": "폐교에 갇혔다. 방송실, 과학실, 교장실을 거쳐 새벽 전에 나가야 한다",
+ "level": "hard",
+ "maker": "gpt-5.6-terra",
+ "player": "gpt-5.6-luna",
+ "budget": 80,
+ "seconds": 136.7,
+ "total": {
+  "calls": 49,
+  "tokens_in": 122520,
+  "tokens_out": 11584
+ },
+ "game": {
+  "plan": {
+   "pitches": [
+    "폐교의 방송이 아이들을 부르는 귀신 소리라 믿는다 → 목소리의 주인은 마지막 졸업생들에게 못 전한 졸업식을 다시 열려던 야간 경비원이다 → 무서움이 미안함과 따뜻함으로 바뀐다.",
+    "과학실 표본들이 살아 움직인다고 믿는다 → 표본을 옮긴 사람은 교장실에 숨은 희귀 새를 지키려 학생들을 시험한 전직 교사다 → 찝찝함이 배신감으로 바뀐다.",
+    "교장이 탈출자를 잡으려 퍼즐을 만들었다고 믿는다 → 교장은 은퇴 선물로 자기 동상을 세울 사람을 고르는 황당한 시험을 냈다 → 긴장이 헛웃음으로 바뀐다."
+   ],
+   "chosen": "첫 번째 이야기. 무서운 폐교의 물건들이 누군가의 다정한 준비였다는 뒤집힘이 새벽 탈출과 잘 어울린다.",
+   "title": "새벽 졸업식",
+   "story": "새벽 전, 잠긴 폐교에서 방송이 울린다. 방송실과 과학실의 불이 켜졌다. 교장실 문을 열고 운동장 문으로 나가야 한다.",
+   "goal": "세 방의 물건을 모으고 마지막 질문에 답해 운동장 문을 연다.",
+   "items": [
+    {
+     "id": "broadcast_key",
+     "name": "교장실 열쇠"
+    },
+    {
+     "id": "science_key",
+     "name": "교장실 열쇠 조각"
+    },
+    {
+     "id": "dawn_ticket",
+     "name": "새벽 졸업 표"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "broadcast_room",
+     "name": "방송실",
+     "brief": "① 귀신 방송이 나오는 먼지 쌓인 방송실로 보인다.\n② 멈춘 시계와 신청곡 쪽지를 견주면 준호가 마지막으로 방송한 시각을 안다.\n③ 서랍을 열면 그 방송이 아이들을 위한 졸업 노래였음이 다시 보인다.\n주인 준호는 휘파람 버릇이 있고 낡은 마이크를 아낀다. number 자물쇠로 시각을 묻는다.",
+     "needs": [],
+     "gives": "broadcast_key",
+     "locks": 1,
+     "reveals": "준호는 졸업식 날, 아이들이 오기 전 방송으로 노래를 틀었다.",
+     "scene": "Pale green walls meet a dusty wooden floor, with a high narrow window admitting blue pre-dawn light."
+    },
+    {
+     "id": "science_room",
+     "name": "과학실",
+     "brief": "① 유리병 속 그림자가 움직일 듯한 차가운 과학실로 보인다.\n② 별난 무늬가 붙은 화분과 아이들 그림을 견주면 세 아이가 온 순서를 안다.\n③ 상자를 열면 민아가 그 순서로 졸업 꽃을 준비했음이 다시 보인다.\n주인 민아는 분필로 별을 그리는 버릇이 있고 해바라기 화분을 아낀다. marks 자물쇠로 방문 순서를 묻는다.",
+     "needs": [],
+     "gives": "science_key",
+     "locks": 1,
+     "reveals": "민아는 준호 방송 뒤에 세 아이에게 졸업 꽃을 건넸다.",
+     "scene": "White tiled walls rise above a gray stone floor, and a frosted window casts cold violet dawn light."
+    },
+    {
+     "id": "principal_room",
+     "name": "교장실",
+     "brief": "① 아이들을 가둔 교장의 무거운 방처럼 보인다.\n② 방송실 열쇠와 과학실 열쇠 조각을 가진 뒤, 사진과 편지를 견주면 교장이 무엇을 기다렸는지 안다.\n③ 상자를 열면 운동장 문 앞의 행사가 함정이 아니라 늦은 졸업식이었음이 다시 보인다.\n주인 서진 교장은 손수건을 접는 버릇이 있고 은색 종을 아낀다. word 자물쇠로 기다린 행사의 이름을 묻는다.",
+     "needs": [
+      "broadcast_key",
+      "science_key"
+     ],
+     "gives": "dawn_ticket",
+     "locks": 1,
+     "reveals": "서진 교장은 떠난 세 아이를 위해 새벽 졸업식을 준비했다.",
+     "scene": "Dark blue walls meet a polished brown floor, and tall curtained windows leak a thin silver morning glow."
+    }
+   ],
+   "exit_needs": [
+    "broadcast_key",
+    "science_key",
+    "dawn_ticket"
+   ],
+   "final": {
+    "question": "세 사람은 왜 폐교에 아이들을 불렀을까?",
+    "options": [
+     "잃어버린 졸업식을 열려고",
+     "교장의 보물을 찾으려고",
+     "떠난 아이를 벌주려고",
+     "학교를 몰래 팔려고"
+    ],
+    "why": "방송실 조각은 준호가 졸업식 날 노래를 틀었음을 보인다. 과학실 조각은 민아가 방송 뒤 졸업 꽃을 건넸음을 보인다. 교장실 조각은 서진이 세 아이를 위해 새벽 졸업식을 준비했음을 보인다. 세 조각 모두 첫 선택만 가리킨다.",
+    "answer": "잃어버린 졸업식을 열려고",
+    "wrong_ending": "운동장 문은 조용하다. 네 선택을 기다리듯 새벽빛만 문틈에 번진다."
+   },
+   "ending": "운동장에는 작은 의자 세 개와 꽃이 놓여 있다. 낡은 스피커에서 졸업 노래가 흐른다. 너는 새벽의 첫 졸업생이 되어 문을 나선다."
+  },
+  "rooms": {
+   "broadcast_room": {
+    "intro": "먼지 낀 스피커에서 짧은 휘파람이 새어 나온다. 책상 서랍에는 숫자 자물쇠가 달려 있다.",
+    "things": [
+     {
+      "id": "stopped_clock",
+      "name": "멈춘 벽시계",
+      "art": "round brass clock, cloudy glass, dark wooden rim, small crack near the edge",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "03:10"
+       ]
+      },
+      "look": "바늘은 멈췄다. 뒷면에 준호의 휘파람 표시가 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "song_request",
+      "name": "구겨진 신청곡 쪽지",
+      "art": "creased cream paper, blue ink smudges, torn corner, resting on a low desk",
+      "spot": "floor",
+      "face": null,
+      "look": "준호는 마지막 노래가 끝날 때 시계를 멈춘다고 썼다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lyric_sheet",
+      "name": "낡은 가사 종이",
+      "art": "yellowed music sheet, faded blue notes, folded lower edge, pinned to a board",
+      "spot": "wall",
+      "face": null,
+      "look": "한 절은 오 분이다. 준호는 마지막 절을 네 번 불렀다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "locked_drawer",
+      "name": "방송 책상 서랍",
+      "art": "dark oak drawer, brass number dial, chipped handle, loose paper corner",
+      "spot": "floor",
+      "face": null,
+      "look": "서랍 틈에서 파란 리본이 보인다.",
+      "lock": {
+       "kind": "number",
+       "question": "준호가 마지막 노래를 시작한 시각 네 자리",
+       "options": [],
+       "clues": [
+        "stopped_clock",
+        "song_request",
+        "lyric_sheet"
+       ],
+       "how": "신청곡 쪽지는 준호가 노래가 끝날 때 시계를 멈춘다고 말한다. 벽시계는 03:10에 멈췄다. 가사 종이에서 마지막 노래는 5분짜리 절 4번이므로 20분 전인 02:50에 시작했다. 네 자리로 0250을 넣는다.",
+       "answer": [
+        "0250"
+       ],
+       "hints": [
+        "벽시계, 쪽지, 가사 종이를 보세요.",
+        "노래가 끝난 시각과 노래 길이를 찾으세요.",
+        "끝난 시각에서 스무 분을 빼세요."
+       ],
+       "wrong": "다이얼이 짧게 울리고 다시 잠긴다."
+      },
+      "inside": "파란 리본 아래에 교장실 열쇠가 있다.",
+      "hidden_in": null,
+      "item": "broadcast_key"
+     },
+     {
+      "id": "broken_speaker",
+      "name": "금 간 스피커",
+      "art": "square black speaker, torn gray mesh, red wire loop, sitting on a short cabinet",
+      "spot": "floor",
+      "face": null,
+      "look": "안에서 작은 휘파람 소리가 한 번 난다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "science_room": {
+    "intro": "유리병들이 새벽빛을 차갑게 튕긴다. 꽃 상자에는 무늬 다이얼이 세 개 달려 있다.",
+    "things": [
+     {
+      "id": "children_drawing",
+      "name": "아이들 그림",
+      "art": "white drawing paper, wax crayon border, three simple child figures, taped to a wall",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 별",
+        "파랑 달",
+        "노랑 잎"
+       ]
+      },
+      "look": "별은 유진, 달은 보라, 잎은 태오를 뜻한다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "wet_note",
+      "name": "젖은 쪽지",
+      "art": "pale blue note paper, wet curled edge, dark pencil writing, held by a glass pebble",
+      "spot": "floor",
+      "face": null,
+      "look": "유진이 먼저 왔다. 태오가 다음이었다. 보라는 마지막이었다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "sunflower_pot",
+      "name": "해바라기 화분",
+      "art": "small terracotta pot, tall green leaves, single yellow sunflower, white chalk star on the rim",
+      "spot": "floor",
+      "face": null,
+      "look": "민아는 이 화분에만 물을 두 번 준다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "flower_box",
+      "name": "졸업 꽃 상자",
+      "art": "long white cardboard box, three brass symbol dials, blue ribbon bow, resting on a lab table",
+      "spot": "floor",
+      "face": null,
+      "look": "리본 끝에 작은 꽃가루가 묻어 있다.",
+      "lock": {
+       "kind": "marks",
+       "question": "세 아이가 온 순서의 무늬 세 개",
+       "options": [
+        "노랑 달",
+        "노랑 잎",
+        "빨강 별",
+        "빨강 잎",
+        "파랑 달",
+        "파랑 별"
+       ],
+       "clues": [
+        "children_drawing",
+        "wet_note"
+       ],
+       "how": "아이들 그림은 유진이 빨강 별, 보라가 파랑 달, 태오가 노랑 잎임을 알려 준다. 젖은 쪽지는 유진, 태오, 보라 순서를 알려 준다. 따라서 빨강 별, 노랑 잎, 파랑 달 순으로 맞춘다.",
+       "answer": [
+        "빨강 별",
+        "노랑 잎",
+        "파랑 달"
+       ],
+       "hints": [
+        "아이들 그림과 젖은 쪽지를 보세요.",
+        "무늬가 누구 것인지 먼저 찾으세요.",
+        "아이들이 온 순서대로 그 무늬를 놓으세요."
+       ],
+       "wrong": "다이얼이 덜컥 돌았다가 제자리로 돌아온다."
+      },
+      "inside": "꽃 아래에서 교장실 열쇠 조각이 반짝인다.",
+      "hidden_in": null,
+      "item": "science_key"
+     },
+     {
+      "id": "empty_jar",
+      "name": "빈 표본병",
+      "art": "tall clear glass jar, cork stopper, faded paper label, set on a low shelf",
+      "spot": "floor",
+      "face": null,
+      "look": "병 바닥에 민아가 그린 작은 별이 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "principal_room": {
+    "intro": "교장 책상 위에 은색 종이 놓여 있다. 창가의 상자는 낱말 자물쇠로 잠겨 있다.",
+    "things": [
+     {
+      "id": "last_class_photo",
+      "name": "마지막 수업 사진",
+      "art": "sepia classroom photograph, thin black frame, curled lower corner, hanging from a wall nail",
+      "spot": "wall",
+      "face": null,
+      "look": "사진 아래에는 세 아이의 마지막 수업이라고 적혔다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "folded_letter",
+      "name": "접힌 편지",
+      "art": "cream letter paper, neat dark ink, folded into thirds, placed beside a desk lamp",
+      "spot": "floor",
+      "face": null,
+      "look": "교가와 꽃과 졸업장을 줄 자리를 준비한다고 적혔다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "silver_bell",
+      "name": "은색 종",
+      "art": "round silver object, curved handle, tiny dark clapper, resting on a red cloth",
+      "spot": "floor",
+      "face": null,
+      "look": "서진은 종을 닦으며 아이들이 웃을 날을 기다렸다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "window_box",
+      "name": "창가의 나무 상자",
+      "art": "small walnut box, brass word lock, blue ribbon knot, set on a window ledge",
+      "spot": "floor",
+      "face": null,
+      "look": "뚜껑에 세 개의 작은 의자 그림이 있다.",
+      "lock": {
+       "kind": "word",
+       "question": "서진이 새벽에 열려 한 행사의 이름",
+       "options": [],
+       "clues": [
+        "last_class_photo",
+        "folded_letter"
+       ],
+       "how": "사진은 세 아이가 마지막 수업을 마친 날을 보여 준다. 편지는 교가, 꽃, 졸업장을 줄 자리를 준비한다고 말한다. 마지막 수업을 마친 아이들에게 졸업장을 주는 행사는 졸업식이다. '졸업식'을 넣는다.",
+       "answer": [
+        "졸업식"
+       ],
+       "hints": [
+        "마지막 수업 사진과 편지를 보세요.",
+        "편지에서 무엇을 주려는지 찾으세요.",
+        "마지막 수업 뒤 졸업장을 주는 행사를 떠올리세요."
+       ],
+       "wrong": "나무 상자가 낮게 울리며 잠긴 채 멈춘다."
+      },
+      "inside": "상자 안에 새벽 졸업 표가 한 장 있다.",
+      "hidden_in": null,
+      "item": "dawn_ticket"
+     },
+     {
+      "id": "paper_crane",
+      "name": "종이학",
+      "art": "small blue paper crane, sharp folded wings, faint pencil star, balanced on a book",
+      "spot": "floor",
+      "face": null,
+      "look": "날개 안쪽에 유진의 이름이 작게 보인다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  }
+ },
+ "result": {
+  "escapable": true,
+  "steps": 19,
+  "errors": {}
+ },
+ "log": [
+  {
+   "at": 21.1,
+   "do": "뼈대",
+   "got": "통과했다.",
+   "content": {
+    "pitches": [
+     "폐교의 방송이 아이들을 부르는 귀신 소리라 믿는다 → 목소리의 주인은 마지막 졸업생들에게 못 전한 졸업식을 다시 열려던 야간 경비원이다 → 무서움이 미안함과 따뜻함으로 바뀐다.",
+     "과학실 표본들이 살아 움직인다고 믿는다 → 표본을 옮긴 사람은 교장실에 숨은 희귀 새를 지키려 학생들을 시험한 전직 교사다 → 찝찝함이 배신감으로 바뀐다.",
+     "교장이 탈출자를 잡으려 퍼즐을 만들었다고 믿는다 → 교장은 은퇴 선물로 자기 동상을 세울 사람을 고르는 황당한 시험을 냈다 → 긴장이 헛웃음으로 바뀐다."
+    ],
+    "chosen": "첫 번째 이야기. 무서운 폐교의 물건들이 누군가의 다정한 준비였다는 뒤집힘이 새벽 탈출과 잘 어울린다.",
+    "title": "새벽 졸업식",
+    "story": "새벽 전, 잠긴 폐교에서 방송이 울린다. 방송실과 과학실의 불이 켜졌다. 교장실 문을 열고 운동장 문으로 나가야 한다.",
+    "goal": "세 방의 물건을 모으고 마지막 질문에 답해 운동장 문을 연다.",
+    "items": [
+     {
+      "id": "broadcast_key",
+      "name": "교장실 열쇠"
+     },
+     {
+      "id": "science_key",
+      "name": "교장실 열쇠 조각"
+     },
+     {
+      "id": "dawn_ticket",
+      "name": "새벽 졸업 표"
+     }
+    ],
+    "rooms": [
+     {
+      "id": "broadcast_room",
+      "name": "방송실",
+      "brief": "① 귀신 방송이 나오는 먼지 쌓인 방송실로 보인다.\n② 멈춘 시계와 신청곡 쪽지를 견주면 준호가 마지막으로 방송한 시각을 안다.\n③ 서랍을 열면 그 방송이 아이들을 위한 졸업 노래였음이 다시 보인다.\n주인 준호는 휘파람 버릇이 있고 낡은 마이크를 아낀다. number 자물쇠로 시각을 묻는다.",
+      "needs": [],
+      "gives": "broadcast_key",
+      "locks": 1,
+      "reveals": "준호는 졸업식 날, 아이들이 오기 전 방송으로 노래를 틀었다.",
+      "scene": "Pale green walls meet a dusty wooden floor, with a high narrow window admitting blue pre-dawn light."
+     },
+     {
+      "id": "science_room",
+      "name": "과학실",
+      "brief": "① 유리병 속 그림자가 움직일 듯한 차가운 과학실로 보인다.\n② 별난 무늬가 붙은 화분과 아이들 그림을 견주면 세 아이가 온 순서를 안다.\n③ 상자를 열면 민아가 그 순서로 졸업 꽃을 준비했음이 다시 보인다.\n주인 민아는 분필로 별을 그리는 버릇이 있고 해바라기 화분을 아낀다. marks 자물쇠로 방문 순서를 묻는다.",
+      "needs": [],
+      "gives": "science_key",
+      "locks": 1,
+      "reveals": "민아는 준호 방송 뒤에 세 아이에게 졸업 꽃을 건넸다.",
+      "scene": "White tiled walls rise above a gray stone floor, and a frosted window casts cold violet dawn light."
+     },
+     {
+      "id": "principal_room",
+      "name": "교장실",
+      "brief": "① 아이들을 가둔 교장의 무거운 방처럼 보인다.\n② 방송실 열쇠와 과학실 열쇠 조각을 가진 뒤, 사진과 편지를 견주면 교장이 무엇을 기다렸는지 안다.\n③ 상자를 열면 운동장 문 앞의 행사가 함정이 아니라 늦은 졸업식이었음이 다시 보인다.\n주인 서진 교장은 손수건을 접는 버릇이 있고 은색 종을 아낀다. word 자물쇠로 기다린 행사의 이름을 묻는다.",
+      "needs": [
+       "broadcast_key",
+       "science_key"
+      ],
+      "gives": "dawn_ticket",
+      "locks": 1,
+      "reveals": "서진 교장은 떠난 세 아이를 위해 새벽 졸업식을 준비했다.",
+      "scene": "Dark blue walls meet a polished brown floor, and tall curtained windows leak a thin silver morning glow."
+     }
+    ],
+    "exit_needs": [
+     "broadcast_key",
+     "science_key",
+     "dawn_ticket"
+    ],
+    "final": {
+     "question": "세 사람은 왜 폐교에 아이들을 불렀을까?",
+     "options": [
+      "잃어버린 졸업식을 열려고",
+      "교장의 보물을 찾으려고",
+      "떠난 아이를 벌주려고",
+      "학교를 몰래 팔려고"
+     ],
+     "why": "방송실 조각은 준호가 졸업식 날 노래를 틀었음을 보인다. 과학실 조각은 민아가 방송 뒤 졸업 꽃을 건넸음을 보인다. 교장실 조각은 서진이 세 아이를 위해 새벽 졸업식을 준비했음을 보인다. 세 조각 모두 첫 선택만 가리킨다.",
+     "answer": "잃어버린 졸업식을 열려고",
+     "wrong_ending": "운동장 문은 조용하다. 네 선택을 기다리듯 새벽빛만 문틈에 번진다."
+    },
+    "ending": "운동장에는 작은 의자 세 개와 꽃이 놓여 있다. 낡은 스피커에서 졸업 노래가 흐른다. 너는 새벽의 첫 졸업생이 되어 문을 나선다."
+   }
+  },
+  {
+   "at": 33.3,
+   "do": "방 broadcast_room",
+   "got": "걸렸다.\n- 방송 책상 서랍: 정답이 '멈춘 벽시계'의 글에 그대로 적혀 있다",
+   "content": {
+    "intro": "먼지 낀 스피커에서 짧은 휘파람이 새어 나온다. 책상 서랍에는 숫자 자물쇠가 달려 있다.",
+    "things": [
+     {
+      "id": "stopped_clock",
+      "name": "멈춘 벽시계",
+      "art": "round brass clock, cloudy glass, dark wooden rim, small crack near the edge",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "03:10"
+       ]
+      },
+      "look": "바늘은 멈췄다. 뒷면에 준호의 휘파람 표시가 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "song_request",
+      "name": "구겨진 신청곡 쪽지",
+      "art": "creased cream paper, blue ink smudges, torn corner, resting on a low desk",
+      "spot": "floor",
+      "face": null,
+      "look": "준호는 마지막 노래가 끝날 때 시계를 멈춘다고 썼다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "class_photo",
+      "name": "졸업 사진",
+      "art": "faded group photograph, silver frame, curled paper edge, placed on a small stand",
+      "spot": "floor",
+      "face": null,
+      "look": "맨 앞의 준호가 낡은 마이크를 꼭 쥐고 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "locked_drawer",
+      "name": "방송 책상 서랍",
+      "art": "dark oak drawer, brass number dial, chipped handle, loose paper corner",
+      "spot": "floor",
+      "face": null,
+      "look": "서랍 틈에서 파란 리본이 보인다.",
+      "lock": {
+       "kind": "number",
+       "question": "준호가 마지막 노래를 끝낸 시각 네 자리",
+       "options": [],
+       "clues": [
+        "stopped_clock",
+        "song_request"
+       ],
+       "how": "신청곡 쪽지는 준호가 마지막 노래가 끝날 때 시계를 멈춘다고 말한다. 벽시계의 멈춘 시각은 03:10이다. 네 자리로 0310을 넣는다.",
+       "answer": [
+        "0310"
+       ],
+       "hints": [
+        "멈춘 벽시계와 쪽지를 보세요.",
+        "준호가 시계를 멈추는 때를 찾으세요.",
+        "시계의 시각을 네 자리로 넣으세요."
+       ],
+       "wrong": "다이얼이 짧게 울리고 다시 잠긴다."
+      },
+      "inside": "파란 리본 아래에 교장실 열쇠가 있다.",
+      "hidden_in": null,
+      "item": "broadcast_key"
+     },
+     {
+      "id": "broken_speaker",
+      "name": "금 간 스피커",
+      "art": "square black speaker, torn gray mesh, red wire loop, sitting on a short cabinet",
+      "spot": "floor",
+      "face": null,
+      "look": "안에서 작은 휘파람 소리가 한 번 난다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 45.6,
+   "do": "방 broadcast_room",
+   "got": "통과했다.",
+   "content": {
+    "intro": "먼지 낀 스피커에서 짧은 휘파람이 새어 나온다. 책상 서랍에는 숫자 자물쇠가 달려 있다.",
+    "things": [
+     {
+      "id": "stopped_clock",
+      "name": "멈춘 벽시계",
+      "art": "round brass clock, cloudy glass, dark wooden rim, small crack near the edge",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "03:10"
+       ]
+      },
+      "look": "바늘은 멈췄다. 뒷면에 준호의 휘파람 표시가 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "song_request",
+      "name": "구겨진 신청곡 쪽지",
+      "art": "creased cream paper, blue ink smudges, torn corner, resting on a low desk",
+      "spot": "floor",
+      "face": null,
+      "look": "준호는 마지막 노래가 끝날 때 시계를 멈춘다고 썼다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lyric_sheet",
+      "name": "낡은 가사 종이",
+      "art": "yellowed music sheet, faded blue notes, folded lower edge, pinned to a board",
+      "spot": "wall",
+      "face": null,
+      "look": "한 절은 오 분이다. 준호는 마지막 절을 네 번 불렀다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "locked_drawer",
+      "name": "방송 책상 서랍",
+      "art": "dark oak drawer, brass number dial, chipped handle, loose paper corner",
+      "spot": "floor",
+      "face": null,
+      "look": "서랍 틈에서 파란 리본이 보인다.",
+      "lock": {
+       "kind": "number",
+       "question": "준호가 마지막 노래를 시작한 시각 네 자리",
+       "options": [],
+       "clues": [
+        "stopped_clock",
+        "song_request",
+        "lyric_sheet"
+       ],
+       "how": "신청곡 쪽지는 준호가 노래가 끝날 때 시계를 멈춘다고 말한다. 벽시계는 03:10에 멈췄다. 가사 종이에서 마지막 노래는 5분짜리 절 4번이므로 20분 전인 02:50에 시작했다. 네 자리로 0250을 넣는다.",
+       "answer": [
+        "0250"
+       ],
+       "hints": [
+        "벽시계, 쪽지, 가사 종이를 보세요.",
+        "노래가 끝난 시각과 노래 길이를 찾으세요.",
+        "끝난 시각에서 스무 분을 빼세요."
+       ],
+       "wrong": "다이얼이 짧게 울리고 다시 잠긴다."
+      },
+      "inside": "파란 리본 아래에 교장실 열쇠가 있다.",
+      "hidden_in": null,
+      "item": "broadcast_key"
+     },
+     {
+      "id": "broken_speaker",
+      "name": "금 간 스피커",
+      "art": "square black speaker, torn gray mesh, red wire loop, sitting on a short cabinet",
+      "spot": "floor",
+      "face": null,
+      "look": "안에서 작은 휘파람 소리가 한 번 난다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 58.0,
+   "do": "방 science_room",
+   "got": "통과했다.",
+   "content": {
+    "intro": "유리병들이 새벽빛을 차갑게 튕긴다. 꽃 상자에는 무늬 다이얼이 세 개 달려 있다.",
+    "things": [
+     {
+      "id": "children_drawing",
+      "name": "아이들 그림",
+      "art": "white drawing paper, wax crayon border, three simple child figures, taped to a wall",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "빨강 별",
+        "파랑 달",
+        "노랑 잎"
+       ]
+      },
+      "look": "별은 유진, 달은 보라, 잎은 태오를 뜻한다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "wet_note",
+      "name": "젖은 쪽지",
+      "art": "pale blue note paper, wet curled edge, dark pencil writing, held by a glass pebble",
+      "spot": "floor",
+      "face": null,
+      "look": "유진이 먼저 왔다. 태오가 다음이었다. 보라는 마지막이었다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "sunflower_pot",
+      "name": "해바라기 화분",
+      "art": "small terracotta pot, tall green leaves, single yellow sunflower, white chalk star on the rim",
+      "spot": "floor",
+      "face": null,
+      "look": "민아는 이 화분에만 물을 두 번 준다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "flower_box",
+      "name": "졸업 꽃 상자",
+      "art": "long white cardboard box, three brass symbol dials, blue ribbon bow, resting on a lab table",
+      "spot": "floor",
+      "face": null,
+      "look": "리본 끝에 작은 꽃가루가 묻어 있다.",
+      "lock": {
+       "kind": "marks",
+       "question": "세 아이가 온 순서의 무늬 세 개",
+       "options": [
+        "노랑 달",
+        "노랑 잎",
+        "빨강 별",
+        "빨강 잎",
+        "파랑 달",
+        "파랑 별"
+       ],
+       "clues": [
+        "children_drawing",
+        "wet_note"
+       ],
+       "how": "아이들 그림은 유진이 빨강 별, 보라가 파랑 달, 태오가 노랑 잎임을 알려 준다. 젖은 쪽지는 유진, 태오, 보라 순서를 알려 준다. 따라서 빨강 별, 노랑 잎, 파랑 달 순으로 맞춘다.",
+       "answer": [
+        "빨강 별",
+        "노랑 잎",
+        "파랑 달"
+       ],
+       "hints": [
+        "아이들 그림과 젖은 쪽지를 보세요.",
+        "무늬가 누구 것인지 먼저 찾으세요.",
+        "아이들이 온 순서대로 그 무늬를 놓으세요."
+       ],
+       "wrong": "다이얼이 덜컥 돌았다가 제자리로 돌아온다."
+      },
+      "inside": "꽃 아래에서 교장실 열쇠 조각이 반짝인다.",
+      "hidden_in": null,
+      "item": "science_key"
+     },
+     {
+      "id": "empty_jar",
+      "name": "빈 표본병",
+      "art": "tall clear glass jar, cork stopper, faded paper label, set on a low shelf",
+      "spot": "floor",
+      "face": null,
+      "look": "병 바닥에 민아가 그린 작은 별이 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 80.1,
+   "do": "방 principal_room",
+   "got": "통과했다.",
+   "content": {
+    "intro": "교장 책상 위에 은색 종이 놓여 있다. 창가의 상자는 낱말 자물쇠로 잠겨 있다.",
+    "things": [
+     {
+      "id": "last_class_photo",
+      "name": "마지막 수업 사진",
+      "art": "sepia classroom photograph, thin black frame, curled lower corner, hanging from a wall nail",
+      "spot": "wall",
+      "face": null,
+      "look": "사진 아래에는 세 아이의 마지막 수업이라고 적혔다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "folded_letter",
+      "name": "접힌 편지",
+      "art": "cream letter paper, neat dark ink, folded into thirds, placed beside a desk lamp",
+      "spot": "floor",
+      "face": null,
+      "look": "준호는 노래를, 민아는 꽃을, 서진은 의자를 준비한다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "silver_bell",
+      "name": "은색 종",
+      "art": "round silver object, curved handle, tiny dark clapper, resting on a red cloth",
+      "spot": "floor",
+      "face": null,
+      "look": "서진은 종을 닦으며 아이들이 웃을 날을 기다렸다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "window_box",
+      "name": "창가의 나무 상자",
+      "art": "small walnut box, brass word lock, blue ribbon knot, set on a window ledge",
+      "spot": "floor",
+      "face": null,
+      "look": "뚜껑에 세 개의 작은 의자 그림이 있다.",
+      "lock": {
+       "kind": "word",
+       "question": "서진이 새벽에 열려 한 행사의 이름",
+       "options": [],
+       "clues": [
+        "last_class_photo",
+        "folded_letter"
+       ],
+       "how": "사진은 세 아이가 마지막 수업을 마친 날을 보여 준다. 편지는 노래, 꽃, 의자 준비를 말한다. 마지막 수업을 마친 아이들을 위해 이 준비를 갖춘 행사는 졸업식이다. '졸업식'을 넣는다.",
+       "answer": [
+        "졸업식"
+       ],
+       "hints": [
+        "마지막 수업 사진과 편지를 보세요.",
+        "아이들이 마지막 수업 뒤에 받을 자리를 생각하세요.",
+        "노래와 꽃과 의자가 필요한 행사를 떠올리세요."
+       ],
+       "wrong": "나무 상자가 낮게 울리며 잠긴 채 멈춘다."
+      },
+      "inside": "상자 안에 새벽 졸업 표가 한 장 있다.",
+      "hidden_in": null,
+      "item": "dawn_ticket"
+     },
+     {
+      "id": "paper_crane",
+      "name": "종이학",
+      "art": "small blue paper crane, sharp folded wings, faint pencil star, balanced on a book",
+      "spot": "floor",
+      "face": null,
+      "look": "날개 안쪽에 유진의 이름이 작게 보인다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 93.2,
+   "do": "시험 broadcast_room",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: stopped_clock → 바늘은 멈췄다. 뒷면에 준호의 휘파람 표시가 있다.\n[그림] 시곗바늘이 03:10 에 멈춰 있다\n살펴봄: lyric_sheet → 한 절은 오 분이다. 준호는 마지막 절을 네 번 불렀다.\n살펴봄: song_request → 준호는 마지막 노래가 끝날 때 시계를 멈춘다고 썼다.\n살펴봄: locked_drawer → 서랍 틈에서 파란 리본이 보인다.\n[잠김] 준호가 마지막 노래를 시작한 시각 네 자리\n(숫자 4개)\n살펴봄: broken_speaker → 안에서 작은 휘파람 소리가 한 번 난다.\n답을 넣음: locked_drawer ← 0, 2, 5, 0 → 맞지 않습니다. 다이얼이 짧게 울리고 다시 잠긴다.\n답을 넣음: locked_drawer ← 0250 → 열렸습니다!\n파란 리본 아래에 교장실 열쇠가 있다.\n[얻음] 교장실 열쇠\n마지막 말: [클리어]\n\n[플레이어 2] 풀었음\n살펴봄: stopped_clock → 바늘은 멈췄다. 뒷면에 준호의 휘파람 표시가 있다.\n[그림] 시곗바늘이 03:10 에 멈춰 있다\n살펴봄: lyric_sheet → 한 절은 오 분이다. 준호는 마지막 절을 네 번 불렀다.\n살펴봄: song_request → 준호는 마지막 노래가 끝날 때 시계를 멈춘다고 썼다.\n살펴봄: locked_drawer → 서랍 틈에서 파란 리본이 보인다.\n[잠김] 준호가 마지막 노래를 시작한 시각 네 자리\n(숫자 4개)\n살펴봄: broken_speaker → 안에서 작은 휘파람 소리가 한 번 난다.\n답을 넣음: locked_drawer ← 0, 2, 5, 0 → 맞지 않습니다. 다이얼이 짧게 울리고 다시 잠긴다.\n답을 넣음: locked_drawer ← 0250 → 열렸습니다!\n파란 리본 아래에 교장실 열쇠가 있다.\n[얻음] 교장실 열쇠\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: stopped_clock → 바늘은 멈췄다. 뒷면에 준호의 휘파람 표시가 있다.\n[그림] 시곗바늘이 03:10 에 멈춰 있다\n살펴봄: lyric_sheet → 한 절은 오 분이다. 준호는 마지막 절을 네 번 불렀다.\n살펴봄: song_request → 준호는 마지막 노래가 끝날 때 시계를 멈춘다고 썼다.\n살펴봄: locked_drawer → 서랍 틈에서 파란 리본이 보인다.\n[잠김] 준호가 마지막 노래를 시작한 시각 네 자리\n(숫자 4개)\n살펴봄: broken_speaker → 안에서 작은 휘파람 소리가 한 번 난다.\n답을 넣음: locked_drawer ← 0250 → 열렸습니다!\n파란 리본 아래에 교장실 열쇠가 있다.\n[얻음] 교장실 열쇠\n마지막 말: ",
+   "solved": 3
+  },
+  {
+   "at": 104.3,
+   "do": "시험 principal_room",
+   "got": "3명 중 2명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: last_class_photo → 사진 아래에는 세 아이의 마지막 수업이라고 적혔다.\n살펴봄: folded_letter → 준호는 노래를, 민아는 꽃을, 서진은 의자를 준비한다.\n살펴봄: window_box → 뚜껑에 세 개의 작은 의자 그림이 있다.\n[잠김] 서진이 새벽에 열려 한 행사의 이름\n(글자 3개)\n살펴봄: paper_crane → 날개 안쪽에 유진의 이름이 작게 보인다.\n살펴봄: silver_bell → 서진은 종을 닦으며 아이들이 웃을 날을 기다렸다.\n답을 넣음: window_box ← 졸업식 → 열렸습니다!\n상자 안에 새벽 졸업 표가 한 장 있다.\n[얻음] 새벽 졸업 표\n마지막 말: \n\n[플레이어 2] 풀었음\n살펴봄: last_class_photo → 사진 아래에는 세 아이의 마지막 수업이라고 적혔다.\n살펴봄: silver_bell → 서진은 종을 닦으며 아이들이 웃을 날을 기다렸다.\n살펴봄: folded_letter → 준호는 노래를, 민아는 꽃을, 서진은 의자를 준비한다.\n살펴봄: window_box → 뚜껑에 세 개의 작은 의자 그림이 있다.\n[잠김] 서진이 새벽에 열려 한 행사의 이름\n(글자 3개)\n살펴봄: paper_crane → 날개 안쪽에 유진의 이름이 작게 보인다.\n답을 넣음: window_box ← 졸업식 → 열렸습니다!\n상자 안에 새벽 졸업 표가 한 장 있다.\n[얻음] 새벽 졸업 표\n마지막 말: \n\n[플레이어 3] 못 풂\n살펴봄: silver_bell → 서진은 종을 닦으며 아이들이 웃을 날을 기다렸다.\n살펴봄: folded_letter → 준호는 노래를, 민아는 꽃을, 서진은 의자를 준비한다.\n살펴봄: window_box → 뚜껑에 세 개의 작은 의자 그림이 있다.\n[잠김] 서진이 새벽에 열려 한 행사의 이름\n(글자 3개)\n살펴봄: last_class_photo → 사진 아래에는 세 아이의 마지막 수업이라고 적혔다.\n살펴봄: paper_crane → 날개 안쪽에 유진의 이름이 작게 보인다.\n마지막 말: 창가의 나무 상자 자물쇠에서 행사 이름이 **‘음악회’인지 ‘졸업식’인지** 단서만으로 확정하기 어렵습니다. 따라서 답을 억지로 입력하지 않고 여기서 멈춥니다.",
+   "solved": 2
+  },
+  {
+   "at": 111.2,
+   "do": "시험 science_room",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: children_drawing → 별은 유진, 달은 보라, 잎은 태오를 뜻한다.\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 달, 노랑 잎\n살펴봄: sunflower_pot → 민아는 이 화분에만 물을 두 번 준다.\n살펴봄: wet_note → 유진이 먼저 왔다. 태오가 다음이었다. 보라는 마지막이었다.\n살펴봄: flower_box → 리본 끝에 작은 꽃가루가 묻어 있다.\n[잠김] 세 아이가 온 순서의 무늬 세 개\n보기: 노랑 달 / 노랑 잎 / 빨강 별 / 빨강 잎 / 파랑 달 / 파랑 별\n(다이얼 3개)\n살펴봄: empty_jar → 병 바닥에 민아가 그린 작은 별이 있다.\n답을 넣음: flower_box ← 빨강 별, 노랑 잎, 파랑 달 → 열렸습니다!\n꽃 아래에서 교장실 열쇠 조각이 반짝인다.\n[얻음] 교장실 열쇠 조각\n마지막 말: [클리어]\n\n[플레이어 2] 풀었음\n살펴봄: children_drawing → 별은 유진, 달은 보라, 잎은 태오를 뜻한다.\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 달, 노랑 잎\n살펴봄: sunflower_pot → 민아는 이 화분에만 물을 두 번 준다.\n살펴봄: wet_note → 유진이 먼저 왔다. 태오가 다음이었다. 보라는 마지막이었다.\n살펴봄: flower_box → 리본 끝에 작은 꽃가루가 묻어 있다.\n[잠김] 세 아이가 온 순서의 무늬 세 개\n보기: 노랑 달 / 노랑 잎 / 빨강 별 / 빨강 잎 / 파랑 달 / 파랑 별\n(다이얼 3개)\n살펴봄: empty_jar → 병 바닥에 민아가 그린 작은 별이 있다.\n답을 넣음: flower_box ← 빨강 별, 노랑 잎, 파랑 달 → 열렸습니다!\n꽃 아래에서 교장실 열쇠 조각이 반짝인다.\n[얻음] 교장실 열쇠 조각\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: children_drawing → 별은 유진, 달은 보라, 잎은 태오를 뜻한다.\n[그림] 무늬가 왼쪽부터 빨강 별, 파랑 달, 노랑 잎\n살펴봄: sunflower_pot → 민아는 이 화분에만 물을 두 번 준다.\n살펴봄: wet_note → 유진이 먼저 왔다. 태오가 다음이었다. 보라는 마지막이었다.\n살펴봄: flower_box → 리본 끝에 작은 꽃가루가 묻어 있다.\n[잠김] 세 아이가 온 순서의 무늬 세 개\n보기: 노랑 달 / 노랑 잎 / 빨강 별 / 빨강 잎 / 파랑 달 / 파랑 별\n(다이얼 3개)\n살펴봄: empty_jar → 병 바닥에 민아가 그린 작은 별이 있다.\n답을 넣음: flower_box ← 빨강 별, 노랑 잎, 파랑 달 → 열렸습니다!\n꽃 아래에서 교장실 열쇠 조각이 반짝인다.\n[얻음] 교장실 열쇠 조각\n마지막 말: ",
+   "solved": 3
+  },
+  {
+   "at": 113.3,
+   "do": "마지막 질문 시험",
+   "got": "잃어버린 졸업식을 열려고 (세 사람은 떠난 아이들을 위해 새벽에 졸업식을 준비했고, 방송과 졸업 꽃도 그 의식의 일부로 보인다.)\n잃어버린 졸업식을 열려고 (세 기록 모두 졸업식과 떠난 아이들을 위한 준비를 가리킨다.)\n잃어버린 졸업식을 열려고 (세 사람은 떠난 아이들을 위해 졸업식을 준비했고, 방송과 졸업 꽃도 그 의식을 위한 것이므로 잃어버린 졸업식을 열려 한 것이다.)"
+  },
+  {
+   "at": 126.3,
+   "do": "방 principal_room",
+   "got": "통과했다.",
+   "content": {
+    "intro": "교장 책상 위에 은색 종이 놓여 있다. 창가의 상자는 낱말 자물쇠로 잠겨 있다.",
+    "things": [
+     {
+      "id": "last_class_photo",
+      "name": "마지막 수업 사진",
+      "art": "sepia classroom photograph, thin black frame, curled lower corner, hanging from a wall nail",
+      "spot": "wall",
+      "face": null,
+      "look": "사진 아래에는 세 아이의 마지막 수업이라고 적혔다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "folded_letter",
+      "name": "접힌 편지",
+      "art": "cream letter paper, neat dark ink, folded into thirds, placed beside a desk lamp",
+      "spot": "floor",
+      "face": null,
+      "look": "교가와 꽃과 졸업장을 줄 자리를 준비한다고 적혔다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "silver_bell",
+      "name": "은색 종",
+      "art": "round silver object, curved handle, tiny dark clapper, resting on a red cloth",
+      "spot": "floor",
+      "face": null,
+      "look": "서진은 종을 닦으며 아이들이 웃을 날을 기다렸다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "window_box",
+      "name": "창가의 나무 상자",
+      "art": "small walnut box, brass word lock, blue ribbon knot, set on a window ledge",
+      "spot": "floor",
+      "face": null,
+      "look": "뚜껑에 세 개의 작은 의자 그림이 있다.",
+      "lock": {
+       "kind": "word",
+       "question": "서진이 새벽에 열려 한 행사의 이름",
+       "options": [],
+       "clues": [
+        "last_class_photo",
+        "folded_letter"
+       ],
+       "how": "사진은 세 아이가 마지막 수업을 마친 날을 보여 준다. 편지는 교가, 꽃, 졸업장을 줄 자리를 준비한다고 말한다. 마지막 수업을 마친 아이들에게 졸업장을 주는 행사는 졸업식이다. '졸업식'을 넣는다.",
+       "answer": [
+        "졸업식"
+       ],
+       "hints": [
+        "마지막 수업 사진과 편지를 보세요.",
+        "편지에서 무엇을 주려는지 찾으세요.",
+        "마지막 수업 뒤 졸업장을 주는 행사를 떠올리세요."
+       ],
+       "wrong": "나무 상자가 낮게 울리며 잠긴 채 멈춘다."
+      },
+      "inside": "상자 안에 새벽 졸업 표가 한 장 있다.",
+      "hidden_in": null,
+      "item": "dawn_ticket"
+     },
+     {
+      "id": "paper_crane",
+      "name": "종이학",
+      "art": "small blue paper crane, sharp folded wings, faint pencil star, balanced on a book",
+      "spot": "floor",
+      "face": null,
+      "look": "날개 안쪽에 유진의 이름이 작게 보인다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   }
+  },
+  {
+   "at": 134.4,
+   "do": "시험 principal_room",
+   "got": "3명 중 3명이 풀었다.\n\n[플레이어 1] 풀었음\n살펴봄: last_class_photo → 사진 아래에는 세 아이의 마지막 수업이라고 적혔다.\n살펴봄: silver_bell → 서진은 종을 닦으며 아이들이 웃을 날을 기다렸다.\n살펴봄: folded_letter → 교가와 꽃과 졸업장을 줄 자리를 준비한다고 적혔다.\n살펴봄: window_box → 뚜껑에 세 개의 작은 의자 그림이 있다.\n[잠김] 서진이 새벽에 열려 한 행사의 이름\n(글자 3개)\n살펴봄: paper_crane → 날개 안쪽에 유진의 이름이 작게 보인다.\n답을 넣음: window_box ← 졸업식 → 열렸습니다!\n상자 안에 새벽 졸업 표가 한 장 있다.\n[얻음] 새벽 졸업 표\n마지막 말: \n\n[플레이어 2] 풀었음\n살펴봄: last_class_photo → 사진 아래에는 세 아이의 마지막 수업이라고 적혔다.\n살펴봄: silver_bell → 서진은 종을 닦으며 아이들이 웃을 날을 기다렸다.\n살펴봄: folded_letter → 교가와 꽃과 졸업장을 줄 자리를 준비한다고 적혔다.\n살펴봄: window_box → 뚜껑에 세 개의 작은 의자 그림이 있다.\n[잠김] 서진이 새벽에 열려 한 행사의 이름\n(글자 3개)\n살펴봄: paper_crane → 날개 안쪽에 유진의 이름이 작게 보인다.\n답을 넣음: window_box ← 졸업식 → 열렸습니다!\n상자 안에 새벽 졸업 표가 한 장 있다.\n[얻음] 새벽 졸업 표\n마지막 말: \n\n[플레이어 3] 풀었음\n살펴봄: last_class_photo → 사진 아래에는 세 아이의 마지막 수업이라고 적혔다.\n살펴봄: silver_bell → 서진은 종을 닦으며 아이들이 웃을 날을 기다렸다.\n살펴봄: folded_letter → 교가와 꽃과 졸업장을 줄 자리를 준비한다고 적혔다.\n살펴봄: window_box → 뚜껑에 세 개의 작은 의자 그림이 있다.\n[잠김] 서진이 새벽에 열려 한 행사의 이름\n(글자 3개)\n살펴봄: paper_crane → 날개 안쪽에 유진의 이름이 작게 보인다.\n답을 넣음: window_box ← 졸업식 → 열렸습니다!\n상자 안에 새벽 졸업 표가 한 장 있다.\n[얻음] 새벽 졸업 표\n마지막 말: ",
+   "solved": 3
+  }
+ ]
+}

@@ -1,0 +1,1437 @@
+{
+ "prompt": "폐교에 갇혔다. 방송실, 과학실, 교장실을 거쳐 새벽 전에 나가야 한다",
+ "level": "hard",
+ "maker": "gpt-5.6-terra",
+ "player": "gpt-5.6-luna",
+ "plan": {
+  "pitches": [
+   "폐교의 방송이 저절로 켜지고 누군가가 옛 반 아이들을 부르는 듯하다. 원한을 품은 졸업생의 장난처럼 보이지만, 흩어진 반이 끝내 하지 못한 작별 인사를 선생님에게 돌려주려는 밤이다. 미안함이 따뜻한 안도로 바뀐다.",
+   "과학실 표본들이 밤마다 자리를 바꾼다는 소문이 있다. 괴물에게 쫓기는 이야기처럼 시작하지만, 표본은 학교를 지키는 아이들의 작은 약속을 기억하는 장치였다. 오싹함이 조용한 그리움으로 바뀐다.",
+   "교장실의 훈장들이 사라져 교장이 보물찾기를 벌인 것처럼 보인다. 사실 교장은 자기 훈장을 하나도 못 찾아서 학생들이 만든 엉터리 졸업식을 기다리고 있었다. 긴장이 어이없는 웃음으로 바뀐다."
+  ],
+  "chosen": "첫 번째 이야기. 낡은 물건들이 협박의 흔적에서 늦은 졸업식의 준비물로 바뀌는 순간이 가장 오래 남는다.",
+  "title": "새벽 종이 울리기 전",
+  "story": "누군가 폐교의 정문을 잠그고 네 이름을 방송했다. 너는 옛 담임 미라 선생님이다. 새벽 철거차가 오기 전, 방송실과 과학실과 교장실을 지나 정문으로 나가야 한다.",
+  "goal": "세 방의 물건을 모아 정문의 질문에 답하고 새벽 전에 나간다.",
+  "items": [
+   {
+    "id": "campus_key",
+    "name": "낡은 학교 열쇠"
+   },
+   {
+    "id": "star_box",
+    "name": "종이별 상자"
+   },
+   {
+    "id": "bell_ribbon",
+    "name": "종 리본"
+   }
+  ],
+  "rooms": [
+   {
+    "id": "broadcast_room",
+    "name": "방송실",
+    "brief": "① 끊긴 방송과 낙서 때문에 누군가 겁주려 망가뜨린 곳으로 보인다. 종이별을 구기는 도윤이 낡은 카세트를 아끼며 미라가 이름을 불러 주길 바랐다.\n② 멈춘 시계, 노래 가사의 빈칸, 방송 순서를 견주어 도윤이 새벽 방송을 준비했음을 알아낸다. number 자물쇠를 쓴다.\n③ 열고 난 학교 열쇠는 감금 도구가 아니라 다음 교실 문을 열어 둔 초대장으로 다시 보인다.",
+    "needs": [],
+    "gives": "campus_key",
+    "locks": 1,
+    "reveals": "도윤은 졸업식 날 비어 있던 미라의 자리를 방송으로 채우려 했다.",
+    "scene": "Peeling walls meet a dusty floor beneath a narrow window and a pale ceiling light."
+   },
+   {
+    "id": "science_room",
+    "name": "과학실",
+    "brief": "① 희미한 빛과 얼룩 때문에 위험한 실험이 남은 곳으로 보인다. 콧노래를 부르는 세나는 파란 구슬을 아끼며 도윤이 자기 탓을 멈추길 바랐다.\n② 색 무늬, 종이별의 접힌 면, 창밖 구름 그림을 견주어 세나가 아이들의 꿈을 감춘 뜻을 알아낸다. marks 자물쇠를 쓴다.\n③ 열고 난 종이별 상자는 증거 상자가 아니라 반 아이들의 미래를 담아 둔 선물로 다시 보인다.",
+    "needs": [
+     "campus_key"
+    ],
+    "gives": "star_box",
+    "locks": 1,
+    "reveals": "세나는 금 간 비커에 반 아이들의 종이별을 숨겼다. 별에는 꿈이 적혔다.",
+    "scene": "Cold tiled walls rise from a cracked floor, with moonlight crossing a high frosted window."
+   },
+   {
+    "id": "principal_office",
+    "name": "교장실",
+    "brief": "① 닫힌 커튼과 긴 그림자 때문에 교장이 무언가를 숨긴 곳으로 보인다. 구두를 꼭 닦는 박 교장은 놋쇠 종을 아끼며 두 아이가 서로 웃길 바랐다.\n② 단체 사진의 자리, 편지의 이름, 벽의 그림자를 견주어 박 교장이 부를 이름의 순서를 남긴 뜻을 알아낸다. order 자물쇠를 쓴다.\n③ 열고 난 종 리본은 꾸중의 표시가 아니라 마지막 종을 함께 울릴 약속으로 다시 보인다.",
+    "needs": [
+     "campus_key"
+    ],
+    "gives": "bell_ribbon",
+    "locks": 1,
+    "reveals": "박 교장은 단체 사진 뒤에 '종 전에 모두의 이름을 불러'라고 썼다.",
+    "scene": "Dark wood walls surround a worn floor, while thin dawn light slips through a tall window."
+   }
+  ],
+  "exit_needs": [
+   "campus_key",
+   "star_box",
+   "bell_ribbon"
+  ],
+  "final": {
+   "question": "이 밤에 너를 부른 까닭은 무엇일까?",
+   "options": [
+    "흩어진 반의 졸업을 끝내 주려고",
+    "사라진 상을 찾게 하려고",
+    "옛 벌을 다시 주려고",
+    "학교 비밀을 숨기려고"
+   ],
+   "why": "방송실에서 도윤은 미라가 졸업식 방송으로 아이들 이름을 불러 주길 바랐다. 과학실의 종이별은 반 아이들이 품었던 꿈이다. 교장실의 글은 종이 울리기 전에 모두의 이름을 부르라고 한다. 따라서 준비된 일은 보물찾이나 벌이 아니라, 흩어진 반의 늦은 졸업식이다.",
+   "answer": "흩어진 반의 졸업을 끝내 주려고",
+   "wrong_ending": "정문은 조용히 열리지만, 바깥의 아이들은 아무 말도 하지 않는다. 미라의 손에서 종 리본이 바람에 풀린다."
+  },
+  "ending": "정문 밖에서 도윤과 세나가 작은 종을 든 채 기다린다. 미라는 종이별을 쥐고 아이들의 이름을 하나씩 부른다. 폐교의 마지막 종이 새벽빛 속에서 맑게 울린다."
+ },
+ "picks": [
+  {
+   "answer": "흩어진 반의 졸업을 끝내 주려고",
+   "picks": [
+    {
+     "reason": "미라의 빈자리를 방송으로 채우고, 아이들의 꿈과 이름을 불러 주려는 단서가 이어진다.",
+     "choice": "흩어진 반의 졸업을 끝내 주려고"
+    },
+    {
+     "reason": "방송실의 빈자리를 채우려 한 시도, 과학실에 숨겨진 아이들의 꿈, 그리고 ‘종 전에 모두의 이름을 불러’라는 메모가 모두 흩어진 반을 다시 모아 졸업을 마무리하라는 뜻으로 이어진다.",
+     "choice": "흩어진 반의 졸업을 끝내 주려고"
+    },
+    {
+     "reason": "미라의 빈자리를 방송으로 채우려 했고, 종이별에는 아이들의 꿈이 담겼으며, ‘모두의 이름을 불러’라는 메모가 남아 있다. 흩어진 아이들을 다시 불러 졸업을 마무리하려는 뜻이다.",
+     "choice": "흩어진 반의 졸업을 끝내 주려고"
+    }
+   ]
+  }
+ ],
+ "todo": [],
+ "drafts": [
+  {
+   "room": "broadcast_room",
+   "turn": 1,
+   "order": "[세계관] 누군가 폐교의 정문을 잠그고 네 이름을 방송했다. 너는 옛 담임 미라 선생님이다. 새벽 철거차가 오기 전, 방송실과 과학실과 교장실을 지나 정문으로 나가야 한다.\n[맡은 방] 방송실\n[제작 지시] ① 끊긴 방송과 낙서 때문에 누군가 겁주려 망가뜨린 곳으로 보인다. 종이별을 구기는 도윤이 낡은 카세트를 아끼며 미라가 이름을 불러 주길 바랐다.\n② 멈춘 시계, 노래 가사의 빈칸, 방송 순서를 견주어 도윤이 새벽 방송을 준비했음을 알아낸다. number 자물쇠를 쓴다.\n③ 열고 난 학교 열쇠는 감금 도구가 아니라 다음 교실 문을 열어 둔 초대장으로 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 없음\n[이 방이 줘야 하는 물건] 낡은 학교 열쇠 (item=campus_key)\n[방을 풀면 수첩에 적히는 조각] 도윤은 졸업식 날 비어 있던 미라의 자리를 방송으로 채우려 했다.\n[다른 워커가 맡은 방] 과학실: ① 희미한 빛과 얼룩 때문에 위험한 실험이 남은 곳으로 보인다. 콧노래를 부르는 세나는 파란 구슬을 아끼며 도윤이 자기 탓을 멈추길 바랐다.\n②; 교장실: ① 닫힌 커튼과 긴 그림자 때문에 교장이 무언가를 숨긴 곳으로 보인다. 구두를 꼭 닦는 박 교장은 놋쇠 종을 아끼며 두 아이가 서로 웃길 바랐다",
+   "fix": "",
+   "content": {
+    "intro": "방송은 중간에 끊겨 잡음만 난다. 벽과 바닥에는 구긴 종이별이 흩어져 있다.",
+    "things": [
+     {
+      "id": "clock",
+      "name": "멈춘 벽시계",
+      "art": "a dusty round wall clock with cracked glass, tarnished brass rim, and a small paper star stuck under the frame",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "04:00"
+       ]
+      },
+      "look": "유리가 금 갔다. 바늘은 새벽에 멈춘 듯하다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lyrics",
+      "name": "찢긴 가사",
+      "art": "a torn cream lyric sheet pinned to a wall, curled corners, ink smudges, and a tiny blue music note drawing",
+      "spot": "wall",
+      "face": null,
+      "look": "‘교가 뒤 □시 반, 미라 선생님’이라 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "orderboard",
+      "name": "방송 순서표",
+      "art": "a faded cork board with three uneven paper strips, rusty push pins, and frayed paper edges",
+      "spot": "wall",
+      "face": null,
+      "look": "방송 순서는 교가, 미라 선생님 인사, 졸업 노래다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cassette",
+      "name": "낡은 카세트",
+      "art": "a worn black cassette deck with a loose clear tape reel, silver buttons, and a dented speaker grille",
+      "spot": "floor",
+      "face": null,
+      "look": "테이프가 멈춘 채 늘어졌다. 뚜껑에는 숫자 자물쇠가 있다.",
+      "lock": {
+       "kind": "number",
+       "question": "미라 선생님 인사 시각 네 자리",
+       "options": [],
+       "clues": [
+        "clock",
+        "lyrics",
+        "orderboard"
+       ],
+       "how": "순서표에서 교가 다음은 미라 선생님 인사임을 본다. 가사는 교가 뒤 인사가 □시 반이라고 한다. 멈춘 시계의 시는 넷이므로 시각은 0430이다.",
+       "answer": [
+        "0430"
+       ],
+       "hints": [
+        "멈춘 시계와 찢긴 가사를 다시 본다.",
+        "순서표에서 교가 뒤에 나올 방송을 찾는다.",
+        "가사의 ‘□시 반’에 시계의 시를 넣는다."
+       ],
+       "wrong": "테이프가 헛돌며 낮은 잡음만 낸다."
+      },
+      "inside": "과학실 문은 열어 뒀어. 도윤은 졸업식 날 미라의 빈자리를 방송으로 채우려 했다.",
+      "hidden_in": null,
+      "item": "campus_key"
+     },
+     {
+      "id": "stars",
+      "name": "구긴 종이별",
+      "art": "several crumpled yellow paper stars in a small pile, with torn points, pencil marks, and one carefully folded star",
+      "spot": "floor",
+      "face": null,
+      "look": "별들은 모두 구겨졌다. 하나만 끝까지 접혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "microphone",
+      "name": "방송 마이크",
+      "art": "a gray desk microphone on a bent stand, coiled black cable, red indicator lens, and dust on the base",
+      "spot": "floor",
+      "face": null,
+      "look": "꺼진 마이크에서 아주 짧은 숨소리가 새어 나온다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    [
+     "낡은 카세트: 정답이 '멈춘 벽시계'의 글에 그대로 적혀 있다"
+    ],
+    []
+   ]
+  },
+  {
+   "room": "science_room",
+   "turn": 1,
+   "order": "[세계관] 누군가 폐교의 정문을 잠그고 네 이름을 방송했다. 너는 옛 담임 미라 선생님이다. 새벽 철거차가 오기 전, 방송실과 과학실과 교장실을 지나 정문으로 나가야 한다.\n[맡은 방] 과학실\n[제작 지시] ① 희미한 빛과 얼룩 때문에 위험한 실험이 남은 곳으로 보인다. 콧노래를 부르는 세나는 파란 구슬을 아끼며 도윤이 자기 탓을 멈추길 바랐다.\n② 색 무늬, 종이별의 접힌 면, 창밖 구름 그림을 견주어 세나가 아이들의 꿈을 감춘 뜻을 알아낸다. marks 자물쇠를 쓴다.\n③ 열고 난 종이별 상자는 증거 상자가 아니라 반 아이들의 미래를 담아 둔 선물로 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 낡은 학교 열쇠\n[이 방이 줘야 하는 물건] 종이별 상자 (item=star_box)\n[방을 풀면 수첩에 적히는 조각] 세나는 금 간 비커에 반 아이들의 종이별을 숨겼다. 별에는 꿈이 적혔다.\n[다른 워커가 맡은 방] 방송실: ① 끊긴 방송과 낙서 때문에 누군가 겁주려 망가뜨린 곳으로 보인다. 종이별을 구기는 도윤이 낡은 카세트를 아끼며 미라가 이름을 불러 주길 바랐다; 교장실: ① 닫힌 커튼과 긴 그림자 때문에 교장이 무언가를 숨긴 곳으로 보인다. 구두를 꼭 닦는 박 교장은 놋쇠 종을 아끼며 두 아이가 서로 웃길 바랐다",
+   "fix": "",
+   "content": {
+    "intro": "희미한 비상등이 산성 얼룩을 비춘다. 깨진 관에서 흰 연기가 낮게 흐른다. 금 간 비커가 책상 끝에서 흔들린다.",
+    "things": [
+     {
+      "id": "cloud_window",
+      "name": "구름 창문",
+      "art": "a tall cracked window with a dim blue dawn, three childlike white cloud drawings on the glass, and rusty metal frame",
+      "spot": "wall",
+      "face": null,
+      "look": "구름 곁 이름은 위에서 세나, 하린, 도윤이다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "folded_stars",
+      "name": "접힌 종이별",
+      "art": "three folded paper stars pinned to a stained black board, yellowed paper, sharp creases, and loose tape corners",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 달",
+        "노랑 별",
+        "초록 잎"
+       ]
+      },
+      "look": "접힌 면마다 작은 무늬가 남았다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lab_coat",
+      "name": "하얀 실험복",
+      "art": "a stained white lab coat hanging from a wall hook, torn cuff, dark chemical splashes, and a small paper note in the pocket",
+      "spot": "wall",
+      "face": null,
+      "look": "주머니 쪽지에는 세나의 글씨가 있다. “도윤아, 네 탓 아니야.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bead_dish",
+      "name": "구슬 접시",
+      "art": "a shallow metal dish holding scattered glass beads, chipped rim, blue reflections, and a wet ring beneath it",
+      "spot": "floor",
+      "face": null,
+      "look": "세나는 파랑, 하린은 초록, 도윤은 노랑을 골랐다. 세나는 파란 구슬을 쥔 채 콧노래를 불렀다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cracked_beaker",
+      "name": "금 간 비커",
+      "art": "a large cracked glass beaker on a steel lab table, cloudy liquid stain, jagged rim, and faint vapor curling from its base",
+      "spot": "floor",
+      "face": null,
+      "look": "금 사이에 종이 상자 모서리가 끼어 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "star_box",
+      "name": "종이별 상자",
+      "art": "a small folded paper box shaped like a star, pale blue paper, worn corners, and a round brass dial on its lid",
+      "spot": "floor",
+      "face": null,
+      "look": "별 모양 상자다. 뚜껑의 다이얼은 차갑다.",
+      "lock": {
+       "kind": "marks",
+       "question": "구름 순서로 아이들 종이별 표시는?",
+       "options": [
+        "노랑 달",
+        "노랑 별",
+        "초록 달",
+        "초록 잎",
+        "파랑 달",
+        "파랑 별"
+       ],
+       "clues": [
+        "cloud_window",
+        "bead_dish",
+        "folded_stars"
+       ],
+       "how": "구름 글씨는 세나, 하린, 도윤 순서다. 구슬 접시는 이름마다 색을 알려 준다. 접힌 별에서 그 색의 무늬를 고른다. 파랑 달, 초록 잎, 노랑 별 순으로 맞춘다.",
+       "answer": [
+        "파랑 달",
+        "초록 잎",
+        "노랑 별"
+       ],
+       "hints": [
+        "창밖 구름 곁의 이름을 보세요.",
+        "구슬 색과 접힌 별의 무늬를 짝지으세요.",
+        "구름의 위아래 순서로 다이얼을 돌리세요."
+       ],
+       "wrong": "다이얼이 낮게 울고 멈춘다."
+      },
+      "inside": "겁줄 증거가 아니었다. 세나가 금 간 비커에 숨긴 꿈 선물이다. 별마다 아이들의 꿈이 적혀 있다.",
+      "hidden_in": "cracked_beaker",
+      "item": "star_box"
+     },
+     {
+      "id": "꺼진 버너",
+      "name": "꺼진 버너",
+      "art": "a blackened bunsen burner on a scorched lab bench, bent nozzle, melted rubber tube, and grey ash around its base",
+      "spot": "floor",
+      "face": null,
+      "look": "불꽃은 꺼졌지만 쇠 냄새가 남아 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    []
+   ]
+  },
+  {
+   "room": "principal_office",
+   "turn": 1,
+   "order": "[세계관] 누군가 폐교의 정문을 잠그고 네 이름을 방송했다. 너는 옛 담임 미라 선생님이다. 새벽 철거차가 오기 전, 방송실과 과학실과 교장실을 지나 정문으로 나가야 한다.\n[맡은 방] 교장실\n[제작 지시] ① 닫힌 커튼과 긴 그림자 때문에 교장이 무언가를 숨긴 곳으로 보인다. 구두를 꼭 닦는 박 교장은 놋쇠 종을 아끼며 두 아이가 서로 웃길 바랐다.\n② 단체 사진의 자리, 편지의 이름, 벽의 그림자를 견주어 박 교장이 부를 이름의 순서를 남긴 뜻을 알아낸다. order 자물쇠를 쓴다.\n③ 열고 난 종 리본은 꾸중의 표시가 아니라 마지막 종을 함께 울릴 약속으로 다시 보인다.\n[자물쇠 수] 1개\n[들고 들어오는 물건] 낡은 학교 열쇠\n[이 방이 줘야 하는 물건] 종 리본 (item=bell_ribbon)\n[방을 풀면 수첩에 적히는 조각] 박 교장은 단체 사진 뒤에 '종 전에 모두의 이름을 불러'라고 썼다.\n[다른 워커가 맡은 방] 방송실: ① 끊긴 방송과 낙서 때문에 누군가 겁주려 망가뜨린 곳으로 보인다. 종이별을 구기는 도윤이 낡은 카세트를 아끼며 미라가 이름을 불러 주길 바랐다; 과학실: ① 희미한 빛과 얼룩 때문에 위험한 실험이 남은 곳으로 보인다. 콧노래를 부르는 세나는 파란 구슬을 아끼며 도윤이 자기 탓을 멈추길 바랐다.\n②",
+   "fix": "",
+   "content": {
+    "intro": "닫힌 커튼이 교장실을 어둡게 만든다. 긴 그림자가 벽의 사진까지 뻗어 있다. 유리장 속 놋쇠 종만 희미하게 빛난다.",
+    "things": [
+     {
+      "id": "curtain",
+      "name": "닫힌 커튼",
+      "art": "heavy navy velvet curtains on a wall rail, narrow slit of pale dawn light, long diagonal shadow across the wall",
+      "spot": "wall",
+      "face": null,
+      "look": "커튼 틈의 긴 그림자가 단체 사진 오른쪽 끝을 짚는다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "class_photo",
+      "name": "단체 사진",
+      "art": "sepia framed school group photograph, principal, teacher, and two children standing in one straight row",
+      "spot": "wall",
+      "face": null,
+      "look": "왼쪽부터 박 교장, 미라, 세나, 도윤이 섰다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bell_case",
+      "name": "놋쇠 종 유리장",
+      "art": "wall-mounted oak and glass case holding a polished brass handbell with a small combination dial",
+      "spot": "wall",
+      "face": null,
+      "look": "박 교장이 매일 닦던 놋쇠 종이다. 종추에는 붉은 리본이 묶였다.",
+      "lock": {
+       "kind": "order",
+       "question": "박 교장이 부르려 한 네 이름 순서는?",
+       "options": [
+        "세나",
+        "박 교장",
+        "도윤",
+        "미라"
+       ],
+       "clues": [
+        "class_photo",
+        "letter",
+        "curtain"
+       ],
+       "how": "사진의 왼쪽부터 박 교장, 미라, 세나, 도윤이 선다. 편지는 빛이 닿는 끝부터 사진 줄대로 부른다고 한다. 커튼 그림자는 사진의 오른쪽 끝을 짚는다. 오른쪽부터 읽으면 도윤, 세나, 미라, 박 교장이다.",
+       "answer": [
+        "도윤",
+        "세나",
+        "미라",
+        "박 교장"
+       ],
+       "hints": [
+        "단체 사진에서 네 사람의 자리를 다시 봐.",
+        "편지의 두 이름과 빛이 닿는 끝을 견줘 봐.",
+        "그림자가 짚은 사진 끝에서 사진 줄을 따라가 봐."
+       ],
+       "wrong": "유리장 안의 종이 짧게 울리고 다시 잠긴다."
+      },
+      "inside": "붉은 리본은 꾸중의 표시가 아니었다. 마지막 종을 함께 울리자는 약속이었다.",
+      "hidden_in": null,
+      "item": "bell_ribbon"
+     },
+     {
+      "id": "principal_desk",
+      "name": "교장 책상",
+      "art": "dark wooden desk with a shallow drawer, brass keyhole, dusty green desk blotter",
+      "spot": "floor",
+      "face": null,
+      "look": "서랍의 낡은 열쇠구멍이 네 학교 열쇠와 꼭 맞는다.",
+      "lock": null,
+      "inside": "열쇠를 돌리자 서랍 밑에서 접힌 편지가 밀려 나온다.",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "shoe_kit",
+      "name": "구두 닦이 상자",
+      "art": "small wooden shoeshine box, black polish tin, horsehair brush, folded cloth",
+      "spot": "floor",
+      "face": null,
+      "look": "검은 구두약과 솔이 가지런하다. 솔 끝에는 금빛 가루가 묻었다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "letter",
+      "name": "접힌 편지",
+      "art": "folded cream paper with worn edges, faint ink smudge, small wax fleck",
+      "spot": "floor",
+      "face": null,
+      "look": "세나와 도윤에게. 종 전엔 빛 닿는 끝부터 사진 줄대로 부를게.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "principal_desk",
+      "item": null
+     }
+    ]
+   },
+   "errors": [],
+   "history": [
+    []
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "room": "broadcast_room",
+   "turn": 1,
+   "solved": 3,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: clock",
+       "got": "유리가 금 갔다. 바늘은 새벽에 멈춘 듯하다.\n[그림] 시곗바늘이 04:00 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: orderboard",
+       "got": "방송 순서는 교가, 미라 선생님 인사, 졸업 노래다."
+      },
+      {
+       "do": "살펴봄: lyrics",
+       "got": "‘교가 뒤 □시 반, 미라 선생님’이라 적혀 있다."
+      },
+      {
+       "do": "살펴봄: cassette",
+       "got": "테이프가 멈춘 채 늘어졌다. 뚜껑에는 숫자 자물쇠가 있다.\n[잠김] 미라 선생님 인사 시각 네 자리\n(숫자 4개)"
+      },
+      {
+       "do": "살펴봄: stars",
+       "got": "별들은 모두 구겨졌다. 하나만 끝까지 접혀 있다."
+      },
+      {
+       "do": "살펴봄: microphone",
+       "got": "꺼진 마이크에서 아주 짧은 숨소리가 새어 나온다."
+      },
+      {
+       "do": "답을 넣음: cassette ← 0430",
+       "got": "열렸습니다!\n과학실 문은 열어 뒀어. 도윤은 졸업식 날 미라의 빈자리를 방송으로 채우려 했다.\n[얻음] 낡은 학교 열쇠"
+      }
+     ],
+     "said": "[클리어]"
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: clock",
+       "got": "유리가 금 갔다. 바늘은 새벽에 멈춘 듯하다.\n[그림] 시곗바늘이 04:00 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: orderboard",
+       "got": "방송 순서는 교가, 미라 선생님 인사, 졸업 노래다."
+      },
+      {
+       "do": "살펴봄: lyrics",
+       "got": "‘교가 뒤 □시 반, 미라 선생님’이라 적혀 있다."
+      },
+      {
+       "do": "살펴봄: cassette",
+       "got": "테이프가 멈춘 채 늘어졌다. 뚜껑에는 숫자 자물쇠가 있다.\n[잠김] 미라 선생님 인사 시각 네 자리\n(숫자 4개)"
+      },
+      {
+       "do": "살펴봄: microphone",
+       "got": "꺼진 마이크에서 아주 짧은 숨소리가 새어 나온다."
+      },
+      {
+       "do": "살펴봄: stars",
+       "got": "별들은 모두 구겨졌다. 하나만 끝까지 접혀 있다."
+      },
+      {
+       "do": "답을 넣음: cassette ← 0430",
+       "got": "열렸습니다!\n과학실 문은 열어 뒀어. 도윤은 졸업식 날 미라의 빈자리를 방송으로 채우려 했다.\n[얻음] 낡은 학교 열쇠"
+      }
+     ],
+     "said": "[클리어]"
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: lyrics",
+       "got": "‘교가 뒤 □시 반, 미라 선생님’이라 적혀 있다."
+      },
+      {
+       "do": "살펴봄: cassette",
+       "got": "테이프가 멈춘 채 늘어졌다. 뚜껑에는 숫자 자물쇠가 있다.\n[잠김] 미라 선생님 인사 시각 네 자리\n(숫자 4개)"
+      },
+      {
+       "do": "살펴봄: clock",
+       "got": "유리가 금 갔다. 바늘은 새벽에 멈춘 듯하다.\n[그림] 시곗바늘이 04:00 에 멈춰 있다"
+      },
+      {
+       "do": "살펴봄: stars",
+       "got": "별들은 모두 구겨졌다. 하나만 끝까지 접혀 있다."
+      },
+      {
+       "do": "살펴봄: orderboard",
+       "got": "방송 순서는 교가, 미라 선생님 인사, 졸업 노래다."
+      },
+      {
+       "do": "살펴봄: microphone",
+       "got": "꺼진 마이크에서 아주 짧은 숨소리가 새어 나온다."
+      },
+      {
+       "do": "답을 넣음: cassette ← 0430",
+       "got": "열렸습니다!\n과학실 문은 열어 뒀어. 도윤은 졸업식 날 미라의 빈자리를 방송으로 채우려 했다.\n[얻음] 낡은 학교 열쇠"
+      }
+     ],
+     "said": "[클리어]"
+    }
+   ]
+  },
+  {
+   "room": "science_room",
+   "turn": 1,
+   "solved": 3,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 8,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: cloud_window",
+       "got": "구름 곁 이름은 위에서 세나, 하린, 도윤이다."
+      },
+      {
+       "do": "살펴봄: lab_coat",
+       "got": "주머니 쪽지에는 세나의 글씨가 있다. “도윤아, 네 탓 아니야.”"
+      },
+      {
+       "do": "살펴봄: folded_stars",
+       "got": "접힌 면마다 작은 무늬가 남았다.\n[그림] 무늬가 왼쪽부터 파랑 달, 노랑 별, 초록 잎"
+      },
+      {
+       "do": "살펴봄: bead_dish",
+       "got": "세나는 파랑, 하린은 초록, 도윤은 노랑을 골랐다. 세나는 파란 구슬을 쥔 채 콧노래를 불렀다."
+      },
+      {
+       "do": "살펴봄: cracked_beaker",
+       "got": "금 사이에 종이 상자 모서리가 끼어 있다."
+      },
+      {
+       "do": "살펴봄: 꺼진 버너",
+       "got": "불꽃은 꺼졌지만 쇠 냄새가 남아 있다."
+      },
+      {
+       "do": "살펴봄: star_box",
+       "got": "별 모양 상자다. 뚜껑의 다이얼은 차갑다.\n[잠김] 구름 순서로 아이들 종이별 표시는?\n보기: 노랑 달 / 노랑 별 / 초록 달 / 초록 잎 / 파랑 달 / 파랑 별\n(다이얼 3개)"
+      },
+      {
+       "do": "답을 넣음: star_box ← 파랑 달, 초록 잎, 노랑 별",
+       "got": "열렸습니다!\n겁줄 증거가 아니었다. 세나가 금 간 비커에 숨긴 꿈 선물이다. 별마다 아이들의 꿈이 적혀 있다.\n[얻음] 종이별 상자"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 8,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: cloud_window",
+       "got": "구름 곁 이름은 위에서 세나, 하린, 도윤이다."
+      },
+      {
+       "do": "살펴봄: lab_coat",
+       "got": "주머니 쪽지에는 세나의 글씨가 있다. “도윤아, 네 탓 아니야.”"
+      },
+      {
+       "do": "살펴봄: folded_stars",
+       "got": "접힌 면마다 작은 무늬가 남았다.\n[그림] 무늬가 왼쪽부터 파랑 달, 노랑 별, 초록 잎"
+      },
+      {
+       "do": "살펴봄: bead_dish",
+       "got": "세나는 파랑, 하린은 초록, 도윤은 노랑을 골랐다. 세나는 파란 구슬을 쥔 채 콧노래를 불렀다."
+      },
+      {
+       "do": "살펴봄: 꺼진 버너",
+       "got": "불꽃은 꺼졌지만 쇠 냄새가 남아 있다."
+      },
+      {
+       "do": "살펴봄: cracked_beaker",
+       "got": "금 사이에 종이 상자 모서리가 끼어 있다."
+      },
+      {
+       "do": "살펴봄: star_box",
+       "got": "별 모양 상자다. 뚜껑의 다이얼은 차갑다.\n[잠김] 구름 순서로 아이들 종이별 표시는?\n보기: 노랑 달 / 노랑 별 / 초록 달 / 초록 잎 / 파랑 달 / 파랑 별\n(다이얼 3개)"
+      },
+      {
+       "do": "답을 넣음: star_box ← 파랑 달, 초록 잎, 노랑 별",
+       "got": "열렸습니다!\n겁줄 증거가 아니었다. 세나가 금 간 비커에 숨긴 꿈 선물이다. 별마다 아이들의 꿈이 적혀 있다.\n[얻음] 종이별 상자"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 8,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: cloud_window",
+       "got": "구름 곁 이름은 위에서 세나, 하린, 도윤이다."
+      },
+      {
+       "do": "살펴봄: lab_coat",
+       "got": "주머니 쪽지에는 세나의 글씨가 있다. “도윤아, 네 탓 아니야.”"
+      },
+      {
+       "do": "살펴봄: folded_stars",
+       "got": "접힌 면마다 작은 무늬가 남았다.\n[그림] 무늬가 왼쪽부터 파랑 달, 노랑 별, 초록 잎"
+      },
+      {
+       "do": "살펴봄: bead_dish",
+       "got": "세나는 파랑, 하린은 초록, 도윤은 노랑을 골랐다. 세나는 파란 구슬을 쥔 채 콧노래를 불렀다."
+      },
+      {
+       "do": "살펴봄: cracked_beaker",
+       "got": "금 사이에 종이 상자 모서리가 끼어 있다."
+      },
+      {
+       "do": "살펴봄: 꺼진 버너",
+       "got": "불꽃은 꺼졌지만 쇠 냄새가 남아 있다."
+      },
+      {
+       "do": "살펴봄: star_box",
+       "got": "별 모양 상자다. 뚜껑의 다이얼은 차갑다.\n[잠김] 구름 순서로 아이들 종이별 표시는?\n보기: 노랑 달 / 노랑 별 / 초록 달 / 초록 잎 / 파랑 달 / 파랑 별\n(다이얼 3개)"
+      },
+      {
+       "do": "답을 넣음: star_box ← 파랑 달, 초록 잎, 노랑 별",
+       "got": "열렸습니다!\n겁줄 증거가 아니었다. 세나가 금 간 비커에 숨긴 꿈 선물이다. 별마다 아이들의 꿈이 적혀 있다.\n[얻음] 종이별 상자"
+      }
+     ],
+     "said": "[클리어]"
+    }
+   ]
+  },
+  {
+   "room": "principal_office",
+   "turn": 1,
+   "solved": 3,
+   "of": 3,
+   "runs": [
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 6,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: curtain",
+       "got": "커튼 틈의 긴 그림자가 단체 사진 오른쪽 끝을 짚는다."
+      },
+      {
+       "do": "살펴봄: bell_case",
+       "got": "박 교장이 매일 닦던 놋쇠 종이다. 종추에는 붉은 리본이 묶였다.\n[잠김] 박 교장이 부르려 한 네 이름 순서는?\n보기: 세나 / 박 교장 / 도윤 / 미라"
+      },
+      {
+       "do": "살펴봄: class_photo",
+       "got": "왼쪽부터 박 교장, 미라, 세나, 도윤이 섰다."
+      },
+      {
+       "do": "살펴봄: principal_desk",
+       "got": "서랍의 낡은 열쇠구멍이 네 학교 열쇠와 꼭 맞는다."
+      },
+      {
+       "do": "살펴봄: shoe_kit",
+       "got": "검은 구두약과 솔이 가지런하다. 솔 끝에는 금빛 가루가 묻었다."
+      },
+      {
+       "do": "답을 넣음: bell_case ← 도윤, 세나, 미라, 박 교장",
+       "got": "열렸습니다!\n붉은 리본은 꾸중의 표시가 아니었다. 마지막 종을 함께 울리자는 약속이었다.\n[얻음] 종 리본"
+      }
+     ],
+     "said": "[클리어]"
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: curtain",
+       "got": "커튼 틈의 긴 그림자가 단체 사진 오른쪽 끝을 짚는다."
+      },
+      {
+       "do": "살펴봄: bell_case",
+       "got": "박 교장이 매일 닦던 놋쇠 종이다. 종추에는 붉은 리본이 묶였다.\n[잠김] 박 교장이 부르려 한 네 이름 순서는?\n보기: 세나 / 박 교장 / 도윤 / 미라"
+      },
+      {
+       "do": "살펴봄: class_photo",
+       "got": "왼쪽부터 박 교장, 미라, 세나, 도윤이 섰다."
+      },
+      {
+       "do": "살펴봄: principal_desk",
+       "got": "서랍의 낡은 열쇠구멍이 네 학교 열쇠와 꼭 맞는다."
+      },
+      {
+       "do": "살펴봄: shoe_kit",
+       "got": "검은 구두약과 솔이 가지런하다. 솔 끝에는 금빛 가루가 묻었다."
+      },
+      {
+       "do": "살펴봄: letter",
+       "got": "세나와 도윤에게. 종 전엔 빛 닿는 끝부터 사진 줄대로 부를게."
+      },
+      {
+       "do": "답을 넣음: bell_case ← 도윤, 세나, 미라, 박 교장",
+       "got": "열렸습니다!\n붉은 리본은 꾸중의 표시가 아니었다. 마지막 종을 함께 울리자는 약속이었다.\n[얻음] 종 리본"
+      }
+     ],
+     "said": ""
+    },
+    {
+     "solved": true,
+     "locks": 1,
+     "opened": 1,
+     "acts": 7,
+     "wrong": [],
+     "log": [
+      {
+       "do": "살펴봄: curtain",
+       "got": "커튼 틈의 긴 그림자가 단체 사진 오른쪽 끝을 짚는다."
+      },
+      {
+       "do": "살펴봄: bell_case",
+       "got": "박 교장이 매일 닦던 놋쇠 종이다. 종추에는 붉은 리본이 묶였다.\n[잠김] 박 교장이 부르려 한 네 이름 순서는?\n보기: 세나 / 박 교장 / 도윤 / 미라"
+      },
+      {
+       "do": "살펴봄: class_photo",
+       "got": "왼쪽부터 박 교장, 미라, 세나, 도윤이 섰다."
+      },
+      {
+       "do": "살펴봄: principal_desk",
+       "got": "서랍의 낡은 열쇠구멍이 네 학교 열쇠와 꼭 맞는다."
+      },
+      {
+       "do": "살펴봄: shoe_kit",
+       "got": "검은 구두약과 솔이 가지런하다. 솔 끝에는 금빛 가루가 묻었다."
+      },
+      {
+       "do": "살펴봄: letter",
+       "got": "세나와 도윤에게. 종 전엔 빛 닿는 끝부터 사진 줄대로 부를게."
+      },
+      {
+       "do": "답을 넣음: bell_case ← 도윤, 세나, 미라, 박 교장",
+       "got": "열렸습니다!\n붉은 리본은 꾸중의 표시가 아니었다. 마지막 종을 함께 울리자는 약속이었다.\n[얻음] 종 리본"
+      }
+     ],
+     "said": ""
+    }
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "room": "broadcast_room",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 3명이 풀었다",
+   "fix": ""
+  },
+  {
+   "room": "science_room",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 3명이 풀었다",
+   "fix": ""
+  },
+  {
+   "room": "principal_office",
+   "turn": 1,
+   "by": "players",
+   "cause": "ok",
+   "reason": "3명 중 3명이 풀었다",
+   "fix": ""
+  }
+ ],
+ "spans": [
+  {
+   "who": "기획",
+   "room": null,
+   "turn": 1,
+   "start": 1798599041.6337764,
+   "end": 1798599100.257809,
+   "calls": 4,
+   "tokens_in": 4562,
+   "tokens_out": 3647
+  },
+  {
+   "who": "워커",
+   "room": "broadcast_room",
+   "turn": 1,
+   "start": 1798599100.2588315,
+   "end": 1798599175.584369,
+   "calls": 2,
+   "tokens_in": 10244,
+   "tokens_out": 4549
+  },
+  {
+   "who": "워커",
+   "room": "science_room",
+   "turn": 1,
+   "start": 1798599100.2607226,
+   "end": 1798599170.8271422,
+   "calls": 1,
+   "tokens_in": 4724,
+   "tokens_out": 4286
+  },
+  {
+   "who": "워커",
+   "room": "principal_office",
+   "turn": 1,
+   "start": 1798599100.263044,
+   "end": 1798599187.0110357,
+   "calls": 1,
+   "tokens_in": 4718,
+   "tokens_out": 4960
+  },
+  {
+   "who": "플레이어",
+   "room": "broadcast_room",
+   "turn": 1,
+   "start": 1798599187.0126307,
+   "end": 1798599195.135984,
+   "calls": 9,
+   "tokens_in": 8652,
+   "tokens_out": 687
+  },
+  {
+   "who": "플레이어",
+   "room": "science_room",
+   "turn": 1,
+   "start": 1798599187.0129137,
+   "end": 1798599198.5200927,
+   "calls": 12,
+   "tokens_in": 14559,
+   "tokens_out": 1089
+  },
+  {
+   "who": "플레이어",
+   "room": "principal_office",
+   "turn": 1,
+   "start": 1798599187.027421,
+   "end": 1798599198.4978378,
+   "calls": 11,
+   "tokens_in": 11447,
+   "tokens_out": 1227
+  },
+  {
+   "who": "점검",
+   "room": null,
+   "turn": 1,
+   "start": 1798599198.5205932,
+   "end": 1798599198.5207024,
+   "calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "who": "종합",
+   "room": null,
+   "turn": 1,
+   "start": 1798599198.521225,
+   "end": 1798599203.2764866,
+   "calls": 1,
+   "tokens_in": 2004,
+   "tokens_out": 336
+  }
+ ],
+ "usage": [
+  {
+   "calls": 4,
+   "tokens_in": 4562,
+   "tokens_out": 3647
+  },
+  {
+   "calls": 2,
+   "tokens_in": 10244,
+   "tokens_out": 4549
+  },
+  {
+   "calls": 1,
+   "tokens_in": 4724,
+   "tokens_out": 4286
+  },
+  {
+   "calls": 1,
+   "tokens_in": 4718,
+   "tokens_out": 4960
+  },
+  {
+   "calls": 9,
+   "tokens_in": 8652,
+   "tokens_out": 687
+  },
+  {
+   "calls": 12,
+   "tokens_in": 14559,
+   "tokens_out": 1089
+  },
+  {
+   "calls": 11,
+   "tokens_in": 11447,
+   "tokens_out": 1227
+  },
+  {
+   "calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  {
+   "calls": 1,
+   "tokens_in": 2004,
+   "tokens_out": 336
+  }
+ ],
+ "art_dir": "",
+ "arts": [],
+ "game": {
+  "plan": {
+   "pitches": [
+    "폐교의 방송이 저절로 켜지고 누군가가 옛 반 아이들을 부르는 듯하다. 원한을 품은 졸업생의 장난처럼 보이지만, 흩어진 반이 끝내 하지 못한 작별 인사를 선생님에게 돌려주려는 밤이다. 미안함이 따뜻한 안도로 바뀐다.",
+    "과학실 표본들이 밤마다 자리를 바꾼다는 소문이 있다. 괴물에게 쫓기는 이야기처럼 시작하지만, 표본은 학교를 지키는 아이들의 작은 약속을 기억하는 장치였다. 오싹함이 조용한 그리움으로 바뀐다.",
+    "교장실의 훈장들이 사라져 교장이 보물찾기를 벌인 것처럼 보인다. 사실 교장은 자기 훈장을 하나도 못 찾아서 학생들이 만든 엉터리 졸업식을 기다리고 있었다. 긴장이 어이없는 웃음으로 바뀐다."
+   ],
+   "chosen": "첫 번째 이야기. 낡은 물건들이 협박의 흔적에서 늦은 졸업식의 준비물로 바뀌는 순간이 가장 오래 남는다.",
+   "title": "새벽 종이 울리기 전",
+   "story": "폐교 방송에서 네 이름이 끊겨 나온다. 미라 선생님인 너는 새벽 철거 전, 아이들이 남긴 흔적을 따라 마지막 부름의 뜻을 찾아야 한다.",
+   "goal": "세 방의 물건을 모아 정문의 질문에 답하고 새벽 전에 나간다.",
+   "items": [
+    {
+     "id": "campus_key",
+     "name": "낡은 학교 열쇠"
+    },
+    {
+     "id": "star_box",
+     "name": "종이별 상자"
+    },
+    {
+     "id": "bell_ribbon",
+     "name": "종 리본"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "broadcast_room",
+     "name": "방송실",
+     "brief": "① 끊긴 방송과 낙서 때문에 누군가 겁주려 망가뜨린 곳으로 보인다. 종이별을 구기는 도윤이 낡은 카세트를 아끼며 미라가 이름을 불러 주길 바랐다.\n② 멈춘 시계, 노래 가사의 빈칸, 방송 순서를 견주어 도윤이 새벽 방송을 준비했음을 알아낸다. number 자물쇠를 쓴다.\n③ 열고 난 학교 열쇠는 감금 도구가 아니라 다음 교실 문을 열어 둔 초대장으로 다시 보인다.",
+     "needs": [],
+     "gives": "campus_key",
+     "locks": 1,
+     "reveals": "도윤은 졸업식 날 비어 있던 미라의 자리를 방송으로 채우려 했다.",
+     "scene": "Peeling walls meet a dusty floor beneath a narrow window and a pale ceiling light."
+    },
+    {
+     "id": "science_room",
+     "name": "과학실",
+     "brief": "① 희미한 빛과 얼룩 때문에 위험한 실험이 남은 곳으로 보인다. 콧노래를 부르는 세나는 파란 구슬을 아끼며 도윤이 자기 탓을 멈추길 바랐다.\n② 색 무늬, 종이별의 접힌 면, 창밖 구름 그림을 견주어 세나가 아이들의 꿈을 감춘 뜻을 알아낸다. marks 자물쇠를 쓴다.\n③ 열고 난 종이별 상자는 증거 상자가 아니라 반 아이들의 미래를 담아 둔 선물로 다시 보인다.",
+     "needs": [
+      "campus_key"
+     ],
+     "gives": "star_box",
+     "locks": 1,
+     "reveals": "세나는 금 간 비커에 반 아이들의 종이별을 숨겼다. 별에는 꿈이 적혔다.",
+     "scene": "Cold tiled walls rise from a cracked floor, with moonlight crossing a high frosted window."
+    },
+    {
+     "id": "principal_office",
+     "name": "교장실",
+     "brief": "① 닫힌 커튼과 긴 그림자 때문에 교장이 무언가를 숨긴 곳으로 보인다. 구두를 꼭 닦는 박 교장은 놋쇠 종을 아끼며 두 아이가 서로 웃길 바랐다.\n② 단체 사진의 자리, 편지의 이름, 벽의 그림자를 견주어 박 교장이 부를 이름의 순서를 남긴 뜻을 알아낸다. order 자물쇠를 쓴다.\n③ 열고 난 종 리본은 꾸중의 표시가 아니라 마지막 종을 함께 울릴 약속으로 다시 보인다.",
+     "needs": [
+      "campus_key"
+     ],
+     "gives": "bell_ribbon",
+     "locks": 1,
+     "reveals": "박 교장은 단체 사진 뒤에 '종 전에 모두의 이름을 불러'라고 썼다.",
+     "scene": "Dark wood walls surround a worn floor, while thin dawn light slips through a tall window."
+    }
+   ],
+   "exit_needs": [
+    "campus_key",
+    "star_box",
+    "bell_ribbon"
+   ],
+   "final": {
+    "question": "이 밤에 너를 부른 까닭은 무엇일까?",
+    "options": [
+     "흩어진 반의 졸업을 끝내 주려고",
+     "사라진 상을 찾게 하려고",
+     "옛 벌을 다시 주려고",
+     "학교 비밀을 숨기려고"
+    ],
+    "why": "방송실에서 도윤은 미라가 졸업식 방송으로 아이들 이름을 불러 주길 바랐다. 과학실의 종이별은 반 아이들이 품었던 꿈이다. 교장실의 글은 종이 울리기 전에 모두의 이름을 부르라고 한다. 따라서 준비된 일은 보물찾이나 벌이 아니라, 흩어진 반의 늦은 졸업식이다.",
+    "answer": "흩어진 반의 졸업을 끝내 주려고",
+    "wrong_ending": "정문은 조용히 열리지만, 바깥의 아이들은 아무 말도 하지 않는다. 미라의 손에서 종 리본이 바람에 풀린다."
+   },
+   "ending": "정문의 물음에 답하자 잠금이 풀린다. 밖에서 도윤과 세나가 기다린다. 미라는 종이별을 쥐고 아이들의 이름을 부르며, 늦은 졸업의 마지막 종을 울린다."
+  },
+  "rooms": {
+   "broadcast_room": {
+    "intro": "잡음 사이로 익숙한 이름 하나가 스친다. 방송실의 종이별과 낡은 물건들이 누군가의 기다림을 말한다.",
+    "things": [
+     {
+      "id": "clock",
+      "name": "멈춘 벽시계",
+      "art": "a dusty round wall clock with cracked glass, tarnished brass rim, and a small paper star stuck under the frame",
+      "spot": "wall",
+      "face": {
+       "kind": "clock",
+       "value": [
+        "04:00"
+       ]
+      },
+      "look": "유리가 금 갔다. 바늘은 새벽에 멈춘 듯하다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lyrics",
+      "name": "찢긴 가사",
+      "art": "a torn cream lyric sheet pinned to a wall, curled corners, ink smudges, and a tiny blue music note drawing",
+      "spot": "wall",
+      "face": null,
+      "look": "‘교가 뒤 □시 반, 미라 선생님’이라 적혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "orderboard",
+      "name": "방송 순서표",
+      "art": "a faded cork board with three uneven paper strips, rusty push pins, and frayed paper edges",
+      "spot": "wall",
+      "face": null,
+      "look": "방송 순서는 교가, 미라 선생님 인사, 졸업 노래다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cassette",
+      "name": "낡은 카세트",
+      "art": "a worn black cassette deck with a loose clear tape reel, silver buttons, and a dented speaker grille",
+      "spot": "floor",
+      "face": null,
+      "look": "테이프가 멈춘 채 늘어졌다. 뚜껑에는 숫자 자물쇠가 있다.",
+      "lock": {
+       "kind": "number",
+       "question": "미라 선생님 인사 시각 네 자리",
+       "options": [],
+       "clues": [
+        "clock",
+        "lyrics",
+        "orderboard"
+       ],
+       "how": "순서표에서 교가 다음은 미라 선생님 인사임을 본다. 가사는 교가 뒤 인사가 □시 반이라고 한다. 멈춘 시계의 시는 넷이므로 시각은 0430이다.",
+       "answer": [
+        "0430"
+       ],
+       "hints": [
+        "멈춘 시계와 찢긴 가사를 다시 본다.",
+        "순서표에서 교가 뒤에 나올 방송을 찾는다.",
+        "가사의 ‘□시 반’에 시계의 시를 넣는다."
+       ],
+       "wrong": "테이프가 헛돌며 낮은 잡음만 낸다."
+      },
+      "inside": "과학실 문은 열어 뒀어. 도윤은 졸업식 날 미라의 빈자리를 방송으로 채우려 했다.",
+      "hidden_in": null,
+      "item": "campus_key"
+     },
+     {
+      "id": "stars",
+      "name": "구긴 종이별",
+      "art": "several crumpled yellow paper stars in a small pile, with torn points, pencil marks, and one carefully folded star",
+      "spot": "floor",
+      "face": null,
+      "look": "별들은 모두 구겨졌다. 하나만 끝까지 접혀 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "microphone",
+      "name": "방송 마이크",
+      "art": "a gray desk microphone on a bent stand, coiled black cable, red indicator lens, and dust on the base",
+      "spot": "floor",
+      "face": null,
+      "look": "꺼진 마이크에서 아주 짧은 숨소리가 새어 나온다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "science_room": {
+    "intro": "낡은 학교 열쇠가 과학실로 너를 이끈다. 희미한 빛 아래, 종이별과 비커 곁에 숨긴 마음이 남아 있다.",
+    "things": [
+     {
+      "id": "cloud_window",
+      "name": "구름 창문",
+      "art": "a tall cracked window with a dim blue dawn, three childlike white cloud drawings on the glass, and rusty metal frame",
+      "spot": "wall",
+      "face": null,
+      "look": "구름 곁 이름은 위에서 세나, 하린, 도윤이다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "folded_stars",
+      "name": "접힌 종이별",
+      "art": "three folded paper stars pinned to a stained black board, yellowed paper, sharp creases, and loose tape corners",
+      "spot": "wall",
+      "face": {
+       "kind": "marks",
+       "value": [
+        "파랑 달",
+        "노랑 별",
+        "초록 잎"
+       ]
+      },
+      "look": "접힌 면마다 작은 무늬가 남았다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "lab_coat",
+      "name": "하얀 실험복",
+      "art": "a stained white lab coat hanging from a wall hook, torn cuff, dark chemical splashes, and a small paper note in the pocket",
+      "spot": "wall",
+      "face": null,
+      "look": "주머니 쪽지에는 세나의 글씨가 있다. “도윤아, 네 탓 아니야.”",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bead_dish",
+      "name": "구슬 접시",
+      "art": "a shallow metal dish holding scattered glass beads, chipped rim, blue reflections, and a wet ring beneath it",
+      "spot": "floor",
+      "face": null,
+      "look": "세나는 파랑, 하린은 초록, 도윤은 노랑을 골랐다. 세나는 파란 구슬을 쥔 채 콧노래를 불렀다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "cracked_beaker",
+      "name": "금 간 비커",
+      "art": "a large cracked glass beaker on a steel lab table, cloudy liquid stain, jagged rim, and faint vapor curling from its base",
+      "spot": "floor",
+      "face": null,
+      "look": "금 사이에 종이 상자 모서리가 끼어 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "star_box",
+      "name": "종이별 상자",
+      "art": "a small folded paper box shaped like a star, pale blue paper, worn corners, and a round brass dial on its lid",
+      "spot": "floor",
+      "face": null,
+      "look": "별 모양 상자다. 뚜껑의 다이얼은 차갑다.",
+      "lock": {
+       "kind": "marks",
+       "question": "구름 순서로 아이들 종이별 표시는?",
+       "options": [
+        "노랑 달",
+        "노랑 별",
+        "초록 달",
+        "초록 잎",
+        "파랑 달",
+        "파랑 별"
+       ],
+       "clues": [
+        "cloud_window",
+        "bead_dish",
+        "folded_stars"
+       ],
+       "how": "구름 글씨는 세나, 하린, 도윤 순서다. 구슬 접시는 이름마다 색을 알려 준다. 접힌 별에서 그 색의 무늬를 고른다. 파랑 달, 초록 잎, 노랑 별 순으로 맞춘다.",
+       "answer": [
+        "파랑 달",
+        "초록 잎",
+        "노랑 별"
+       ],
+       "hints": [
+        "창밖 구름 곁의 이름을 보세요.",
+        "구슬 색과 접힌 별의 무늬를 짝지으세요.",
+        "구름의 위아래 순서로 다이얼을 돌리세요."
+       ],
+       "wrong": "다이얼이 낮게 울고 멈춘다."
+      },
+      "inside": "겁줄 증거가 아니었다. 세나가 금 간 비커에 숨긴 꿈 선물이다. 별마다 아이들의 꿈이 적혀 있다.",
+      "hidden_in": "cracked_beaker",
+      "item": "star_box"
+     },
+     {
+      "id": "꺼진 버너",
+      "name": "꺼진 버너",
+      "art": "a blackened bunsen burner on a scorched lab bench, bent nozzle, melted rubber tube, and grey ash around its base",
+      "spot": "floor",
+      "face": null,
+      "look": "불꽃은 꺼졌지만 쇠 냄새가 남아 있다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     }
+    ]
+   },
+   "principal_office": {
+    "intro": "과학실의 선물을 품고 교장실에 들어선다. 어둠 속 사진과 편지는 마지막 종을 위한 약속처럼 보인다.",
+    "things": [
+     {
+      "id": "curtain",
+      "name": "닫힌 커튼",
+      "art": "heavy navy velvet curtains on a wall rail, narrow slit of pale dawn light, long diagonal shadow across the wall",
+      "spot": "wall",
+      "face": null,
+      "look": "커튼 틈의 긴 그림자가 단체 사진 오른쪽 끝을 짚는다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "class_photo",
+      "name": "단체 사진",
+      "art": "sepia framed school group photograph, principal, teacher, and two children standing in one straight row",
+      "spot": "wall",
+      "face": null,
+      "look": "왼쪽부터 박 교장, 미라, 세나, 도윤이 섰다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "bell_case",
+      "name": "놋쇠 종 유리장",
+      "art": "wall-mounted oak and glass case holding a polished brass handbell with a small combination dial",
+      "spot": "wall",
+      "face": null,
+      "look": "박 교장이 매일 닦던 놋쇠 종이다. 종추에는 붉은 리본이 묶였다.",
+      "lock": {
+       "kind": "order",
+       "question": "박 교장이 부르려 한 네 이름 순서는?",
+       "options": [
+        "세나",
+        "박 교장",
+        "도윤",
+        "미라"
+       ],
+       "clues": [
+        "class_photo",
+        "letter",
+        "curtain"
+       ],
+       "how": "사진의 왼쪽부터 박 교장, 미라, 세나, 도윤이 선다. 편지는 빛이 닿는 끝부터 사진 줄대로 부른다고 한다. 커튼 그림자는 사진의 오른쪽 끝을 짚는다. 오른쪽부터 읽으면 도윤, 세나, 미라, 박 교장이다.",
+       "answer": [
+        "도윤",
+        "세나",
+        "미라",
+        "박 교장"
+       ],
+       "hints": [
+        "단체 사진에서 네 사람의 자리를 다시 봐.",
+        "편지의 두 이름과 빛이 닿는 끝을 견줘 봐.",
+        "그림자가 짚은 사진 끝에서 사진 줄을 따라가 봐."
+       ],
+       "wrong": "유리장 안의 종이 짧게 울리고 다시 잠긴다."
+      },
+      "inside": "붉은 리본은 꾸중의 표시가 아니었다. 마지막 종을 함께 울리자는 약속이었다.",
+      "hidden_in": null,
+      "item": "bell_ribbon"
+     },
+     {
+      "id": "principal_desk",
+      "name": "교장 책상",
+      "art": "dark wooden desk with a shallow drawer, brass keyhole, dusty green desk blotter",
+      "spot": "floor",
+      "face": null,
+      "look": "서랍의 낡은 열쇠구멍이 네 학교 열쇠와 꼭 맞는다.",
+      "lock": null,
+      "inside": "열쇠를 돌리자 서랍 밑에서 접힌 편지가 밀려 나온다.",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "shoe_kit",
+      "name": "구두 닦이 상자",
+      "art": "small wooden shoeshine box, black polish tin, horsehair brush, folded cloth",
+      "spot": "floor",
+      "face": null,
+      "look": "검은 구두약과 솔이 가지런하다. 솔 끝에는 금빛 가루가 묻었다.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": null,
+      "item": null
+     },
+     {
+      "id": "letter",
+      "name": "접힌 편지",
+      "art": "folded cream paper with worn edges, faint ink smudge, small wax fleck",
+      "spot": "floor",
+      "face": null,
+      "look": "세나와 도윤에게. 종 전엔 빛 닿는 끝부터 사진 줄대로 부를게.",
+      "lock": null,
+      "inside": "",
+      "hidden_in": "principal_desk",
+      "item": null
+     }
+    ]
+   }
+  }
+ },
+ "result": {
+  "escapable": true,
+  "steps": 23,
+  "errors": {},
+  "synth": "묶은 글을 씀",
+  "stuck": []
+ },
+ "seconds": 161.7,
+ "total": {
+  "calls": 41,
+  "tokens_in": 60910,
+  "tokens_out": 20781
+ }
+}

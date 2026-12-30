@@ -127,3 +127,11 @@ def test_notebook_final_and_hints():
     assert len(p.notes()) == 2 and p.view()["final"]["options"] and "비밀" not in str(p.view())
     assert p.escape("고양이") == "문이 다시 잠긴다" and not p.escaped
     assert p.escape("까치") == "끝" and p.escaped
+
+
+def test_long_text_is_reported():
+    from game import LONG, long_room
+    g = make(lambda d: None)
+    r = next(iter(g.rooms.values()))
+    r.things[0].look = "가" * (LONG["look"] + 1)
+    assert any("55자 안으로" in x for x in long_room(r))
