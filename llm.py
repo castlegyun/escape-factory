@@ -64,11 +64,12 @@ def model(name: str):
         from cli_model import CliChat
         return CliChat(name_=name)
     if name.startswith("claude"):
-        return init_chat_model(name, model_provider="anthropic", timeout=120, max_retries=3, max_tokens=4000)
+        return init_chat_model(name, model_provider="anthropic", timeout=300, max_retries=3, max_tokens=16000)
     return init_chat_model(name, model_provider="openai", use_responses_api=True, timeout=180, max_retries=3)
 
 
 def ask(name: str, system: str, messages: list, schema, meter: Meter):
     """정해 둔 형식(schema)으로 답을 받는다."""
-    return model(name).with_structured_output(schema).invoke(
+    how = {"method": "json_schema"} if name.startswith("claude-") and ":" not in name else {}      # Claude 는 이 방식이라야 형식이 지켜진다
+    return model(name).with_structured_output(schema, **how).invoke(
         [{"role": "system", "content": system}, *messages], config={"callbacks": [meter]})

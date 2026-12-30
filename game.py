@@ -26,14 +26,14 @@ class RoomPlan(BaseModel):
 class Final(BaseModel):
     question: str = Field(description="마지막 문 앞에서 묻는 것. 이 사건의 진실을 묻는 한 문장")
     options: list[str] = Field(description="고를 답 3~4개. 처음에는 모두 그럴듯해 보인다")
-    why: str = Field(description="방마다 얻은 조각을 하나씩 짚어 답 하나만 남기는 과정. 플레이어에게는 보이지 않는다")
+    why: str = Field(description="이 답이 맞는 근거가 되는 조각을 짚은 짧은 해설 한두 문장. 플레이어에게는 보이지 않는다")
     answer: str = Field(description="options 가운데 하나와 글자까지 같다")
     wrong_ending: str = Field(description="잘못 골랐을 때의 결말 1~2문장. 정답은 흘리지 않는다")
 
 
 class GamePlan(BaseModel):
     pitches: list[str] = Field(description="서로 전혀 다른 줄거리 3개. 저마다 '처음에 믿게 되는 것 → 뒤집히는 진실 → 그때 드는 감정'을 한두 문장으로. 플레이어에게는 보이지 않는다")
-    chosen: str = Field(description="셋 중 친구에게 꼭 말해 주고 싶은 것 하나와 고른 까닭. 아래는 모두 이것을 따른다")
+    chosen: str = Field(description="셋 중 친구에게 꼭 말해 주고 싶은 것 하나와, 그 매력을 한 문장으로. 아래는 모두 이것을 따른다")
     title: str
     story: str = Field(description="게임을 시작할 때 보여 줄 상황 설명 2~4문장")
     goal: str = Field(description="탈출 조건을 한 문장으로")
@@ -61,8 +61,8 @@ class Lock(BaseModel):
     question: str = Field(description="자물쇠 앞에서 보이는 글. 이야기 속의 어떤 사실을 묻는지, 어떤 꼴로 넣는지(예: 시각 네 자리)")
     options: list[str] = Field(description="order: 순서를 섞어 보여 줄 보기 3~6개. marks: 다이얼에 있는 무늬 4~6개. 아니면 빈 목록")
     clues: list[str] = Field(description="답을 알아내는 데 꼭 봐야 하는 물체 id. 같은 방의 물체만")
-    how: str = Field(description="정답을 적기 전에 먼저 쓴다. 처음 보는 사람이 화면의 글만 읽고 답에 이르는 과정을 한 단계씩. 플레이어에게는 보이지 않는다")
-    answer: list[str] = Field(description="how 의 마지막 단계에서 나온 답과 글자까지 같아야 한다. order 는 보기를 바른 순서로, number 와 word 는 정답 한 개만 든 목록, marks 는 options 에 있는 무늬 3~4개를 차례대로")
+    how: str = Field(description="완성된 퍼즐의 짧은 해설 한두 문장. 어느 물체의 어떤 내용이 답의 근거인지. 플레이어에게는 보이지 않는다")
+    answer: list[str] = Field(description="how 에 적은 답과 글자까지 같아야 한다. order 는 보기를 바른 순서로, number 와 word 는 정답 한 개만 든 목록, marks 는 options 에 있는 무늬 3~4개를 차례대로")
     hints: list[str] = Field(description="막혔을 때 하나씩 보여 줄 힌트 3개. 1=어디를 다시 볼지, 2=무엇과 무엇을 견줄지, 3=푸는 방법. 정답은 적지 않는다")
     wrong: str = Field(description="틀린 답을 넣었을 때 이 자물쇠가 보이는 반응 한 문장. 소리나 움직임으로")
 

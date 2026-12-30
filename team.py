@@ -109,7 +109,7 @@ LEVEL = {
 
 
 class Pick(BaseModel):
-    reason: str = Field(description="조각들을 견줘 한두 문장으로")
+    reason: str = Field(description="근거가 된 조각을 한 문장으로")
     choice: str = Field(description="보기 가운데 하나를 글자 그대로")
 
 
