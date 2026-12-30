@@ -10,18 +10,19 @@ from game import Game, Play, check_game, solve  # noqa: E402
 
 
 def T(id, look="평범하다", lock=None, inside="", hidden_in=None, item=None):
-    return dict(id=id, name=id, look=look, lock=lock, inside=inside, hidden_in=hidden_in, item=item)
+    return dict(id=id, name=id, art="a box", spot="floor", face=None, look=look, lock=lock, inside=inside, hidden_in=hidden_in, item=item)
 
 
 def L(kind="number", answer=("314",), clues=("note",), options=()):
-    return dict(kind=kind, question="무엇을 넣을까", options=list(options), answer=list(answer), clues=list(clues), how="풀이")
+    return dict(kind=kind, question="무엇을 넣을까", options=list(options), answer=list(answer), clues=list(clues), how="풀이", hints=["하나", "둘", "셋"], wrong="덜컥거린다")
 
 
 BASE = dict(
-    plan=dict(title="t", story="s", goal="g", ending="끝",
+    plan=dict(pitches=[], chosen="", title="t", story="s", goal="g", ending="끝",
+              final=dict(question="누가 했나", options=["고양이", "강아지", "까치"], why="비밀", answer="까치", wrong_ending="문이 다시 잠긴다"),
               items=[dict(id="key", name="열쇠"), dict(id="card", name="카드")],
-              rooms=[dict(id="a", name="가", brief="b", needs=[], gives="key", locks=1),
-                     dict(id="b", name="나", brief="b", needs=["key"], gives="card", locks=1)],
+              rooms=[dict(id="a", name="가", brief="b", needs=[], gives="key", locks=1, reveals="고양이는 자고 있었다", scene="s"),
+                     dict(id="b", name="나", brief="b", needs=["key"], gives="card", locks=1, reveals="강아지는 산책 중이었다", scene="s")],
               exit_needs=["card"]),
     rooms=dict(
         a=dict(intro="i", things=[T("note", "사과 셋, 배 하나, 감 넷"), T("box", lock=L(), inside="열쇠가 있다", item="key")]),
@@ -58,6 +59,13 @@ BROKEN = {
     "보기가 정답 순서": (lambda d: thing(d, "b", "safe")["lock"].update(options=["봄", "여름", "가을"]), "b", "이미 정답"),
     "보기에 없는 정답": (lambda d: thing(d, "b", "safe")["lock"].update(options=["봄", "여름", "겨울"]), "b", "구성"),
     "자물쇠 수가 약속과 다름": (lambda d: d["plan"]["rooms"][0].update(locks=2), "a", "2개여야"),
+    "마지막 질문이 없음": (lambda d: d["plan"].update(final=None), "plan", "마지막 질문"),
+    "마지막 답이 보기에 없음": (lambda d: d["plan"]["final"].update(answer="참새"), "plan", "보기 3~4개"),
+    "없는 시각을 그림": (lambda d: thing(d, "a", "note").update(face=dict(kind="clock", value=["25:10"])), "a", "형식"),
+    "시계에 정답이 그대로": (lambda d: (thing(d, "a", "note").update(face=dict(kind="clock", value=["03:14"])), thing(d, "a", "box")["lock"].update(answer=["0314"])), "a", "그대로"),
+    "힌트에 정답": (lambda d: thing(d, "a", "box")["lock"].update(hints=["하나", "둘", "답은 314"]), "a", "그대로"),
+    "무늬가 순서까지 그대로": (lambda d: (thing(d, "b", "note").update(face=dict(kind="marks", value=["빨강 달", "파랑 별", "노랑 해"])),
+                      thing(d, "b", "safe").update(lock=L("marks", ("빨강 달", "파랑 별", "노랑 해"), options=("노랑 해", "빨강 달", "파랑 별", "초록 잎")))), "b", "순서까지"),
     "방이 빠짐": (lambda d: d["rooms"].pop("b"), "b", "만들어지지"),
 }
 
@@ -84,8 +92,29 @@ def test_answer_size_is_shown():
 def test_wrong_then_right_and_locked_room():
     p = Play(make())
     assert "보이지" in p.look("b", "note")
-    assert p.answer("a", "box", ["999"]) == "맞지 않습니다." and p.wrong
+    assert p.answer("a", "box", ["999"]) == "맞지 않습니다. 덜컥거린다" and p.wrong
     assert "열쇠" in p.answer("a", "box", ["3 1 4"])
     assert not p.escaped and "아직" in p.escape()
     solve(p)
     assert p.escaped
+
+
+def test_marks_lock_and_picture():
+    def f(d):
+        thing(d, "b", "note")["face"] = dict(kind="marks", value=["노랑 해", "빨강 달", "파랑 별"])
+        thing(d, "b", "safe")["lock"] = L("marks", ("빨강 달", "파랑 별", "노랑 해"), options=("노랑 해", "빨강 달", "파랑 별", "초록 잎"))
+    g = make(f)
+    assert check_game(g)["errors"] == {}
+    p = Play(g); p.answer("a", "box", ["314"])
+    assert "노랑 해, 빨강 달" in p.look("b", "note") and "다이얼 3개" in p.look("b", "safe")
+
+
+def test_notebook_final_and_hints():
+    p = Play(make())
+    assert p.notes() == [] and p.view()["final"] is None
+    p.look("a", "box")
+    assert p.hint("a", "box") == "하나" and p.hint("a", "box") == "하나\n둘"
+    p.look("a", "note"); p.answer("a", "box", ["314"]); p.answer("b", "safe", ["봄", "여름", "가을"])
+    assert len(p.notes()) == 2 and p.view()["final"]["options"] and "비밀" not in str(p.view())
+    assert p.escape("고양이") == "문이 다시 잠긴다" and not p.escaped
+    assert p.escape("까치") == "끝" and p.escaped

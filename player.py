@@ -18,7 +18,7 @@ PROMPT = """너는 방탈출 게임을 처음 하는 플레이어다. 방에 있
 - 단서가 모자라거나 답이 여러 개로 읽히면 억지로 찍지 말고 끝낸다. 마지막 말에 어느 자물쇠에서 무엇이 헷갈렸는지 두 문장으로 적는다."""
 
 
-def play_room(game: Game, rid: str, name: str, meter: Meter) -> dict:
+def play_room(game: Game, rid: str, name: str, meter: Meter, on_act=lambda e: None) -> dict:
     p, log, lock = Play(game, only=rid), [], threading.Lock()
 
     def screen():
@@ -27,6 +27,7 @@ def play_room(game: Game, rid: str, name: str, meter: Meter) -> dict:
 
     def act(what, out):
         log.append({"do": what, "got": out})
+        on_act({"thing": what.split(": ")[1].split(" ←")[0], "tried": what.startswith("답"), "ok": out.startswith("열렸"), "done": p.cleared()})
         return out + ("\n[클리어]" if p.cleared() else "\n" + screen())
 
     @tool

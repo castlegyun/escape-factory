@@ -1,4 +1,5 @@
 """방탈출 게임의 규칙. 사람, AI 플레이어, 풀이 검사가 모두 이 규칙 하나를 쓴다. LLM 은 부르지 않는다."""
+import calendar
 import re
 from typing import Literal, Optional
 
@@ -18,32 +19,61 @@ class RoomPlan(BaseModel):
     needs: list[str] = Field(description="이 방에 들어가려면 가지고 있어야 하는 물건 id. 처음부터 열려 있으면 빈 목록")
     gives: str = Field(description="이 방의 퍼즐을 풀면 얻는 물건 id 하나")
     locks: int = Field(description="이 방에 둘 자물쇠 수. 1~3")
+    reveals: str = Field(description="이 방을 풀면 수첩에 적히는 사건의 조각. 누가 무엇을 했는지 구체적인 사실 한두 문장. 결론은 적지 않는다")
+    scene: str = Field(description="빈 방의 배경 그림 설명. 영어 한 문장. 벽, 바닥, 창, 빛만 적고 물건은 적지 않는다")
+
+
+class Final(BaseModel):
+    question: str = Field(description="마지막 문 앞에서 묻는 것. 이 사건의 진실을 묻는 한 문장")
+    options: list[str] = Field(description="고를 답 3~4개. 처음에는 모두 그럴듯해 보인다")
+    why: str = Field(description="방마다 얻은 조각을 하나씩 짚어 답 하나만 남기는 과정. 플레이어에게는 보이지 않는다")
+    answer: str = Field(description="options 가운데 하나와 글자까지 같다")
+    wrong_ending: str = Field(description="잘못 골랐을 때의 결말 1~2문장. 정답은 흘리지 않는다")
 
 
 class GamePlan(BaseModel):
+    pitches: list[str] = Field(description="서로 전혀 다른 줄거리 3개. 저마다 '처음에 믿게 되는 것 → 뒤집히는 진실 → 그때 드는 감정'을 한두 문장으로. 플레이어에게는 보이지 않는다")
+    chosen: str = Field(description="셋 중 친구에게 꼭 말해 주고 싶은 것 하나와 고른 까닭. 아래는 모두 이것을 따른다")
     title: str
     story: str = Field(description="게임을 시작할 때 보여 줄 상황 설명 2~4문장")
     goal: str = Field(description="탈출 조건을 한 문장으로")
     items: list[Item]
     rooms: list[RoomPlan]
     exit_needs: list[str] = Field(description="탈출하려면 모두 가지고 있어야 하는 물건 id")
-    ending: str = Field(description="탈출에 성공하면 보여 줄 글 2~3문장")
+    final: Optional[Final] = Field(description="방이 둘 이상이면 꼭 만든다. 방이 하나면 null")
+    ending: str = Field(description="진실을 맞히고 탈출하면 보여 줄 글 2~3문장")
 
 
 # ── 워커가 만드는 것: 방 하나의 내용 ────────────────────────────────
+COLORS, SHAPES = ("빨강", "노랑", "초록", "파랑", "보라", "하양"), ("달", "별", "해", "물방울", "잎", "눈")
+MARKS = {f"{c} {s}" for c in COLORS for s in SHAPES}
+
+
+class Face(BaseModel):
+    """물체에 그려진 것. 그림은 코드가 그리므로 틀리지 않는다."""
+    kind: Literal["clock", "calendar", "marks"]
+    value: list[str] = Field(description="clock=[\"03:10\"], calendar=[\"4\", \"17\"](월, 동그라미 친 날), marks=[\"빨강 달\", \"파랑 별\"](무늬 1~6개. 색은 "
+                             + "/".join(COLORS) + ", 모양은 " + "/".join(SHAPES) + ")")
+
+
 class Lock(BaseModel):
-    kind: Literal["number", "word", "order"] = Field(description="number=숫자, word=낱말, order=보기를 순서대로 놓기")
+    kind: Literal["number", "word", "order", "marks"] = Field(description="number=숫자, word=낱말, order=보기를 순서대로 놓기, marks=무늬 다이얼을 돌려 맞추기")
     question: str = Field(description="자물쇠 앞에서 보이는 글. 이야기 속의 어떤 사실을 묻는지, 어떤 꼴로 넣는지(예: 시각 네 자리)")
-    options: list[str] = Field(description="order 일 때만: 순서를 섞어 보여 줄 보기 3~6개. 아니면 빈 목록")
+    options: list[str] = Field(description="order: 순서를 섞어 보여 줄 보기 3~6개. marks: 다이얼에 있는 무늬 4~6개. 아니면 빈 목록")
     clues: list[str] = Field(description="답을 알아내는 데 꼭 봐야 하는 물체 id. 같은 방의 물체만")
     how: str = Field(description="정답을 적기 전에 먼저 쓴다. 처음 보는 사람이 화면의 글만 읽고 답에 이르는 과정을 한 단계씩. 플레이어에게는 보이지 않는다")
-    answer: list[str] = Field(description="how 의 마지막 단계에서 나온 답과 글자까지 같아야 한다. order 는 보기를 바른 순서로, number 와 word 는 정답 한 개만 든 목록")
+    answer: list[str] = Field(description="how 의 마지막 단계에서 나온 답과 글자까지 같아야 한다. order 는 보기를 바른 순서로, number 와 word 는 정답 한 개만 든 목록, marks 는 options 에 있는 무늬 3~4개를 차례대로")
+    hints: list[str] = Field(description="막혔을 때 하나씩 보여 줄 힌트 3개. 1=어디를 다시 볼지, 2=무엇과 무엇을 견줄지, 3=푸는 방법. 정답은 적지 않는다")
+    wrong: str = Field(description="틀린 답을 넣었을 때 이 자물쇠가 보이는 반응 한 문장. 소리나 움직임으로")
 
 
 class Thing(BaseModel):
     id: str = Field(description="방 안에서 겹치지 않는 영어 소문자 id")
     name: str = Field(description="화면에 보일 이름")
-    look: str = Field(description="살펴보면 나오는 글. 잠겨 있으면 겉모습만 적는다")
+    art: str = Field(description="그림으로 그릴 겉모습. 영어로 재료, 색, 눈에 띄는 작은 부분 2~4개. 글자나 숫자는 넣지 않는다")
+    spot: Literal["wall", "floor"] = Field(description="wall=벽에 걸린 것, floor=바닥에 선 것. 작은 물건은 받침이나 탁자 위에 놓인 모습으로 그리고 floor 로 둔다")
+    face: Optional[Face] = Field(description="눈으로 봐야 하는 단서(멈춘 시계, 표시된 달력, 무늬)가 있으면 적고, 없으면 null")
+    look: str = Field(description="살펴보면 나오는 글 1~3문장. 잠겨 있으면 겉모습만 적는다. face 가 있으면 그 값을 글로 되풀이하지 않는다")
     lock: Optional[Lock] = Field(description="잠겨 있으면 자물쇠, 아니면 null")
     inside: str = Field(description="잠금을 풀면 나오는 글. 잠겨 있지 않으면 빈 문자열")
     hidden_in: Optional[str] = Field(description="다른 물체를 열거나 살펴봐야 나타나면 그 물체 id, 처음부터 보이면 null")
@@ -64,8 +94,31 @@ def norm(s: str) -> str:
     return re.sub(r"[\s\-_.,:·/]+", "", s).casefold()
 
 
+def drawn(f: Face | None) -> str:
+    """그림 단서를 글로 옮긴 것. AI 플레이어는 사람이 그림에서 보는 것을 이 글로 본다."""
+    if not f:
+        return ""
+    v = f.value
+    if f.kind == "clock":
+        return f"\n[그림] 시곗바늘이 {v[0]} 에 멈춰 있다"
+    if f.kind == "calendar":
+        return f"\n[그림] {v[0]}월 달력에서 {v[1]}일에 동그라미가 있다"
+    return "\n[그림] 무늬가 왼쪽부터 " + ", ".join(v)
+
+
+def check_face(f: Face) -> bool:
+    if f.kind == "clock":
+        return len(f.value) == 1 and bool(re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", f.value[0]))
+    if f.kind == "calendar":
+        return len(f.value) == 2 and all(x.isdigit() for x in f.value) and 1 <= int(f.value[0]) <= 12 \
+            and 1 <= int(f.value[1]) <= calendar.monthrange(2023, int(f.value[0]))[1]
+    return 1 <= len(f.value) <= 6 and set(f.value) <= MARKS
+
+
 def size(L: Lock) -> str:
     """몇 글자를 넣는지는 늘 보여 준다. "격리"와 "3번 구획 격리"처럼 뜻은 같고 글자만 다른 답에 막히지 않게 한다."""
+    if L.kind == "marks":
+        return f"\n(다이얼 {len(L.answer)}개)"
     n = len(norm(L.answer[0])) if L.kind != "order" and L.answer else 0
     return f"\n({'숫자' if L.kind == 'number' else '글자'} {n}개)" if n else ""
 
@@ -83,7 +136,9 @@ class Play:
         self.seen: set[tuple[str, str]] = set()      # 살펴본 물체
         self.opened: set[tuple[str, str]] = set()    # 잠금을 푼 물체
         self.wrong: list[tuple[str, str, str]] = []
+        self.hinted: dict[tuple[str, str], int] = {}
         self.escaped = False
+        self.guesses: list[str] = []
 
     def can_enter(self, rid: str) -> bool:
         return set(self.plans[rid].needs) <= set(self.have)
@@ -113,8 +168,8 @@ class Play:
         self.seen.add((rid, tid))
         if t.lock and (rid, tid) not in self.opened:
             opts = f"\n보기: {' / '.join(t.lock.options)}" if t.lock.options else ""
-            return f"{t.look}\n[잠김] {t.lock.question}{opts}{size(t.lock)}"
-        return (f"{t.look}\n{t.inside}" if t.lock else t.look) + self._take(t)
+            return f"{t.look}{drawn(t.face)}\n[잠김] {t.lock.question}{opts}{size(t.lock)}"
+        return t.look + drawn(t.face) + (f"\n{t.inside}" if t.lock else "") + self._take(t)
 
     def answer(self, rid: str, tid: str, given: list[str]) -> str:
         t = self._find(rid, tid)
@@ -124,15 +179,32 @@ class Play:
             return "이미 열었습니다."
         if [norm(x) for x in given] != [norm(x) for x in t.lock.answer]:
             self.wrong.append((rid, tid, ", ".join(given)))
-            return "맞지 않습니다."
+            return f"맞지 않습니다. {t.lock.wrong}"
         self.opened.add((rid, tid))
         return f"열렸습니다!\n{t.inside}" + self._take(t)
 
-    def escape(self) -> str:
-        if set(self.g.plan.exit_needs) <= set(self.have) and not self.only:
-            self.escaped = True
-            return self.g.plan.ending
-        return "아직 나갈 수 없습니다."
+    def hint(self, rid: str, tid: str) -> str:
+        t = self._find(rid, tid)
+        if not t or not t.lock or (rid, tid) not in self.seen:
+            return "먼저 잠긴 것을 살펴보세요."
+        n = self.hinted[(rid, tid)] = min(self.hinted.get((rid, tid), 0) + 1, len(t.lock.hints))
+        return "\n".join(t.lock.hints[:n])
+
+    def notes(self) -> list[dict]:
+        """수첩. 방을 풀 때마다 사건의 조각이 하나씩 적힌다."""
+        return [{"room": p.name, "text": p.reveals} for p in self.g.plan.rooms if p.gives in self.have]
+
+    def escape(self, choice: str = "") -> str:
+        f = self.g.plan.final
+        if self.only or not set(self.g.plan.exit_needs) <= set(self.have):
+            return "아직 나갈 수 없습니다."
+        if f and choice != f.answer:
+            if choice in f.options:
+                self.guesses.append(choice)
+                return f.wrong_ending
+            return "답을 골라 주세요."
+        self.escaped = True
+        return self.g.plan.ending
 
     def cleared(self) -> bool:
         return self.escaped if not self.only else self.plans[self.only].gives in self.have
@@ -145,14 +217,19 @@ class Play:
                           "needs": [self.names.get(i, i) for i in p.needs if i not in self.have],
                           "intro": self.g.rooms[rid].intro if ok else "",
                           "things": [{"id": t.id, "name": t.name, "locked": bool(t.lock) and (rid, t.id) not in self.opened,
+                                      "opened": (rid, t.id) in self.opened, "spot": t.spot,
+                                      "face": t.face.model_dump() if t.face and (rid, t.id) in self.seen else None,
                                       "seen": (rid, t.id) in self.seen,
                                       "kind": t.lock.kind if t.lock and (rid, t.id) in self.seen else None,
                                       "options": t.lock.options if t.lock and (rid, t.id) in self.seen else [],
-                                      "size": len(norm(t.lock.answer[0])) if t.lock and t.lock.kind != "order" and (rid, t.id) in self.seen else 0}
+                                      "size": len(norm(t.lock.answer[0])) if t.lock and t.lock.kind in ("number", "word") and (rid, t.id) in self.seen
+                                      else len(t.lock.answer) if t.lock and (rid, t.id) in self.seen else 0}
                                      for t in self.visible(rid)]})
-        return {"title": self.g.plan.title, "goal": self.g.plan.goal, "rooms": rooms, "escaped": self.escaped,
+        ready, f = not self.only and set(self.g.plan.exit_needs) <= set(self.have), self.g.plan.final
+        return {"title": self.g.plan.title, "notes": self.notes(),
+                "final": {"question": f.question, "options": f.options} if f and ready else None, "goal": self.g.plan.goal, "rooms": rooms, "escaped": self.escaped,
                 "have": [{"id": i, "name": self.names.get(i, i)} for i in self.have],
-                "can_escape": not self.only and set(self.g.plan.exit_needs) <= set(self.have)}
+                "can_escape": ready}
 
 
 # ── 풀이 검사 ─────────────────────────────────────────────────────
@@ -171,7 +248,7 @@ def solve(play: Play, use_answers=True) -> int:
                     if play.answer(*k, t.lock.answer).startswith("열렸"):
                         steps += 1; moved = True
     if play.cleared() is False and not play.only:
-        play.escape()
+        play.escape(play.g.plan.final.answer if play.g.plan.final else "")
         steps += play.escaped
     return steps
 
@@ -206,6 +283,10 @@ def check_plan(p: GamePlan, max_rooms=5) -> list[str]:
         e.append(f"탈출에 필요한데 아무 방도 주지 않는 물건: {', '.join(sorted(miss))}")
     if bad := [r.name for r in p.rooms if not 1 <= r.locks <= 3]:
         e.append("자물쇠 수가 1~3이 아닌 방: " + ", ".join(bad))
+    if len(ids) > 1 and not p.final:
+        e.append("방이 둘 이상이면 마지막 질문(final)이 있어야 한다")
+    if p.final and (not 3 <= len(p.final.options) <= 4 or p.final.options.count(p.final.answer) != 1 or len(set(p.final.options)) != len(p.final.options)):
+        e.append("마지막 질문의 답은 서로 다른 보기 3~4개 가운데 하나여야 한다")
     used = {n for r in p.rooms for n in r.needs} | set(p.exit_needs)
     if idle := [r.name for r in p.rooms if r.gives not in used]:
         e.append("풀지 않아도 탈출되는 방: " + ", ".join(idle))
@@ -223,10 +304,20 @@ def check_room(plan: GamePlan, rid: str, room: Room) -> list[str]:
     for t in room.things:
         if t.hidden_in and t.hidden_in not in by:
             e.append(f"{t.name}: 없는 물체에 숨겨져 있다({t.hidden_in})")
+        if t.face and not check_face(t.face):
+            e.append(f"{t.name}: 그림 단서의 값이 형식에 맞지 않는다({t.face.value})")
+            t.face = None
         if not t.lock:
             continue
         L, a = t.lock, t.lock.answer
-        if L.kind == "order":
+        if len(L.hints) != 3:
+            e.append(f"{t.name}: 힌트는 3개여야 한다")
+        if L.kind == "marks":
+            if not (4 <= len(set(L.options)) == len(L.options) <= 6 and set(L.options) <= MARKS and 3 <= len(a) <= 4 and set(a) <= set(L.options)):
+                e.append(f"{t.name}: 무늬 다이얼은 정해진 무늬 4~6개를 보기로 두고 그 가운데 3~4개를 정답으로 해야 한다")
+            if any(o.face and o.face.kind == "marks" and o.face.value == a for o in room.things):
+                e.append(f"{t.name}: 정답 무늬가 순서까지 그대로 그려져 있다. 순서나 무늬를 추리하게 나눠라")
+        elif L.kind == "order":
             if not 3 <= len(L.options) <= 6 or sorted(map(norm, L.options)) != sorted(map(norm, a)):
                 e.append(f"{t.name}: 보기와 정답의 구성이 다르다")
             elif [*map(norm, L.options)] == [*map(norm, a)]:
@@ -242,11 +333,14 @@ def check_room(plan: GamePlan, rid: str, room: Room) -> list[str]:
         for c in L.clues:
             if c not in by:
                 e.append(f"{t.name}: 없는 물체를 단서로 적었다({c})")
-        if L.kind != "order" and len(a) == 1:      # 정답이 그대로 적혀 있으면 퍼즐이 아니다
+        if L.kind in ("number", "word") and len(a) == 1:      # 정답이 그대로 적혀 있으면 퍼즐이 아니다
             for o in room.things:
-                shown = [o.look, o.lock.question if o.lock else "", o.inside if o.id != t.id else ""]
+                shown = [o.look, drawn(o.face), *(o.lock.hints if o.lock else []), o.lock.question if o.lock else "", o.inside if o.id != t.id else ""]
                 if any(norm(a[0]) in norm(s) for s in shown) and len(norm(a[0])) > 1:
                     e.append(f"{t.name}: 정답이 '{o.name}'의 글에 그대로 적혀 있다")
+    walls = sum(t.spot == "wall" for t in room.things)
+    if walls > 3 or len(room.things) - walls > 5:
+        e.append(f"벽에는 3개, 바닥에는 5개까지만 놓을 수 있다(지금 벽 {walls}개, 바닥 {len(room.things) - walls}개)")
     if (n := sum(bool(t.lock) for t in room.things)) != rp.locks:
         e.append(f"자물쇠는 {rp.locks}개여야 한다(지금 {n}개)")
     if e:
